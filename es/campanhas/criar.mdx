@@ -1,0 +1,151 @@
+---
+title: "Crear una campaña"
+icon: "bullseye"
+description: "Paso a paso del formulario de campaña: información básica, páginas con los tres modos de entrega y las reglas de filtrado."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+La **campaña** conecta un **dominio + slug** con tus páginas (White, Black y Gray) y con las **reglas** de filtrado. Es la que decide, en cada acceso, quién ve la oferta y quién ve la página segura.
+
+<Note>
+**Antes de empezar**, ten un **dominio con estado OK**. Si las páginas son del Builder (modo Nativo), déjalas **publicadas**: solo las páginas publicadas aparecen en la lista.
+</Note>
+
+En **Campañas**, haz clic en **Crear Campaña**. El formulario tiene tres tarjetas.
+
+<Print src="campanhas/form-vazio" alt="Formulario Crear Campaña con las tarjetas Información Básica, Páginas y Reglas" />
+
+## 1. Información Básica
+
+<Print src="campanhas/info-basicas" alt="Tarjeta Información Básica completada con nombre, dominio, slug, fuente Meta, meta título y meta descripción" />
+
+<Steps>
+  <Step title="Nombre de la Campaña (obligatorio)">
+    Un nombre para organizarte. El **slug** se sugiere a partir de él.
+  </Step>
+  <Step title="Dominio (obligatorio)">
+    Solo aparecen dominios con estado **OK**, con la etiqueta de uso (**Nuevo**, **En uso**, **Usado**). El atajo **+ Agregar Dominio** registra un dominio sin salir del formulario.
+  </Step>
+  <Step title="Slug (opcional)">
+    La ruta después del dominio: `dominio.com/{slug}`. Solo letras minúsculas, números y guiones, sin guion al principio ni al final, y único en el dominio.
+
+    <Tip>Deja el slug **vacío** para que la campaña responda en la **raíz** del dominio (`dominio.com`).</Tip>
+  </Step>
+  <Step title="Fuente de Tráfico (obligatorio)">
+    La red de donde viene el tráfico. La elección activa filtros específicos de esa red y define qué reglas son obligatorias.
+
+    <Print src="campanhas/fontes-lista" alt="Lista de fuentes de tráfico con las redes de anuncios y las opciones de Upsell" />
+
+    Las opciones marcadas como **Upsell** son modos especiales para upsell post-compra. Consulta [Upsell](/es/campanhas/upsell).
+
+    <Card title="Requisitos por fuente de tráfico" icon="sliders" href="/es/campanhas/fontes-de-trafego" horizontal>
+      Lo que cada red exige y permite.
+    </Card>
+  </Step>
+  <Step title="Meta Título y Meta Descripción (opcionales)">
+    Los textos SEO de la página servida. **Meta Título** tiene hasta 70 caracteres y aparece en la pestaña del navegador. **Meta Descripción** tiene hasta 160.
+  </Step>
+</Steps>
+
+## 2. Páginas
+
+Aquí eliges qué ve cada público.
+
+<Print src="campanhas/paginas-nativo" alt="Tarjeta Páginas con la White Page y la Black Page en modo Nativo y la Gray Page vacía" />
+
+| Campo | Obligatorio | Qué es |
+|-------|:---:|---------|
+| **White Page** | ✅ | La página **segura**, para moderadores, bots y sospechosos. |
+| **Black Page** | ✅ | La **oferta**. Puede ser una página o un **Test A/B**. |
+| **Gray Page** | ⬜ | Página intermedia para sospechosos. **Solo en campañas de Meta.** Si está vacía, el sospechoso va a la White. |
+
+Cada página tiene el selector de **modo de entrega**:
+
+- **Nativo**: una página publicada del Builder. El botón del ojo abre la vista previa.
+- **Mirror**: la URL de una página publicada en otra dirección, servida bajo tu dominio.
+- **Redirect**: la URL a la que se redirige al visitante. El panel desaconseja este modo.
+
+<Card title="Nativo, Mirror y Redirect" icon="shuffle" href="/es/conceitos/modos-de-entrega" horizontal>
+  Qué hace cada modo y cuándo usarlo.
+</Card>
+
+<Info>
+La misma página puede ocupar más de un campo. En la Black Page, los **Tests A/B** aparecen en un grupo propio de la lista. Consulta [Tests A/B](/es/testes-ab/visao-geral#usar-el-test-en-la-campaña).
+</Info>
+
+## 3. Reglas
+
+Las reglas que tú controlas. Se aplican **además** de los filtros automáticos de bots, verificadores e IPs de revisión.
+
+<Print src="campanhas/regras" alt="Tarjeta Reglas con países Brasil y Portugal, idioma portugués, Móvil y Escritorio marcados y Bloquear Conexiones Sospechosas activado" />
+
+<AccordionGroup>
+  <Accordion title="Países" icon="earth-americas">
+    Elige los países y el modo con el interruptor: **Permitir solo seleccionados** o **Bloquear seleccionados**. Quien queda fuera de la regla va a la White.
+  </Accordion>
+  <Accordion title="Idiomas" icon="language">
+    La misma lógica, según el idioma del navegador del visitante.
+  </Accordion>
+  <Accordion title="Dispositivo (obligatorio)" icon="mobile-screen">
+    Marca **Móvil**, **Escritorio** o ambos. Los dos empiezan sin marcar, y al menos uno es obligatorio.
+  </Accordion>
+  <Accordion title="Bloquear Conexiones Sospechosas" icon="shield-halved">
+    Bloquea VPNs, proxies y datacenters. Viene activado. Para la mayoría de las fuentes queda **fijo en activado**; consulta [fuentes de tráfico](/es/campanhas/fontes-de-trafego). Activado, la tasa de conexión puede bajar un poco, a cambio de frenar bots que imitan personas. Es una función del plan.
+  </Accordion>
+</AccordionGroup>
+
+## 4. Guardar y obtener el enlace del anuncio
+
+Haz clic en **Crear Campaña**. La pantalla de éxito muestra la dirección de la campaña y el **hash HPID**.
+
+<Print src="campanhas/criada-sucesso" alt="Diálogo ¡Campaña Creada Exitosamente! con el dominio de la campaña y el HPID hash" />
+
+<Warning>
+**Agrega el hash al enlace del anuncio.** Sin él, todo el tráfico pago se trata como White y no vendes. Consulta [el hash HPID](/es/campanhas/hpid).
+</Warning>
+
+## Estado de la campaña
+
+<Print src="campanhas/lista" alt="Lista de campañas con la campaña Activa, la columna de embudo y el HPID hash oculto" />
+
+El estado se calcula solo. No existe un botón de activar.
+
+| Estado | Cuándo ocurre |
+|--------|-----------------|
+| **Activa** | Dominio **OK** y todas las páginas **Nativas** publicadas. |
+| **Pendiente** | Falta que el dominio quede OK o publicar alguna página nativa. |
+| **Suscripción Bloqueada**, **Cuota Excedida**, **Pago Pendiente** | Un problema de cobro suspendió la campaña. |
+
+<Check>
+Publicar una página o verificar el dominio **reactiva la campaña sola**. No hace falta recrear nada.
+</Check>
+
+## En la lista de campañas
+
+- **Búsqueda**, filtro por **Fuente** y orden (más recientes, mayor ingreso, más accesos, más ventas, nombre).
+- **Dominio / Slug** con botón para copiar la URL.
+- **Embudo**: **Crear embudo** o el número de etapas. Consulta [Embudo de ventas](/es/campanhas/funil).
+- **HPID Hash**: muestra y copia el hash en cualquier momento.
+- Acciones: **Editar**, **Métricas**, **Duplicar** y **Eliminar**.
+
+<Tip>
+**Duplicar** crea una copia con todas las configuraciones y abre el editor, ideal para variaciones de la misma oferta en otra fuente de tráfico.
+</Tip>
+
+## Próximos pasos
+
+<CardGroup cols={2}>
+  <Card title="El hash HPID" icon="key" href="/es/campanhas/hpid">
+    Arma el enlace del anuncio. Léelo antes de enviar tráfico.
+  </Card>
+  <Card title="Embudo de ventas" icon="filter-circle-dollar" href="/es/campanhas/funil">
+    Upsell, downsell y agradecimiento.
+  </Card>
+  <Card title="Métricas de la campaña" icon="chart-line" href="/es/painel/dashboard#métricas-por-campaña">
+    Accesos, conversiones e ingresos.
+  </Card>
+  <Card title="Rastreo de conversiones" icon="plug" href="/es/conversoes/visao-geral">
+    Las ventas volviendo al panel.
+  </Card>
+</CardGroup>

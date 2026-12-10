@@ -15,266 +15,898 @@
   },
   "favicon": "/favicon.png",
   "navigation": {
-    "tabs": [
+    "languages": [
       {
-        "tab": "Guia",
-        "groups": [
+        "language": "pt-BR",
+        "default": true,
+        "tabs": [
           {
-            "group": "Comece por aqui",
-            "pages": [
-              "index",
-              "primeiros-passos"
+            "tab": "Guia",
+            "groups": [
+              {
+                "group": "Comece por aqui",
+                "pages": [
+                  "index",
+                  "primeiros-passos"
+                ]
+              },
+              {
+                "group": "Conceitos",
+                "pages": [
+                  "conceitos/cloaking",
+                  "conceitos/como-decide",
+                  "conceitos/modos-de-entrega",
+                  "conceitos/estrutura-vs-redirect"
+                ]
+              },
+              {
+                "group": "Domínios",
+                "pages": [
+                  "dominios/adicionar-e-dns",
+                  "dominios/troubleshooting"
+                ]
+              },
+              {
+                "group": "Builder",
+                "pages": [
+                  "builder-v2/visao-geral",
+                  "builder-v2/criar-pagina",
+                  "builder-v2/blocos",
+                  "builder-v2/estilo-e-configuracoes",
+                  "builder-v2/video-e-delay",
+                  "builder-v2/sub-paginas-e-navegacao",
+                  "builder-v2/pagina-e-scripts"
+                ]
+              },
+              {
+                "group": "Campanhas",
+                "pages": [
+                  "campanhas/criar",
+                  "campanhas/hpid",
+                  "campanhas/fontes-de-trafego",
+                  "campanhas/funil",
+                  "campanhas/upsell"
+                ]
+              },
+              {
+                "group": "Testes A/B",
+                "pages": [
+                  "testes-ab/visao-geral",
+                  "testes-ab/rules-manager"
+                ]
+              },
+              {
+                "group": "Conversões",
+                "pages": [
+                  "conversoes/visao-geral",
+                  "conversoes/integrar-gateway",
+                  "conversoes/redtrack",
+                  "conversoes/n8n"
+                ]
+              },
+              {
+                "group": "Painel e conta",
+                "pages": [
+                  "painel/dashboard",
+                  "conta/workspace",
+                  "conta/conta-e-faturamento"
+                ]
+              }
             ]
           },
           {
-            "group": "Conceitos",
-            "pages": [
-              "conceitos/cloaking",
-              "conceitos/como-decide",
-              "conceitos/modos-de-entrega",
-              "conceitos/estrutura-vs-redirect"
-            ]
-          },
-          {
-            "group": "Domínios",
-            "pages": [
-              "dominios/adicionar-e-dns",
-              "dominios/troubleshooting"
-            ]
-          },
-          {
-            "group": "Builder",
-            "pages": [
-              "builder-v2/visao-geral",
-              "builder-v2/criar-pagina",
-              "builder-v2/blocos",
-              "builder-v2/estilo-e-configuracoes",
-              "builder-v2/video-e-delay",
-              "builder-v2/sub-paginas-e-navegacao",
-              "builder-v2/pagina-e-scripts"
-            ]
-          },
-          {
-            "group": "Campanhas",
-            "pages": [
-              "campanhas/criar",
-              "campanhas/hpid",
-              "campanhas/fontes-de-trafego",
-              "campanhas/funil",
-              "campanhas/upsell"
-            ]
-          },
-          {
-            "group": "Testes A/B",
-            "pages": [
-              "testes-ab/visao-geral",
-              "testes-ab/rules-manager"
-            ]
-          },
-          {
-            "group": "Conversões",
-            "pages": [
-              "conversoes/visao-geral",
-              "conversoes/integrar-gateway",
-              "conversoes/redtrack",
-              "conversoes/n8n"
-            ]
-          },
-          {
-            "group": "Painel e conta",
-            "pages": [
-              "painel/dashboard",
-              "conta/workspace",
-              "conta/conta-e-faturamento"
+            "tab": "API",
+            "groups": [
+              {
+                "group": "Comece por aqui",
+                "pages": [
+                  "api/introducao",
+                  "api/autenticacao",
+                  "api/erros",
+                  "api/paginacao"
+                ]
+              },
+              {
+                "group": "Guias",
+                "pages": [
+                  "api/guias/paginas",
+                  "api/guias/dominios",
+                  "api/guias/campanhas",
+                  "api/guias/analytics"
+                ]
+              },
+              {
+                "group": "Páginas",
+                "pages": [
+                  "api/referencia/pages/list-pages",
+                  "api/referencia/pages/create-page",
+                  "api/referencia/pages/get-page",
+                  "api/referencia/pages/update-page",
+                  "api/referencia/pages/delete-page",
+                  "api/referencia/pages/backup-page",
+                  "api/referencia/pages/publish-page",
+                  "api/referencia/pages/rollback-page"
+                ]
+              },
+              {
+                "group": "Domínios",
+                "pages": [
+                  "api/referencia/domains/list-domains",
+                  "api/referencia/domains/create-domain",
+                  "api/referencia/domains/get-domain",
+                  "api/referencia/domains/update-domain",
+                  "api/referencia/domains/delete-domain",
+                  "api/referencia/domains/get-dns-instructions",
+                  "api/referencia/domains/verify-domain"
+                ]
+              },
+              {
+                "group": "Campanhas",
+                "pages": [
+                  "api/referencia/campaigns/list-campaigns",
+                  "api/referencia/campaigns/create-campaign",
+                  "api/referencia/campaigns/get-campaign",
+                  "api/referencia/campaigns/update-campaign",
+                  "api/referencia/campaigns/delete-campaign",
+                  "api/referencia/campaigns/activate-campaign"
+                ]
+              },
+              {
+                "group": "Etapas de funil",
+                "pages": [
+                  "api/referencia/funnel-steps/list-by-campaign",
+                  "api/referencia/funnel-steps/create-funnel-step",
+                  "api/referencia/funnel-steps/get-funnel-step",
+                  "api/referencia/funnel-steps/update-funnel-step",
+                  "api/referencia/funnel-steps/delete-funnel-step"
+                ]
+              },
+              {
+                "group": "Testes A/B",
+                "pages": [
+                  "api/referencia/a-b-tests/list-ab-tests",
+                  "api/referencia/a-b-tests/create-ab-test",
+                  "api/referencia/a-b-tests/get-ab-test",
+                  "api/referencia/a-b-tests/update-ab-test",
+                  "api/referencia/a-b-tests/delete-ab-test",
+                  "api/referencia/a-b-tests/list-rules",
+                  "api/referencia/a-b-tests/add-rule",
+                  "api/referencia/a-b-tests/update-rule",
+                  "api/referencia/a-b-tests/delete-rule",
+                  "api/referencia/a-b-tests/list-variants",
+                  "api/referencia/a-b-tests/add-variant",
+                  "api/referencia/a-b-tests/update-variant",
+                  "api/referencia/a-b-tests/delete-variant"
+                ]
+              },
+              {
+                "group": "Integrações de conversão",
+                "pages": [
+                  "api/referencia/conversion-integrations/list",
+                  "api/referencia/conversion-integrations/create",
+                  "api/referencia/conversion-integrations/get",
+                  "api/referencia/conversion-integrations/update",
+                  "api/referencia/conversion-integrations/delete"
+                ]
+              },
+              {
+                "group": "Analytics",
+                "pages": [
+                  "api/referencia/analytics/get-ab-test-bulk-summary",
+                  "api/referencia/analytics/get-ab-test-chart",
+                  "api/referencia/analytics/get-ab-test-logs",
+                  "api/referencia/analytics/get-ab-test-summary",
+                  "api/referencia/analytics/get-campaign-summary",
+                  "api/referencia/analytics/get-bulk-summary",
+                  "api/referencia/analytics/get-chart",
+                  "api/referencia/analytics/get-funnel-steps",
+                  "api/referencia/analytics/get-logs",
+                  "api/referencia/analytics/get-summary"
+                ]
+              },
+              {
+                "group": "Pastas",
+                "pages": [
+                  "api/referencia/folders/list-folders",
+                  "api/referencia/folders/create-folder",
+                  "api/referencia/folders/update-folder",
+                  "api/referencia/folders/delete-folder"
+                ]
+              },
+              {
+                "group": "Tags",
+                "pages": [
+                  "api/referencia/tags/list-tags",
+                  "api/referencia/tags/create-tag",
+                  "api/referencia/tags/update-tag",
+                  "api/referencia/tags/delete-tag"
+                ]
+              },
+              {
+                "group": "Templates",
+                "pages": [
+                  "api/referencia/templates/list-templates",
+                  "api/referencia/templates/get-template"
+                ]
+              },
+              {
+                "group": "Elementos",
+                "pages": [
+                  "api/referencia/elements/list-elements"
+                ]
+              },
+              {
+                "group": "Workspaces e membros",
+                "pages": [
+                  "api/referencia/workspaces/list-workspaces",
+                  "api/referencia/workspaces/accept-invite",
+                  "api/referencia/workspaces/get-workspace",
+                  "api/referencia/workspaces/update-workspace",
+                  "api/referencia/workspaces/list-invites",
+                  "api/referencia/workspaces/create-invite",
+                  "api/referencia/workspaces/revoke-invite",
+                  "api/referencia/workspaces/create-invite-link",
+                  "api/referencia/workspaces/leave-workspace",
+                  "api/referencia/workspaces/list-members",
+                  "api/referencia/workspaces/update-member",
+                  "api/referencia/workspaces/remove-member",
+                  "api/referencia/workspaces/switch-workspace"
+                ]
+              },
+              {
+                "group": "Chaves de API",
+                "pages": [
+                  "api/referencia/api-keys/list-api-keys",
+                  "api/referencia/api-keys/create-api-key",
+                  "api/referencia/api-keys/delete-api-key"
+                ]
+              },
+              {
+                "group": "Assinatura",
+                "pages": [
+                  "api/referencia/subscriptions/list-subscriptions",
+                  "api/referencia/subscriptions/get-subscription"
+                ]
+              },
+              {
+                "group": "Planos",
+                "pages": [
+                  "api/referencia/plans/list-plans",
+                  "api/referencia/plans/get-plan"
+                ]
+              },
+              {
+                "group": "Conta",
+                "pages": [
+                  "api/referencia/users/get-user"
+                ]
+              }
             ]
           }
         ]
       },
       {
-        "tab": "API",
-        "groups": [
+        "language": "en",
+        "navbar": {
+          "links": [
+            {
+              "label": "Blog",
+              "href": "https://www.hidepages.com/blog"
+            },
+            {
+              "label": "Support",
+              "href": "https://wa.me/5551980417208"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Go to the app",
+            "href": "https://app.hidepages.com"
+          }
+        },
+        "footer": {
+          "socials": {
+            "website": "https://www.hidepages.com"
+          },
+          "links": [
+            {
+              "header": "HidePages",
+              "items": [
+                {
+                  "label": "Website",
+                  "href": "https://www.hidepages.com/"
+                },
+                {
+                  "label": "Blog",
+                  "href": "https://www.hidepages.com/blog"
+                },
+                {
+                  "label": "Traffic filter",
+                  "href": "https://www.hidepages.com/traffic-filter"
+                },
+                {
+                  "label": "Pricing explained",
+                  "href": "https://www.hidepages.com/blog/hidepages-pricing-explained"
+                }
+              ]
+            }
+          ]
+        },
+        "tabs": [
           {
-            "group": "Comece por aqui",
-            "pages": [
-              "api/introducao",
-              "api/autenticacao",
-              "api/erros",
-              "api/paginacao"
+            "tab": "Guide",
+            "groups": [
+              {
+                "group": "Start here",
+                "pages": [
+                  "en/index",
+                  "en/primeiros-passos"
+                ]
+              },
+              {
+                "group": "Concepts",
+                "pages": [
+                  "en/conceitos/cloaking",
+                  "en/conceitos/como-decide",
+                  "en/conceitos/modos-de-entrega",
+                  "en/conceitos/estrutura-vs-redirect"
+                ]
+              },
+              {
+                "group": "Domains",
+                "pages": [
+                  "en/dominios/adicionar-e-dns",
+                  "en/dominios/troubleshooting"
+                ]
+              },
+              {
+                "group": "Builder",
+                "pages": [
+                  "en/builder-v2/visao-geral",
+                  "en/builder-v2/criar-pagina",
+                  "en/builder-v2/blocos",
+                  "en/builder-v2/estilo-e-configuracoes",
+                  "en/builder-v2/video-e-delay",
+                  "en/builder-v2/sub-paginas-e-navegacao",
+                  "en/builder-v2/pagina-e-scripts"
+                ]
+              },
+              {
+                "group": "Campaigns",
+                "pages": [
+                  "en/campanhas/criar",
+                  "en/campanhas/hpid",
+                  "en/campanhas/fontes-de-trafego",
+                  "en/campanhas/funil",
+                  "en/campanhas/upsell"
+                ]
+              },
+              {
+                "group": "A/B tests",
+                "pages": [
+                  "en/testes-ab/visao-geral",
+                  "en/testes-ab/rules-manager"
+                ]
+              },
+              {
+                "group": "Conversions",
+                "pages": [
+                  "en/conversoes/visao-geral",
+                  "en/conversoes/integrar-gateway",
+                  "en/conversoes/redtrack",
+                  "en/conversoes/n8n"
+                ]
+              },
+              {
+                "group": "Dashboard and account",
+                "pages": [
+                  "en/painel/dashboard",
+                  "en/conta/workspace",
+                  "en/conta/conta-e-faturamento"
+                ]
+              }
             ]
           },
           {
-            "group": "Guias",
-            "pages": [
-              "api/guias/paginas",
-              "api/guias/dominios",
-              "api/guias/campanhas",
-              "api/guias/analytics"
+            "tab": "API",
+            "groups": [
+              {
+                "group": "Start here",
+                "pages": [
+                  "en/api/introducao",
+                  "en/api/autenticacao",
+                  "en/api/erros",
+                  "en/api/paginacao"
+                ]
+              },
+              {
+                "group": "Guides",
+                "pages": [
+                  "en/api/guias/paginas",
+                  "en/api/guias/dominios",
+                  "en/api/guias/campanhas",
+                  "en/api/guias/analytics"
+                ]
+              },
+              {
+                "group": "Pages",
+                "pages": [
+                  "en/api/referencia/pages/list-pages",
+                  "en/api/referencia/pages/create-page",
+                  "en/api/referencia/pages/get-page",
+                  "en/api/referencia/pages/update-page",
+                  "en/api/referencia/pages/delete-page",
+                  "en/api/referencia/pages/backup-page",
+                  "en/api/referencia/pages/publish-page",
+                  "en/api/referencia/pages/rollback-page"
+                ]
+              },
+              {
+                "group": "Domains",
+                "pages": [
+                  "en/api/referencia/domains/list-domains",
+                  "en/api/referencia/domains/create-domain",
+                  "en/api/referencia/domains/get-domain",
+                  "en/api/referencia/domains/update-domain",
+                  "en/api/referencia/domains/delete-domain",
+                  "en/api/referencia/domains/get-dns-instructions",
+                  "en/api/referencia/domains/verify-domain"
+                ]
+              },
+              {
+                "group": "Campaigns",
+                "pages": [
+                  "en/api/referencia/campaigns/list-campaigns",
+                  "en/api/referencia/campaigns/create-campaign",
+                  "en/api/referencia/campaigns/get-campaign",
+                  "en/api/referencia/campaigns/update-campaign",
+                  "en/api/referencia/campaigns/delete-campaign",
+                  "en/api/referencia/campaigns/activate-campaign"
+                ]
+              },
+              {
+                "group": "Funnel steps",
+                "pages": [
+                  "en/api/referencia/funnel-steps/list-by-campaign",
+                  "en/api/referencia/funnel-steps/create-funnel-step",
+                  "en/api/referencia/funnel-steps/get-funnel-step",
+                  "en/api/referencia/funnel-steps/update-funnel-step",
+                  "en/api/referencia/funnel-steps/delete-funnel-step"
+                ]
+              },
+              {
+                "group": "A/B tests",
+                "pages": [
+                  "en/api/referencia/a-b-tests/list-ab-tests",
+                  "en/api/referencia/a-b-tests/create-ab-test",
+                  "en/api/referencia/a-b-tests/get-ab-test",
+                  "en/api/referencia/a-b-tests/update-ab-test",
+                  "en/api/referencia/a-b-tests/delete-ab-test",
+                  "en/api/referencia/a-b-tests/list-rules",
+                  "en/api/referencia/a-b-tests/add-rule",
+                  "en/api/referencia/a-b-tests/update-rule",
+                  "en/api/referencia/a-b-tests/delete-rule",
+                  "en/api/referencia/a-b-tests/list-variants",
+                  "en/api/referencia/a-b-tests/add-variant",
+                  "en/api/referencia/a-b-tests/update-variant",
+                  "en/api/referencia/a-b-tests/delete-variant"
+                ]
+              },
+              {
+                "group": "Conversion integrations",
+                "pages": [
+                  "en/api/referencia/conversion-integrations/list",
+                  "en/api/referencia/conversion-integrations/create",
+                  "en/api/referencia/conversion-integrations/get",
+                  "en/api/referencia/conversion-integrations/update",
+                  "en/api/referencia/conversion-integrations/delete"
+                ]
+              },
+              {
+                "group": "Analytics",
+                "pages": [
+                  "en/api/referencia/analytics/get-ab-test-bulk-summary",
+                  "en/api/referencia/analytics/get-ab-test-chart",
+                  "en/api/referencia/analytics/get-ab-test-logs",
+                  "en/api/referencia/analytics/get-ab-test-summary",
+                  "en/api/referencia/analytics/get-campaign-summary",
+                  "en/api/referencia/analytics/get-bulk-summary",
+                  "en/api/referencia/analytics/get-chart",
+                  "en/api/referencia/analytics/get-funnel-steps",
+                  "en/api/referencia/analytics/get-logs",
+                  "en/api/referencia/analytics/get-summary"
+                ]
+              },
+              {
+                "group": "Folders",
+                "pages": [
+                  "en/api/referencia/folders/list-folders",
+                  "en/api/referencia/folders/create-folder",
+                  "en/api/referencia/folders/update-folder",
+                  "en/api/referencia/folders/delete-folder"
+                ]
+              },
+              {
+                "group": "Tags",
+                "pages": [
+                  "en/api/referencia/tags/list-tags",
+                  "en/api/referencia/tags/create-tag",
+                  "en/api/referencia/tags/update-tag",
+                  "en/api/referencia/tags/delete-tag"
+                ]
+              },
+              {
+                "group": "Templates",
+                "pages": [
+                  "en/api/referencia/templates/list-templates",
+                  "en/api/referencia/templates/get-template"
+                ]
+              },
+              {
+                "group": "Elements",
+                "pages": [
+                  "en/api/referencia/elements/list-elements"
+                ]
+              },
+              {
+                "group": "Workspaces and members",
+                "pages": [
+                  "en/api/referencia/workspaces/list-workspaces",
+                  "en/api/referencia/workspaces/accept-invite",
+                  "en/api/referencia/workspaces/get-workspace",
+                  "en/api/referencia/workspaces/update-workspace",
+                  "en/api/referencia/workspaces/list-invites",
+                  "en/api/referencia/workspaces/create-invite",
+                  "en/api/referencia/workspaces/revoke-invite",
+                  "en/api/referencia/workspaces/create-invite-link",
+                  "en/api/referencia/workspaces/leave-workspace",
+                  "en/api/referencia/workspaces/list-members",
+                  "en/api/referencia/workspaces/update-member",
+                  "en/api/referencia/workspaces/remove-member",
+                  "en/api/referencia/workspaces/switch-workspace"
+                ]
+              },
+              {
+                "group": "API keys",
+                "pages": [
+                  "en/api/referencia/api-keys/list-api-keys",
+                  "en/api/referencia/api-keys/create-api-key",
+                  "en/api/referencia/api-keys/delete-api-key"
+                ]
+              },
+              {
+                "group": "Subscription",
+                "pages": [
+                  "en/api/referencia/subscriptions/list-subscriptions",
+                  "en/api/referencia/subscriptions/get-subscription"
+                ]
+              },
+              {
+                "group": "Plans",
+                "pages": [
+                  "en/api/referencia/plans/list-plans",
+                  "en/api/referencia/plans/get-plan"
+                ]
+              },
+              {
+                "group": "Account",
+                "pages": [
+                  "en/api/referencia/users/get-user"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "language": "es",
+        "navbar": {
+          "links": [
+            {
+              "label": "Blog",
+              "href": "https://www.hidepages.com/blog"
+            },
+            {
+              "label": "Soporte",
+              "href": "https://wa.me/5551980417208"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Ir a la app",
+            "href": "https://app.hidepages.com"
+          }
+        },
+        "footer": {
+          "socials": {
+            "website": "https://www.hidepages.com/es"
+          },
+          "links": [
+            {
+              "header": "HidePages",
+              "items": [
+                {
+                  "label": "Sitio",
+                  "href": "https://www.hidepages.com/es"
+                },
+                {
+                  "label": "Blog",
+                  "href": "https://www.hidepages.com/blog"
+                },
+                {
+                  "label": "Filtro de tráfico",
+                  "href": "https://www.hidepages.com/es/filtro-de-trafico"
+                },
+                {
+                  "label": "Precios explicados",
+                  "href": "https://www.hidepages.com/blog/precios-hidepages"
+                }
+              ]
+            }
+          ]
+        },
+        "tabs": [
+          {
+            "tab": "Guía",
+            "groups": [
+              {
+                "group": "Empieza aquí",
+                "pages": [
+                  "es/index",
+                  "es/primeiros-passos"
+                ]
+              },
+              {
+                "group": "Conceptos",
+                "pages": [
+                  "es/conceitos/cloaking",
+                  "es/conceitos/como-decide",
+                  "es/conceitos/modos-de-entrega",
+                  "es/conceitos/estrutura-vs-redirect"
+                ]
+              },
+              {
+                "group": "Dominios",
+                "pages": [
+                  "es/dominios/adicionar-e-dns",
+                  "es/dominios/troubleshooting"
+                ]
+              },
+              {
+                "group": "Builder",
+                "pages": [
+                  "es/builder-v2/visao-geral",
+                  "es/builder-v2/criar-pagina",
+                  "es/builder-v2/blocos",
+                  "es/builder-v2/estilo-e-configuracoes",
+                  "es/builder-v2/video-e-delay",
+                  "es/builder-v2/sub-paginas-e-navegacao",
+                  "es/builder-v2/pagina-e-scripts"
+                ]
+              },
+              {
+                "group": "Campañas",
+                "pages": [
+                  "es/campanhas/criar",
+                  "es/campanhas/hpid",
+                  "es/campanhas/fontes-de-trafego",
+                  "es/campanhas/funil",
+                  "es/campanhas/upsell"
+                ]
+              },
+              {
+                "group": "Tests A/B",
+                "pages": [
+                  "es/testes-ab/visao-geral",
+                  "es/testes-ab/rules-manager"
+                ]
+              },
+              {
+                "group": "Conversiones",
+                "pages": [
+                  "es/conversoes/visao-geral",
+                  "es/conversoes/integrar-gateway",
+                  "es/conversoes/redtrack",
+                  "es/conversoes/n8n"
+                ]
+              },
+              {
+                "group": "Panel y cuenta",
+                "pages": [
+                  "es/painel/dashboard",
+                  "es/conta/workspace",
+                  "es/conta/conta-e-faturamento"
+                ]
+              }
             ]
           },
           {
-            "group": "Páginas",
-            "pages": [
-              "api/referencia/pages/list-pages",
-              "api/referencia/pages/create-page",
-              "api/referencia/pages/get-page",
-              "api/referencia/pages/update-page",
-              "api/referencia/pages/delete-page",
-              "api/referencia/pages/backup-page",
-              "api/referencia/pages/publish-page",
-              "api/referencia/pages/rollback-page"
-            ]
-          },
-          {
-            "group": "Domínios",
-            "pages": [
-              "api/referencia/domains/list-domains",
-              "api/referencia/domains/create-domain",
-              "api/referencia/domains/get-domain",
-              "api/referencia/domains/update-domain",
-              "api/referencia/domains/delete-domain",
-              "api/referencia/domains/get-dns-instructions",
-              "api/referencia/domains/verify-domain"
-            ]
-          },
-          {
-            "group": "Campanhas",
-            "pages": [
-              "api/referencia/campaigns/list-campaigns",
-              "api/referencia/campaigns/create-campaign",
-              "api/referencia/campaigns/get-campaign",
-              "api/referencia/campaigns/update-campaign",
-              "api/referencia/campaigns/delete-campaign",
-              "api/referencia/campaigns/activate-campaign"
-            ]
-          },
-          {
-            "group": "Etapas de funil",
-            "pages": [
-              "api/referencia/funnel-steps/list-by-campaign",
-              "api/referencia/funnel-steps/create-funnel-step",
-              "api/referencia/funnel-steps/get-funnel-step",
-              "api/referencia/funnel-steps/update-funnel-step",
-              "api/referencia/funnel-steps/delete-funnel-step"
-            ]
-          },
-          {
-            "group": "Testes A/B",
-            "pages": [
-              "api/referencia/a-b-tests/list-ab-tests",
-              "api/referencia/a-b-tests/create-ab-test",
-              "api/referencia/a-b-tests/get-ab-test",
-              "api/referencia/a-b-tests/update-ab-test",
-              "api/referencia/a-b-tests/delete-ab-test",
-              "api/referencia/a-b-tests/list-rules",
-              "api/referencia/a-b-tests/add-rule",
-              "api/referencia/a-b-tests/update-rule",
-              "api/referencia/a-b-tests/delete-rule",
-              "api/referencia/a-b-tests/list-variants",
-              "api/referencia/a-b-tests/add-variant",
-              "api/referencia/a-b-tests/update-variant",
-              "api/referencia/a-b-tests/delete-variant"
-            ]
-          },
-          {
-            "group": "Integrações de conversão",
-            "pages": [
-              "api/referencia/conversion-integrations/list",
-              "api/referencia/conversion-integrations/create",
-              "api/referencia/conversion-integrations/get",
-              "api/referencia/conversion-integrations/update",
-              "api/referencia/conversion-integrations/delete"
-            ]
-          },
-          {
-            "group": "Analytics",
-            "pages": [
-              "api/referencia/analytics/get-ab-test-bulk-summary",
-              "api/referencia/analytics/get-ab-test-chart",
-              "api/referencia/analytics/get-ab-test-logs",
-              "api/referencia/analytics/get-ab-test-summary",
-              "api/referencia/analytics/get-campaign-summary",
-              "api/referencia/analytics/get-bulk-summary",
-              "api/referencia/analytics/get-chart",
-              "api/referencia/analytics/get-funnel-steps",
-              "api/referencia/analytics/get-logs",
-              "api/referencia/analytics/get-summary"
-            ]
-          },
-          {
-            "group": "Pastas",
-            "pages": [
-              "api/referencia/folders/list-folders",
-              "api/referencia/folders/create-folder",
-              "api/referencia/folders/update-folder",
-              "api/referencia/folders/delete-folder"
-            ]
-          },
-          {
-            "group": "Tags",
-            "pages": [
-              "api/referencia/tags/list-tags",
-              "api/referencia/tags/create-tag",
-              "api/referencia/tags/update-tag",
-              "api/referencia/tags/delete-tag"
-            ]
-          },
-          {
-            "group": "Templates",
-            "pages": [
-              "api/referencia/templates/list-templates",
-              "api/referencia/templates/get-template"
-            ]
-          },
-          {
-            "group": "Elementos",
-            "pages": [
-              "api/referencia/elements/list-elements"
-            ]
-          },
-          {
-            "group": "Workspaces e membros",
-            "pages": [
-              "api/referencia/workspaces/list-workspaces",
-              "api/referencia/workspaces/accept-invite",
-              "api/referencia/workspaces/get-workspace",
-              "api/referencia/workspaces/update-workspace",
-              "api/referencia/workspaces/list-invites",
-              "api/referencia/workspaces/create-invite",
-              "api/referencia/workspaces/revoke-invite",
-              "api/referencia/workspaces/create-invite-link",
-              "api/referencia/workspaces/leave-workspace",
-              "api/referencia/workspaces/list-members",
-              "api/referencia/workspaces/update-member",
-              "api/referencia/workspaces/remove-member",
-              "api/referencia/workspaces/switch-workspace"
-            ]
-          },
-          {
-            "group": "Chaves de API",
-            "pages": [
-              "api/referencia/api-keys/list-api-keys",
-              "api/referencia/api-keys/create-api-key",
-              "api/referencia/api-keys/delete-api-key"
-            ]
-          },
-          {
-            "group": "Assinatura",
-            "pages": [
-              "api/referencia/subscriptions/list-subscriptions",
-              "api/referencia/subscriptions/get-subscription"
-            ]
-          },
-          {
-            "group": "Planos",
-            "pages": [
-              "api/referencia/plans/list-plans",
-              "api/referencia/plans/get-plan"
-            ]
-          },
-          {
-            "group": "Conta",
-            "pages": [
-              "api/referencia/users/get-user"
+            "tab": "API",
+            "groups": [
+              {
+                "group": "Empieza aquí",
+                "pages": [
+                  "es/api/introducao",
+                  "es/api/autenticacao",
+                  "es/api/erros",
+                  "es/api/paginacao"
+                ]
+              },
+              {
+                "group": "Guías",
+                "pages": [
+                  "es/api/guias/paginas",
+                  "es/api/guias/dominios",
+                  "es/api/guias/campanhas",
+                  "es/api/guias/analytics"
+                ]
+              },
+              {
+                "group": "Páginas",
+                "pages": [
+                  "es/api/referencia/pages/list-pages",
+                  "es/api/referencia/pages/create-page",
+                  "es/api/referencia/pages/get-page",
+                  "es/api/referencia/pages/update-page",
+                  "es/api/referencia/pages/delete-page",
+                  "es/api/referencia/pages/backup-page",
+                  "es/api/referencia/pages/publish-page",
+                  "es/api/referencia/pages/rollback-page"
+                ]
+              },
+              {
+                "group": "Dominios",
+                "pages": [
+                  "es/api/referencia/domains/list-domains",
+                  "es/api/referencia/domains/create-domain",
+                  "es/api/referencia/domains/get-domain",
+                  "es/api/referencia/domains/update-domain",
+                  "es/api/referencia/domains/delete-domain",
+                  "es/api/referencia/domains/get-dns-instructions",
+                  "es/api/referencia/domains/verify-domain"
+                ]
+              },
+              {
+                "group": "Campañas",
+                "pages": [
+                  "es/api/referencia/campaigns/list-campaigns",
+                  "es/api/referencia/campaigns/create-campaign",
+                  "es/api/referencia/campaigns/get-campaign",
+                  "es/api/referencia/campaigns/update-campaign",
+                  "es/api/referencia/campaigns/delete-campaign",
+                  "es/api/referencia/campaigns/activate-campaign"
+                ]
+              },
+              {
+                "group": "Pasos del embudo",
+                "pages": [
+                  "es/api/referencia/funnel-steps/list-by-campaign",
+                  "es/api/referencia/funnel-steps/create-funnel-step",
+                  "es/api/referencia/funnel-steps/get-funnel-step",
+                  "es/api/referencia/funnel-steps/update-funnel-step",
+                  "es/api/referencia/funnel-steps/delete-funnel-step"
+                ]
+              },
+              {
+                "group": "Tests A/B",
+                "pages": [
+                  "es/api/referencia/a-b-tests/list-ab-tests",
+                  "es/api/referencia/a-b-tests/create-ab-test",
+                  "es/api/referencia/a-b-tests/get-ab-test",
+                  "es/api/referencia/a-b-tests/update-ab-test",
+                  "es/api/referencia/a-b-tests/delete-ab-test",
+                  "es/api/referencia/a-b-tests/list-rules",
+                  "es/api/referencia/a-b-tests/add-rule",
+                  "es/api/referencia/a-b-tests/update-rule",
+                  "es/api/referencia/a-b-tests/delete-rule",
+                  "es/api/referencia/a-b-tests/list-variants",
+                  "es/api/referencia/a-b-tests/add-variant",
+                  "es/api/referencia/a-b-tests/update-variant",
+                  "es/api/referencia/a-b-tests/delete-variant"
+                ]
+              },
+              {
+                "group": "Integraciones de conversión",
+                "pages": [
+                  "es/api/referencia/conversion-integrations/list",
+                  "es/api/referencia/conversion-integrations/create",
+                  "es/api/referencia/conversion-integrations/get",
+                  "es/api/referencia/conversion-integrations/update",
+                  "es/api/referencia/conversion-integrations/delete"
+                ]
+              },
+              {
+                "group": "Analytics",
+                "pages": [
+                  "es/api/referencia/analytics/get-ab-test-bulk-summary",
+                  "es/api/referencia/analytics/get-ab-test-chart",
+                  "es/api/referencia/analytics/get-ab-test-logs",
+                  "es/api/referencia/analytics/get-ab-test-summary",
+                  "es/api/referencia/analytics/get-campaign-summary",
+                  "es/api/referencia/analytics/get-bulk-summary",
+                  "es/api/referencia/analytics/get-chart",
+                  "es/api/referencia/analytics/get-funnel-steps",
+                  "es/api/referencia/analytics/get-logs",
+                  "es/api/referencia/analytics/get-summary"
+                ]
+              },
+              {
+                "group": "Carpetas",
+                "pages": [
+                  "es/api/referencia/folders/list-folders",
+                  "es/api/referencia/folders/create-folder",
+                  "es/api/referencia/folders/update-folder",
+                  "es/api/referencia/folders/delete-folder"
+                ]
+              },
+              {
+                "group": "Tags",
+                "pages": [
+                  "es/api/referencia/tags/list-tags",
+                  "es/api/referencia/tags/create-tag",
+                  "es/api/referencia/tags/update-tag",
+                  "es/api/referencia/tags/delete-tag"
+                ]
+              },
+              {
+                "group": "Plantillas",
+                "pages": [
+                  "es/api/referencia/templates/list-templates",
+                  "es/api/referencia/templates/get-template"
+                ]
+              },
+              {
+                "group": "Elementos",
+                "pages": [
+                  "es/api/referencia/elements/list-elements"
+                ]
+              },
+              {
+                "group": "Workspaces y miembros",
+                "pages": [
+                  "es/api/referencia/workspaces/list-workspaces",
+                  "es/api/referencia/workspaces/accept-invite",
+                  "es/api/referencia/workspaces/get-workspace",
+                  "es/api/referencia/workspaces/update-workspace",
+                  "es/api/referencia/workspaces/list-invites",
+                  "es/api/referencia/workspaces/create-invite",
+                  "es/api/referencia/workspaces/revoke-invite",
+                  "es/api/referencia/workspaces/create-invite-link",
+                  "es/api/referencia/workspaces/leave-workspace",
+                  "es/api/referencia/workspaces/list-members",
+                  "es/api/referencia/workspaces/update-member",
+                  "es/api/referencia/workspaces/remove-member",
+                  "es/api/referencia/workspaces/switch-workspace"
+                ]
+              },
+              {
+                "group": "Claves de API",
+                "pages": [
+                  "es/api/referencia/api-keys/list-api-keys",
+                  "es/api/referencia/api-keys/create-api-key",
+                  "es/api/referencia/api-keys/delete-api-key"
+                ]
+              },
+              {
+                "group": "Suscripción",
+                "pages": [
+                  "es/api/referencia/subscriptions/list-subscriptions",
+                  "es/api/referencia/subscriptions/get-subscription"
+                ]
+              },
+              {
+                "group": "Planes",
+                "pages": [
+                  "es/api/referencia/plans/list-plans",
+                  "es/api/referencia/plans/get-plan"
+                ]
+              },
+              {
+                "group": "Cuenta",
+                "pages": [
+                  "es/api/referencia/users/get-user"
+                ]
+              }
             ]
           }
         ]

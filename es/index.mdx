@@ -1,0 +1,79 @@
+---
+title: "Qué es HidePages"
+icon: "house"
+description: "La plataforma todo en uno para construir, alojar, proteger y rastrear tus páginas de tráfico pago, sin redirección."
+---
+
+**HidePages** es una plataforma **todo en uno** para quienes corren **tráfico pago** y necesitan proteger sus ofertas. En un solo lugar:
+
+<CardGroup cols={2}>
+  <Card title="Construyes las páginas" icon="pen-ruler">
+    Editor visual de arrastrar y soltar (o clona/importa una página lista). Sin builder externo.
+  </Card>
+  <Card title="Las alojas en tu dominio" icon="globe">
+    Conecta tu propio dominio. Las páginas se sirven directamente en él.
+  </Card>
+  <Card title="Filtras el tráfico (cloaking)" icon="shield-halved">
+    Cada visita se clasifica y se enruta en tiempo real: el comprador ve la oferta y el revisor o bot ve la página segura.
+  </Card>
+  <Card title="Rastreas las conversiones" icon="chart-line">
+    Integración con plataformas de pago y RedTrack para atribuir cada venta a la campaña y la página correctas.
+  </Card>
+</CardGroup>
+
+<Note>
+El mejor resultado viene de las **páginas construidas en el Builder de HidePages**: se sirven en tu dominio sin redirección, reciben el rastreo de conversiones y corren el embudo. Las páginas que ya existen en otra dirección también se pueden usar, con los modos **Mirror** y **Redirect**. [Compara los tres modos](/es/conceitos/modos-de-entrega).
+</Note>
+
+## El problema que resuelve
+
+Las redes de anuncios (Google, Meta, TikTok, Taboola, Outbrain, anuncios nativos…) revisan tus páginas con **revisores humanos, robots y herramientas de verificación**. Si ven una oferta agresiva, la cuenta y la campaña se caen.
+
+HidePages pone una **capa de filtrado** entre el anuncio y la página. Distingue **a quien realmente hizo clic en el anuncio pago** (tu comprador) de **quien está inspeccionando** (revisor, crawler, bot, VPN de datacenter), y le muestra a cada uno una página distinta, **en la misma URL**.
+
+## Las tres páginas
+
+Toda campaña trabaja con hasta tres páginas. Este es el vocabulario que vas a ver en todo el panel:
+
+<CardGroup cols={3}>
+  <Card title="White Page" icon="shield-check">
+    La página **segura**. Es lo que ven los revisores, los bots y el tráfico sospechoso. Debe cumplir al 100 % las políticas de la red.
+  </Card>
+  <Card title="Black Page" icon="fire">
+    La página de **oferta** (la que convierte). Solo se muestra al tráfico humano aprobado que vino del anuncio pago.
+  </Card>
+  <Card title="Gray Page" icon="circle-half-stroke">
+    Una página **intermedia** para tráfico sospechoso (opcional y solo en campañas de Meta). Si no está configurada, el sospechoso cae en la White.
+  </Card>
+</CardGroup>
+
+<Info>
+En el editor y en las campañas los nombres son exactamente estos: **White Page**, **Black Page** y **Gray Page**. Tenlos presentes, porque aparecen todo el tiempo.
+</Info>
+
+## El diferencial: sin redirección
+
+La mayoría de los cloakers hace un **redirect**: el clic cae en una URL y es *lanzado* a otra URL de oferta, en otro dominio. Ese "salto" es visible, y es justamente lo que detectan los escáneres y las redes de anuncios.
+
+HidePages **no redirige**. El revisor y el comprador piden la **misma URL** y reciben contenidos distintos en la **misma respuesta**, todo en **tu propio dominio**. El embudo completo (oferta, upsells, agradecimiento) cambia de página *por dentro*, sin moverse de la dirección.
+
+<Card title="Estructura (dome) vs redirección" icon="diagram-project" href="/es/conceitos/estrutura-vs-redirect" horizontal>
+  Por qué servir la página "en el lugar" es más discreto que redirigir.
+</Card>
+
+## Por dónde empezar
+
+<CardGroup cols={2}>
+  <Card title="Cómo empezar" icon="rocket" href="/es/primeiros-passos">
+    La guía paso a paso del panel: dominio, página y campaña.
+  </Card>
+  <Card title="Qué es el cloaking" icon="mask" href="/es/conceitos/cloaking">
+    White, Black y Gray en la práctica, y cómo decide HidePages.
+  </Card>
+  <Card title="Agregar un dominio" icon="globe" href="/es/dominios/adicionar-e-dns">
+    Conecta tu dominio y configura el DNS paso a paso.
+  </Card>
+  <Card title="Crear una campaña" icon="bullseye" href="/es/campanhas/criar">
+    Une dominio, páginas y reglas de filtrado.
+  </Card>
+</CardGroup>

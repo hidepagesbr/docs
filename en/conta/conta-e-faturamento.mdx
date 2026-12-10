@@ -1,0 +1,65 @@
+---
+title: "Account, billing and API keys"
+icon: "user-gear"
+description: "Your profile, the report timezone, your plan, request usage and API keys."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+## Account
+
+**Account** holds your contact details.
+
+<Print src="conta/perfil" alt="Account screen with My profile and Account timezone" />
+
+- **Name** and **WhatsApp**: support uses WhatsApp to reach you. Include the country code.
+- **Email**: it's your login and can't be changed here.
+
+### Timezone
+
+The **Account timezone** sets the time shown in the access logs and charts. Pick the timezone and click **Save**.
+
+## Billing
+
+Under **Billing**, you see your plan, usage and what the plan includes.
+
+<Print src="conta/faturamento" alt="Billing screen with the current plan, request usage and plan limits" />
+
+- **Current Plan**: the plan, its status, the start of the period and the next charge. **Manage Billing** opens the payment area, where you change your card and download invoices.
+- **Request Usage**: how many requests the workspace has used in the period and when the counter resets. Usage also shows at the bottom of the sidebar.
+- **Plan Limits**: campaigns, pages, domains and requests per month, the price of extra requests and the included features, like A/B Test, sub-pages, Upsell Funnel and suspicious connection detection.
+- **Change Plan**: to upgrade or downgrade.
+
+To compare plans and understand the cost per thousand requests, see [HidePages pricing explained](https://www.hidepages.com/blog/hidepages-pricing-explained).
+
+<Info>
+When the subscription has a problem, campaigns change status: **Subscription Blocked**, **Quota Exceeded** or **Payment Pending**. See [campaign statuses](/en/campanhas/criar#campaign-status).
+</Info>
+
+## API keys
+
+Under **API Keys**, you create the keys to use the [HidePages API](/en/api/introducao).
+
+<Print src="conta/chaves-api" alt="API Keys screen with the key list and the How to use the API block" />
+
+<Steps>
+  <Step title="New API Key">
+    Give it a name that says where it'll be used and click **Create key**.
+
+    <Print src="conta/chave-nova" alt="Create API Key dialog with the Key name field" />
+  </Step>
+  <Step title="Copy the key">
+    The key starts with `hp_live_` and is shown **only once**, right after you create it. Store it somewhere safe.
+  </Step>
+  <Step title="Use it in the X-API-Key header">
+    ```bash
+    curl https://api.hidepages.com/v1/pages \
+      -H "X-API-Key: hp_live_..." \
+      -H "Accept: application/json"
+    ```
+  </Step>
+</Steps>
+
+<Warning>
+The key gives access to the whole workspace. Don't put it in pages, public repositories or screenshots. If it leaks, delete it from the list (trash icon) and create another one.
+</Warning>

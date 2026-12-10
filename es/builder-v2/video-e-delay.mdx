@@ -1,0 +1,75 @@
+---
+title: "Video y delay de oferta"
+icon: "stopwatch"
+description: "Agrega el reproductor VTurb y revela la oferta por tiempo o por el progreso del video, sin código."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+El Builder tiene **delay de oferta** nativo: ocultas la oferta hasta el momento justo de la VSL eligiendo una opción en el panel, sin pegar scripts.
+
+## 1. Agrega el video
+
+<Steps>
+  <Step title="Arrastra el widget Video a la página" />
+  <Step title="Abre Ajustes → Video">
+    <Print src="builder/video-ajustes" alt="Ajustes del widget Video con Nombre del video, Proveedor VTurb y Código de inserción" />
+
+    - **Nombre del video**: un nombre para reconocer este reproductor en la lista del delay.
+    - **Proveedor**: **VTurb**.
+    - **Código de inserción**: pega el código de VTurb. También acepta solo la URL del script del reproductor. El **ID del video VTurb** y el **ID de la cuenta VTurb** se detectan solos.
+  </Step>
+</Steps>
+
+<Tip>
+Ponle un nombre claro al video, como "VSL principal". Con ese nombre conectas el delay al reproductor correcto.
+</Tip>
+
+## 2. Configura el delay
+
+El delay funciona en cualquier elemento: la sección de precios, un botón, un contenedor entero.
+
+<Steps>
+  <Step title="Selecciona el elemento de la oferta" />
+  <Step title="Abre Ajustes → Retardo">
+    En **Retardo de visibilidad**, elige el modo:
+
+    <Print src="builder/atraso-opcoes" alt="Opciones de Retardo de visibilidad: Sin retardo, Temporizador y Progreso del video" />
+
+    | Modo | Qué hace |
+    |---|---|
+    | **Sin retardo** | El elemento siempre está visible. |
+    | **Temporizador** | Lo revela después de X segundos en la página (**Retardo (segundos)**). |
+    | **Progreso del video** | Lo revela cuando el video llega a X segundos vistos. |
+  </Step>
+  <Step title="En Progreso del video, conéctalo al reproductor">
+    - **Video**: elige el reproductor por su nombre.
+    - **Revelar en (segundos)**: el punto del video en que aparece la oferta. `2400` son 40 minutos.
+    - **Revelar por variante A/B** (opcional): cuando VTurb tiene un test A/B de video, define un tiempo por variante. **Actualizar variantes de VTurb** trae la lista.
+  </Step>
+  <Step title="(Opcional) Desplazar al revelar">
+    Hace que la página se desplace sola hasta la oferta cuando aparece.
+  </Step>
+</Steps>
+
+## Cómo queda una VSL
+
+<Steps>
+  <Step title="Video arriba">
+    Widget **Video** con VTurb y un nombre.
+  </Step>
+  <Step title="Oferta con delay">
+    La sección de precios con **Progreso del video**, conectada al video, **Revelar en** en el momento del pitch y **Desplazar al revelar** activado.
+  </Step>
+  <Step title="Publica y revisa">
+    Publica y abre **Vista previa**: la oferta aparece cuando el video llega al tiempo definido.
+  </Step>
+</Steps>
+
+<Note>
+Para editar un elemento oculto por el delay, usa **Mostrar ocultos** en la parte inferior del canvas. Muestra los elementos ocultos solo dentro del editor.
+</Note>
+
+<Card title="Siguiente: subpáginas y navegación" icon="diagram-project" href="/es/builder-v2/sub-paginas-e-navegacao" horizontal>
+  Arma un embudo dentro de la misma página.
+</Card>

@@ -1,0 +1,96 @@
+---
+title: "Estructura (dome) vs redirección"
+icon: "diagram-project"
+description: "Por qué HidePages sirve la oferta 'en el lugar', sin redirect, y cómo se compara con The White Rabbit (TWR) y CloakUp."
+---
+
+Este es el diferencial central de HidePages. Entenderlo es entender **por qué nuestra estructura escala con menos bloqueos** que un cloaker tradicional.
+
+## Los dos modelos
+
+<Columns cols={2}>
+  <Card title="Cloaker de redirección" icon="right-left" color="#B45309">
+    **TWR, CloakUp y la mayoría.** El clic cae en una URL (el "filtro") y, si se aprueba, se **redirige** a *otra* URL, normalmente en **otro dominio**, donde está la oferta. Hay un **salto** entre la página que aprobó la red y la página que ve el comprador.
+  </Card>
+  <Card title="Estructura HidePages (dome)" icon="cube" color="#2942B8">
+    **Sin redirect.** El clic cae en **tu dominio** y la página se arma **ahí mismo**, en la misma URL. El revisor y el comprador piden la misma dirección y reciben HTML distinto **en la misma respuesta**. Sin segundo dominio, sin salto.
+  </Card>
+</Columns>
+
+## Por qué la redirección es riesgosa
+
+El redirect resuelve el problema de mostrar páginas distintas, pero deja un **rastro** que es justamente lo que buscan las redes y los escáneres:
+
+<AccordionGroup>
+  <Accordion title="La barra de direcciones cambia" icon="link">
+    El visitante (y cualquier revisor que esté mirando) ve la URL saltar de un dominio a otro. La URL que se envió con el anuncio **no es** la URL final, y esa diferencia es una señal clásica de cloaking.
+  </Accordion>
+  <Accordion title="Los crawlers siguen el salto" icon="robot">
+    El crawler de la red de anuncios no se detiene en la primera URL: sigue el redirect. Cuando llega al segundo dominio, encuentra la oferta real. El "filtro" solo retrasó el descubrimiento.
+  </Accordion>
+  <Accordion title="Escáneres de redirect y Safe Browsing" icon="magnifying-glass">
+    Existen herramientas dedicadas a mapear **cadenas de redirect**. Un salto a un dominio de oferta recién creado, sin historial, enciende alertas en verificadores y en Google Safe Browsing.
+  </Accordion>
+  <Accordion title="Dos dominios para correlacionar" icon="sitemap">
+    Tener la oferta en un dominio aparte significa que existe una **segunda propiedad** que puede ser encontrada, denunciada y vinculada a tu cuenta. Es más superficie para quemar.
+  </Accordion>
+</AccordionGroup>
+
+## Cómo lo hace distinto HidePages
+
+<Steps>
+  <Step title="Una URL, dos respuestas">
+    Un revisor y un comprador acceden a **exactamente la misma dirección** (`tudominio.com/tu-oferta`). HidePages decide en el momento y devuelve el HTML correcto en una **única respuesta 200**; la barra de direcciones nunca cambia.
+  </Step>
+  <Step title="Todo en tu dominio">
+    La White Page, la Black Page y la Gray Page están **alojadas por ti, en tu dominio**. Para un escáner, el sitio parece una propiedad única y coherente, porque eso es lo que es.
+  </Step>
+  <Step title="El embudo cambia de página por dentro">
+    Oferta, upsell, downsell y página de agradecimiento forman parte de una **única estructura** (de ahí "dome"). Al avanzar en el embudo, el contenido se **reemplaza internamente** en la misma página, sin navegar hacia afuera. No aparece una nueva URL de checkout en cada paso para ser rastreada.
+  </Step>
+</Steps>
+
+<Note>
+En la práctica: **no hay un "salto" que detectar ni un segundo dominio que correlacionar.** Cuando el crawler de la red accede a la página (llegando sin el clic real del anuncio, muchas veces desde una IP de datacenter), se le sirve **genuinamente la White Page**, en tu dominio, y ve un sitio normal y bien alojado.
+</Note>
+
+## Comparativa directa
+
+| Recurso | HidePages | The White Rabbit | CloakUp |
+|---|---|---|---|
+| Modelo de entrega | **Sin redirect** (misma URL) | Redirect tradicional | Redirect tradicional |
+| Dónde se sirve la oferta | En **tu** dominio | Dominio/URL aparte | Dominio/URL aparte |
+| Creador de páginas | **Nativo, integrado** | Limitado / externo | Externo |
+| Alojamiento de las páginas | **Incluido** | Lo configuras tú | Lo configuras tú |
+| Safe page | **Dinámica** (White/Gray por acceso) | Estática | Estática |
+| Embudo (upsell/downsell) | **Inline, misma estructura** | Páginas/URL separadas | Páginas/URL separadas |
+| Filtrado | **Avanzado, en tiempo real** | Básico a intermedio | Intermedio |
+| Huella en el recorrido | **Menor** (un dominio, un salto) | Mayor (varios saltos/dominios) | Mayor |
+| Logs de acceso | **En tiempo real**, con el motivo | Variable | Variable |
+
+<Info>
+En resumen: TWR y CloakUp siguen el modelo clásico de **filtrar a nivel de campaña y redirigir**. HidePages controla el **flujo completo** (páginas, alojamiento, filtrado y enrutamiento) en un único producto y un único dominio.
+</Info>
+
+## Lo que ganas con esto
+
+- **Menor huella** → menos señales para que la red y los escáneres crucen.
+- **Escala con más seguridad** → sin cadenas de redirect que se vuelven predecibles con volumen.
+- **Menos piezas que gestionar** → no mantienes un builder externo, un alojamiento aparte y un cloaker separado; todo es el mismo producto.
+- **Coherencia** → la URL que envías con el anuncio es la misma que sirve todo, de principio a fin.
+
+## Próximos pasos
+
+<CardGroup cols={2}>
+  <Card title="Cómo decide HidePages quién ve qué" icon="filter" href="/es/conceitos/como-decide">
+    Las señales detrás de la decisión en tiempo real.
+  </Card>
+  <Card title="Nativo, Mirror y Redirect" icon="shuffle" href="/es/conceitos/modos-de-entrega">
+    Cómo elegir el modo de cada página en la campaña.
+  </Card>
+</CardGroup>
+
+## Lee también en el blog
+
+- [Cloaker sin redirección: cómo funciona el Zero-Redirect](https://www.hidepages.com/blog/cloaker-sin-redireccion)
+- [Redirect y CPM: velocidad, señal del píxel y CPA](https://www.hidepages.com/blog/redirect-cpm-pixel-sin-redirect)

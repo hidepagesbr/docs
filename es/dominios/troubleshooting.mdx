@@ -1,0 +1,56 @@
+---
+title: "Dominios: estados y problemas comunes"
+icon: "wrench"
+description: "Resuelve un dominio trabado en Pendiente, la verificación de propiedad, la eliminación bloqueada y los conflictos de DNS."
+---
+
+Aquí reunimos los problemas más comunes con dominios y cómo resolver cada uno.
+
+<AccordionGroup>
+  <Accordion title="El dominio está trabado en 'Pendiente'" icon="clock">
+    Casi siempre es el DNS. Revisa:
+
+    1. **¿Existe el registro correcto?** Raíz → registro **A**; subdominio → registro **CNAME**.
+    2. **¿El valor es exacto?** Compáralo con el diálogo **Configuración DNS** (ícono **Instrucciones DNS** en la fila del dominio). Usa los botones de copiar.
+    3. **¿El proxy está desactivado?** En Cloudflare, el registro tiene que estar como **"DNS only"** (nube gris).
+    4. **¿Ya se propagó?** Puede tardar hasta **48 h**. Revísalo en [whatsmydns.net](https://www.whatsmydns.net).
+    5. Usa el ícono **Verificar Estado** en la fila del dominio para forzar una nueva verificación.
+  </Accordion>
+
+  <Accordion title="Aparece 'Verificación Necesaria'" icon="shield-halved">
+    El dominio ya está registrado en otra cuenta/proyecto. Tienes que demostrar la propiedad agregando el registro **TXT** que aparece en el diálogo:
+
+    1. Abre el panel de DNS del dominio.
+    2. Crea el **TXT** (Tipo / Nombre / Valor exactamente como se muestra).
+    3. Vuelve y haz clic en **Verificar Estado**.
+    4. Después de verificado, puedes eliminar el TXT.
+  </Accordion>
+
+  <Accordion title="No puedo eliminar el dominio" icon="trash-can">
+    Un dominio **no se puede eliminar mientras tenga campañas asociadas**. El mensaje es:
+
+    > *"No se Puede Eliminar el Dominio": el dominio tiene campaña(s) asociada(s).*
+
+    Elimina las campañas que usan ese dominio e inténtalo de nuevo.
+  </Accordion>
+
+  <Accordion title="Edité el nombre del dominio y las campañas volvieron a 'Pendiente'" icon="pen">
+    Es lo esperado. Cambiar el dominio hace que HidePages **lo registre de nuevo**, así que vuelve a **Pendiente** hasta que el DNS se verifique otra vez. Reconfigura/actualiza el DNS y espera a que pase a **OK**; las campañas vuelven a **Activa** solas.
+  </Accordion>
+
+  <Accordion title="Mi campaña está 'Pendiente' y el dominio está OK" icon="circle-exclamation">
+    Si el dominio ya está **OK**, el problema suele ser una **página en borrador**. La campaña solo queda **Activa** cuando **todas** sus páginas **Nativas** están **publicadas**. Las páginas en Mirror o Redirect no necesitan publicarse. Publica cada página nativa y la campaña se reactiva sola.
+  </Accordion>
+
+  <Accordion title="Hay otros registros en el mismo nombre (conflicto)" icon="triangle-exclamation">
+    Si ya hay un registro **A**/**AAAA**/**CNAME** que apunta ese mismo nombre a otro servicio, **entra en conflicto** con el registro de HidePages. Elimina o ajusta los registros viejos para que solo el registro indicado responda por ese nombre.
+  </Accordion>
+
+  <Accordion title="Los filtros de cloaking parecen no funcionar" icon="user-secret">
+    El sospechoso número uno es el **proxy de Cloudflare activado** (nube naranja). Con él activo, la IP y las cabeceras reales del visitante llegan enmascaradas y el filtro pierde precisión. Deja el registro como **"DNS only"**.
+  </Accordion>
+</AccordionGroup>
+
+<Info>
+¿Sigue trabado después de revisar todo esto? Habla con **Soporte** (botón de WhatsApp en el panel) indicando el dominio y una captura de tu configuración de DNS.
+</Info>

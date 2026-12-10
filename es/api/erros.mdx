@@ -1,0 +1,88 @@
+---
+title: "Errores y límites"
+icon: "triangle-exclamation"
+description: "Un envelope, códigos estables para que los manejes, y los límites que aplican la API y el edge."
+---
+
+Todo error usa el mismo envelope:
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "pageType must be one of [black, white, gray]",
+    "field": "pageType",
+    "timestamp": "2026-09-22T17:15:06Z"
+  }
+}
+```
+
+Maneja los errores por el **`code`**, que es estable. El `message` es para personas y puede
+cambiar. `field` nombra el campo de la solicitud con problema, cuando el error es sobre un campo.
+
+## Códigos
+
+| HTTP | `code` | Cuándo |
+|---|---|---|
+| 400 | `VALIDATION_ERROR` | Body malformado, campo desconocido, parámetro ausente o con formato incorrecto, valor de enum inválido |
+| 401 | `UNAUTHORIZED` | `X-API-Key` ausente, inválida, revocada o expirada |
+| 403 | `FORBIDDEN` | Autenticado, pero sin permiso para la acción en ese workspace |
+| 403 | `SUBSCRIPTION_INACTIVE` | La suscripción de la cuenta no está activa |
+| 403 | `MAINTENANCE_MODE` | Ventana de mantenimiento |
+| 404 | `RESOURCE_NOT_FOUND` | El recurso no existe, o tu clave no puede alcanzarlo |
+| 405 | `METHOD_NOT_ALLOWED` | Método HTTP no soportado en esa ruta |
+| 409 | `CONFLICT` | Unicidad violada (slug, hostname), o el recurso todavía está en uso por otro |
+| 415 | `UNSUPPORTED_MEDIA_TYPE` | Escritura sin `Content-Type: application/json` |
+| 422 | `QUOTA_EXCEEDED` | Se alcanzó un límite del plan; `field` dice cuál (`max_pages`, `max_domains`, `max_campaigns`) |
+| 429 | `RATE_LIMIT_EXCEEDED` | Límite de solicitudes o de intentos de autenticación; ver abajo |
+| 503 | `ANALYTICS_UNAVAILABLE` | El almacén de analytics no respondió. Nunca se reemplaza por ceros |
+| 503 | `DOMAIN_SERVICE_UNAVAILABLE` | El servicio de dominios no respondió; no se cambió nada |
+| 500 | `INTERNAL_ERROR` | Falla inesperada. Nunca expone detalles internos |
+
+Toda respuesta **503** trae el header `Retry-After` en segundos. Todo **429** trae `Retry-After`
+y el campo `retryAfter` en el body.
+
+## Respuestas 207
+
+Dos escrituras pueden responder **207 Multi-Status**: la operación principal se hizo, y una parte
+secundaria no.
+
+- `POST /v1/pages` y `PATCH /v1/pages/{id}`: la página se guardó, pero una o más imágenes no se
+  pudieron re-alojar. El body trae `imageRehosting` diciendo cuáles.
+- `POST /v1/pages/{id}/publish`: la página se publicó, pero una de las cachés que están entre la
+  plataforma y el visitante todavía no confirmó. El body trae `propagation` con
+  `retryAfterSeconds`. Consulta [Páginas y publicación](/es/api/guias/paginas#propagación).
+
+<Tip>
+Trata **cualquier 2xx como éxito**. Un cliente que solo acepta 200 va a tratar un 207 como falla
+y rehacer una operación que ya salió bien.
+</Tip>
+
+## Límites de solicitudes
+
+Hay dos límites, y responden de forma distinta:
+
+| Dónde | Límite | Cómo responde |
+|---|---|---|
+| La API, por clave | 120 solicitudes por minuto, disponibles de una vez | 429 en JSON con `RATE_LIMIT_EXCEEDED` y `retryAfter` |
+| El edge, por dirección IP | 60 solicitudes cada 10 segundos | 429 en HTML, sin envelope JSON |
+
+Un dashboard o un script que dispara muchas llamadas de una vez choca primero con el límite del
+edge. Distribuye las llamadas y maneja el 429 leyendo el `Content-Type`: si no es JSON, es el edge.
+
+Además hay un límite de **intentos de autenticación**: diez fallas de clave en un intervalo de
+cinco minutos, desde la misma dirección, bloquean la dirección por el resto del intervalo, incluso
+para claves válidas. El body dice "Too many failed authentication attempts". Una integración que
+insiste con una clave revocada se bloquea a sí misma.
+
+## Límites del plan
+
+Páginas, dominios y campañas cuentan contra la **cuenta**, no contra el workspace. Al alcanzar el
+límite, la creación responde **422 `QUOTA_EXCEEDED`** con `field` nombrando el límite. La pantalla
+de planes muestra el uso actual.
+
+## Tamaño del body
+
+El contenido de una página (HTML y CSS dentro de `elements`) puede ser grande, y se acepta. Una
+página suele quedar muy por debajo de algunos megabytes; si la tuya lo supera, el problema
+normalmente es una imagen en `data:` URI, que la API re-aloja por ti cuando la envías como URL.

@@ -1,0 +1,78 @@
+---
+title: "Style and settings"
+icon: "sliders"
+description: "The Builder inspector: the Style tab for appearance and the Settings tab for navigation, delay and each widget's options."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+Select an element on the canvas (or in **Layers**) and the inspector on the right shows two tabs: **Style** and **Settings**.
+
+<Print src="builder/editor-selecionado" alt="Button selected on the canvas with the inspector open on the Style tab" />
+
+## Style
+
+How the element looks.
+
+<Print src="builder/inspetor-estilo" alt="Inspector Style tab" />
+
+| Section | What it controls |
+|---|---|
+| **Spacing** | Inner and outer spacing. |
+| **Size** | Full, auto or fixed width. |
+| **Colors** | Text and background color. |
+| **Text** | Font, size, weight and alignment. |
+| **Alignment** | The element's position within the block. |
+| **Borders and corners** | Border, border color and rounding. |
+| **Shadow** | Shadow intensity. |
+| **Advanced (CSS)** | Any CSS property of the element. |
+
+<Tip>
+Style applies **per device**. Switch to **Tablet** or **Mobile** at the bottom of the canvas and adjust each one separately.
+</Tip>
+
+## Settings
+
+How the element behaves. The sections change depending on the selected widget.
+
+<Print src="builder/inspetor-ajustes-botao" alt="Settings tab of a button with the Navigation and Delay sections" />
+
+### Navigation
+
+Sets where the element takes the visitor. Works on buttons, images and text.
+
+<Print src="builder/navegacao" alt="Navigation section with the Destination pointing to the Offer sub-page" />
+
+| Destination | What it does |
+|---|---|
+| **None** | The element doesn't lead anywhere. |
+| *A sub-page* | Goes to another sub-page of the funnel, without changing the URL. |
+| **External URL** | Goes to another address, such as the checkout. |
+| **Upsell checkout** | Passes through the domain of a [Universal upsell](/en/campanhas/upsell) campaign before going to the checkout. |
+
+<Print src="builder/navegacao-destinos" alt="Destination list: None, Offer, External URL and Upsell checkout" />
+
+### Delay
+
+Hides the element until some time has passed or a video reaches a certain point. This is the **offer delay**. See [Video and delay](/en/builder-v2/video-e-delay).
+
+### Widget settings
+
+<AccordionGroup>
+  <Accordion title="Image" icon="image">
+    Upload a JPG, PNG or WEBP up to **1 MB** and set the **Alt text**.
+  </Accordion>
+  <Accordion title="Video" icon="play">
+    VTurb provider and embed code. See [Video and delay](/en/builder-v2/video-e-delay).
+  </Accordion>
+  <Accordion title="HTML" icon="code">
+    The block's HTML content, with a larger code editor.
+  </Accordion>
+  <Accordion title="Ready-made sections" icon="table-cells">
+    DTC, Header, Comments, Accordion and Guarantee have their template picker here.
+  </Accordion>
+</AccordionGroup>
+
+<Card title="Next: video and offer delay" icon="stopwatch" href="/en/builder-v2/video-e-delay" horizontal>
+  The VTurb player and the offer that shows up at the right time.
+</Card>

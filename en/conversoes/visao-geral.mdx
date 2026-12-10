@@ -1,0 +1,93 @@
+---
+title: "Conversion tracking: overview"
+icon: "chart-line"
+description: "How HidePages attributes each sale to the campaign, the page and the A/B test variant, and what you set up."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+**Conversion Tracking** connects your **payment gateways** to HidePages. Each sale comes back automatically and shows up under **Conversions** and **Revenue**, by campaign, by page and by A/B test variant.
+
+## How it works
+
+Everything revolves around a **conversion key**, a value starting with `hp1_` that identifies the campaign, the page and, if there is one, the A/B test and variant.
+
+<Steps>
+  <Step title="The visitor sees the offer">
+    HidePages adds the `hp1_...` key to the Black Page checkout links, inside the **parameter** you chose in the integration (e.g. `sck` on Hotmart, `sid1` on Digistore24).
+  </Step>
+  <Step title="The buyer pays">
+    The key travels to the gateway and is saved on the order.
+  </Step>
+  <Step title="The gateway notifies HidePages">
+    On the sale, the gateway calls the integration's **webhook or postback URL**, bringing the key back.
+  </Step>
+  <Step title="HidePages records the sale">
+    The key tells which campaign, page and variant the sale came from. The amount is converted to US dollars and duplicate orders are ignored.
+  </Step>
+</Steps>
+
+<Warning>
+The key is added automatically only on Black Pages in **Native** mode, meaning Builder pages. In **Mirror** and **Redirect**, the page is yours, outside HidePages, and the sale doesn't come back to the HidePages dashboard. See [the three delivery modes](/en/conceitos/modos-de-entrega).
+</Warning>
+
+## Set it up
+
+The screen starts empty, with the **Add integration** button.
+
+<Print src="conversoes/vazio" alt="Conversion Tracking screen with no integrations" />
+
+<Steps>
+  <Step title="Select the platforms">
+    Up to **4 platforms** per workspace.
+
+    <Print src="conversoes/plataformas" alt="Platform selection with Hotmart, Digistore24 and N8N checked" />
+  </Step>
+  <Step title="Pick the parameter for each one">
+    The parameter the gateway accepts in the checkout link and sends back on the sale. That's where the key travels. A parameter can only be used by one integration.
+
+    <Print src="conversoes/parametros" alt="Parameters screen with one picker per platform" />
+  </Step>
+  <Step title="Copy the URL and paste it into the gateway">
+    The table shows each integration's **Webhook URL**, with the authentication token already in it. Copy it and paste it into the gateway's webhook, IPN or postback area.
+
+    <Print src="conversoes/integracoes" alt="Integrations table with Hotmart, Digistore24 and N8N awaiting the first sale" />
+  </Step>
+</Steps>
+
+<Card title="Step by step for each gateway" icon="plug" href="/en/conversoes/integrar-gateway" horizontal>
+  The parameters each platform accepts and where to paste the URL.
+</Card>
+
+## Status
+
+| Status | Meaning |
+|--------|-------------|
+| **Awaiting 1st sale** | The integration is ready, but no sale has come in yet. |
+| **Integrated** | It has received at least one sale. |
+| **Key pending** | ClickBank only: the Secret Key is missing. Without it, sales can't be read. |
+
+## Two different kinds of tracking
+
+<CardGroup cols={2}>
+  <Card title="HidePages dashboard" icon="chart-line">
+    Conversions and revenue in the dashboard, through the `hp1_` key. Use it to compare campaigns, pages and variants.
+  </Card>
+  <Card title="Ad network and tracker" icon="bullhorn">
+    What credits the sale in Facebook, Google or RedTrack are the **pixels** and the **gateway's own postback** to your tracker. HidePages keeps the click ID all the way to checkout, but doesn't send the sale back to the network.
+  </Card>
+</CardGroup>
+
+## Next steps
+
+<CardGroup cols={3}>
+  <Card title="Connect a gateway" icon="plug" href="/en/conversoes/integrar-gateway">
+    The 13 supported gateways.
+  </Card>
+  <Card title="RedTrack" icon="arrow-right-arrow-left" href="/en/conversoes/redtrack">
+    Setup for Native, Mirror and Redirect.
+  </Card>
+  <Card title="N8N" icon="circle-nodes" href="/en/conversoes/n8n">
+    For gateways without a built-in integration.
+  </Card>
+</CardGroup>

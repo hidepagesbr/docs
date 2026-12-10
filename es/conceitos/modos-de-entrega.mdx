@@ -1,0 +1,86 @@
+---
+title: "Nativo, Mirror y Redirect"
+icon: "shuffle"
+description: "Las tres formas de entregar cada página de una campaña, qué hace cada una con el visitante y cuándo usarla."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+Cada página de una campaña (White, Black y Gray) tiene su **modo de entrega**. El modo no cambia **quién** ve la página, que sigue siendo decisión del filtro. Cambia **cómo** llega el contenido al visitante.
+
+<Print src="campanhas/paginas-nativo" alt="Tarjeta Páginas de la campaña con el selector Nativo, Mirror y Redirect en cada página" />
+
+Eliges el modo en la tarjeta **Páginas** del formulario de la campaña, con el selector que está arriba de cada campo. Las tres páginas pueden usar modos distintos en la misma campaña.
+
+## Los tres modos
+
+<CardGroup cols={3}>
+  <Card title="Nativo" icon="layer-group">
+    Sirve una página del **Builder** de HidePages, en tu dominio, sin redirección.
+  </Card>
+  <Card title="Mirror" icon="clone">
+    Sirve una página publicada en **otra dirección**, bajo el dominio de la campaña, sin redirección.
+  </Card>
+  <Card title="Redirect" icon="arrow-up-right-from-square">
+    Manda al visitante a **otra dirección** con una redirección.
+  </Card>
+</CardGroup>
+
+### Nativo
+
+El visitante recibe una página que armaste en el Builder. Es el modo predeterminado y el más completo:
+
+- La página solo aparece en la lista después de **publicada**.
+- La campaña solo queda **Activa** cuando todas las páginas nativas están publicadas.
+- Es el único modo en el que HidePages **inyecta la clave de conversión** en los enlaces de checkout, reenvía UTM y click IDs, y corre subpáginas y el retardo de oferta.
+- La Black Page puede ser un **Test A/B** en lugar de una página única.
+
+### Mirror
+
+Ingresas la URL de una página publicada en otro lugar. HidePages busca esa página y la entrega **en el dominio de la campaña, sin que el visitante salga de él**. Los enlaces, imágenes y scripts de la página de origen siguen funcionando.
+
+<Print src="campanhas/modo-mirror" alt="Gray Page configurada en modo Mirror con la URL de origen completada" />
+
+Usa Mirror cuando la página ya existe en otra plataforma y no quieres recrearla, pero quieres que la URL del anuncio sea igual a la URL final.
+
+- La página de origen tiene que estar **en línea y accesible**. Si se cae, la campaña deja de mostrarla.
+- El rastreo de la página es el suyo: los píxeles y scripts que ya están en el origen siguen corriendo.
+- HidePages **no inyecta la clave de conversión** en una página espejada. Para medir ventas, usa tu tracker (mira [RedTrack](/es/conversoes/redtrack)).
+
+### Redirect
+
+Ingresas una URL y el visitante es **redirigido** a ella. Los parámetros de la URL del visitante (UTM, `sub1`…, click IDs) viajan juntos hasta el destino. El hash HPID se quita antes de la redirección.
+
+<Print src="campanhas/modo-redirect" alt="Aviso del panel al elegir el modo Redirect: no recomendamos el Redirect" />
+
+<Warning>
+El propio panel avisa: **No recomendamos el Redirect**. El salto a otro dominio queda registrado en el navegador y es el patrón que buscan los revisores para identificar cloaking. Siempre que puedas, prefiere **Mirror**: el mismo contenido, bajo tu dominio, sin salto. Entiende el motivo en [Estructura vs redirección](/es/conceitos/estrutura-vs-redirect).
+</Warning>
+
+## Comparativa
+
+| | Nativo | Mirror | Redirect |
+|---|:---:|:---:|:---:|
+| Dónde vive la página | Builder de HidePages | Otra dirección | Otra dirección |
+| URL que ve el visitante | La de la campaña | La de la campaña | La del destino |
+| Hay que publicar en HidePages | Sí | No | No |
+| Clave de conversión de HidePages | Sí | No | No |
+| Subpáginas, retardo de oferta, embudo inline | Sí | No | No |
+| Test A/B en la Black Page | Sí | No | No |
+| Los parámetros del visitante llegan al destino | Sí | Sí | Sí |
+
+## Reglas para completar
+
+- La URL tiene que ser completa. Una dirección sin `https://` recibe el prefijo automáticamente, y el host tiene que tener un punto (`ejemplo.com`).
+- Cambiar el modo de una página limpia los otros dos: una página se sirve de una sola forma.
+- White Page y Black Page son obligatorias en cualquier modo. La Gray Page sigue siendo opcional y solo existe en campañas de Meta.
+- Lo mismo vale para los pasos del [embudo](/es/campanhas/funil): cada paso tiene el selector de modo en la White y en la Black.
+
+<CardGroup cols={2}>
+  <Card title="Crear una campaña" icon="bullseye" href="/es/campanhas/criar">
+    El formulario completo, con los tres modos.
+  </Card>
+  <Card title="Cómo decide HidePages quién ve qué" icon="filter" href="/es/conceitos/como-decide">
+    La decisión que viene antes del modo de entrega.
+  </Card>
+</CardGroup>

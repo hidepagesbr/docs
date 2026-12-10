@@ -1,0 +1,79 @@
+---
+title: "Domains"
+icon: "globe"
+description: "Add, create the DNS records, verify. What each status means and why a campaign depends on it."
+---
+
+A domain created through the API is the same as one created in the dashboard: the platform
+registers it, decides where it's served and returns the DNS records you need to create.
+
+<Steps>
+  <Step title="Add the domain">
+    ```bash
+    curl -X POST https://api.hidepages.com/v1/domains \
+      -H "X-API-Key: hp_live_YOUR_KEY" -H "Content-Type: application/json" \
+      -d '{"name": "offers.example.com"}'
+    ```
+    The response already includes the records, in `dns`:
+    ```json
+    {
+      "id": "…", "name": "offers.example.com", "status": "pending",
+      "dns": {
+        "type": "subdomain",
+        "instructions": [{ "type": "CNAME", "name": "offers", "value": "…" }],
+        "apexName": "example.com",
+        "verification": []
+      }
+    }
+    ```
+  </Step>
+  <Step title="Create the records at your DNS provider">
+    A **subdomain** takes a `CNAME`; a **root domain** takes an `A` record. Use exactly the
+    `value` from the response. If `dns.verification` comes back filled in, also create those `TXT`
+    records: they're the proof of ownership the platform asks for when another account has
+    already used the hostname.
+  </Step>
+  <Step title="Verify">
+    ```bash
+    curl -X POST https://api.hidepages.com/v1/domains/{id}/verify -H "X-API-Key: hp_live_YOUR_KEY"
+    ```
+    You can call it as many times as you like while DNS propagates. Once the platform sees the
+    records, the status changes to **ok**.
+  </Step>
+</Steps>
+
+`GET /v1/domains/{id}/dns` returns the same records at any time.
+
+## Status
+
+| Status | Meaning |
+|---|---|
+| `pending` | The records don't point to the platform yet |
+| `verification_needed` | The ownership `TXT` record is missing; see `dns.verification` |
+| `ok` | Serving. Campaigns on this domain can become active |
+| `blocked_*` | Blocked for billing. Only reactivating the plan fixes it |
+
+<Note>
+The status is decided by the DNS check. The API doesn't let a client set the status directly.
+</Note>
+
+## What depends on the domain
+
+A campaign only becomes **ok** when the domain is **ok** and all its pages are published.
+Verifying a domain recalculates the campaigns on it; a domain that leaves `ok` sends its
+campaigns back to `pending`.
+
+## Rename and delete
+
+- **Renaming** (`PATCH` with `name`) registers the new hostname and returns its records. The
+  domain goes back to `pending`, because the new name has its own DNS to prove.
+- **Deleting** is refused with **409** while a campaign still uses the domain. Move or delete
+  the campaigns first.
+
+## Name rules
+
+Hostnames are normalized to lowercase. A name that already exists on the platform, in any
+account, is a **409**. The platform's own names are refused with **400**.
+
+If a domain responds with **503 `DOMAIN_SERVICE_UNAVAILABLE`**, the domain service didn't
+respond to the API and nothing was changed. Try again after `Retry-After`.

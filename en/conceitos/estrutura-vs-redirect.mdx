@@ -1,0 +1,96 @@
+---
+title: "Structure (dome) vs redirect"
+icon: "diagram-project"
+description: "Why HidePages serves the offer 'in place', with no redirect, and how that compares to The White Rabbit (TWR) and CloakUp."
+---
+
+This is the core of what sets HidePages apart. Understanding it means understanding **why our structure scales with fewer blocks** than a traditional cloaker.
+
+## The two models
+
+<Columns cols={2}>
+  <Card title="Redirect cloaker" icon="right-left" color="#B45309">
+    **TWR, CloakUp and most others.** The click lands on one URL (the "filter") and, if approved, is **redirected** to *another* URL, usually on **another domain**, where the offer lives. There is a **jump** between the page the network approved and the page the buyer sees.
+  </Card>
+  <Card title="HidePages structure (dome)" icon="cube" color="#2942B8">
+    **No redirect.** The click lands on **your domain** and the page is assembled **right there**, on the same URL. Reviewer and buyer request the same address and get different HTML **in the same response**. No second domain, no jump.
+  </Card>
+</Columns>
+
+## Why redirecting is risky
+
+A redirect solves the problem of showing different pages, but it leaves a **trail** that is exactly what networks and scanners look for:
+
+<AccordionGroup>
+  <Accordion title="The address bar changes" icon="link">
+    The visitor (and any reviewer watching) sees the URL jump from one domain to another. The URL submitted with the ad **is not** the final URL, and that mismatch is a classic sign of cloaking.
+  </Accordion>
+  <Accordion title="Crawlers follow the jump" icon="robot">
+    The ad network's crawler does not stop at the first URL: it follows the redirect. When it reaches the second domain, it finds the real offer. The "filter" only delayed the discovery.
+  </Accordion>
+  <Accordion title="Redirect scanners and Safe Browsing" icon="magnifying-glass">
+    Some tools exist only to map **redirect chains**. A hop to a freshly registered offer domain with no history raises flags with verification tools and Google Safe Browsing.
+  </Accordion>
+  <Accordion title="Two domains to correlate" icon="sitemap">
+    Keeping the offer on a separate domain means there is a **second property** that can be found, reported and linked to your account. More surface to burn.
+  </Accordion>
+</AccordionGroup>
+
+## How HidePages does it differently
+
+<Steps>
+  <Step title="One URL, two responses">
+    A reviewer and a buyer visit **exactly the same address** (`yourdomain.com/your-offer`). HidePages decides on the spot and returns the right HTML in a **single 200 response**; the address bar never changes.
+  </Step>
+  <Step title="Everything on your domain">
+    The White Page, the Black Page and the Gray Page are **hosted by you, on your domain**. To a scanner, the site looks like one consistent property, because that is what it is.
+  </Step>
+  <Step title="The funnel switches pages from within">
+    Offer, upsell, downsell and thank-you page are part of a **single structure** (hence "dome"). As the visitor moves through the funnel, the content is **swapped internally** on the same page, without navigating away. No new checkout URL shows up at each step to be tracked.
+  </Step>
+</Steps>
+
+<Note>
+In practice: **there is no "jump" to detect and no second domain to correlate.** When the network's crawler visits the page (arriving without the real ad click, often from a datacenter IP), it is **genuinely served the White Page**, on your domain, and sees a normal, well-hosted site.
+</Note>
+
+## Side-by-side comparison
+
+| Feature | HidePages | The White Rabbit | CloakUp |
+|---|---|---|---|
+| Delivery model | **No redirect** (same URL) | Traditional redirect | Traditional redirect |
+| Where the offer is served | On **your** domain | Separate domain/URL | Separate domain/URL |
+| Page builder | **Native, built in** | Limited / external | External |
+| Page hosting | **Included** | You set it up | You set it up |
+| Safe page | **Dynamic** (White/Gray per visit) | Static | Static |
+| Funnel (upsell/downsell) | **Inline, same structure** | Separate pages/URLs | Separate pages/URLs |
+| Filtering | **Advanced, real time** | Basic to intermediate | Intermediate |
+| Footprint along the journey | **Smaller** (one domain, one hop) | Larger (multiple hops/domains) | Larger |
+| Access logs | **Real time**, with the reason | Varies | Varies |
+
+<Info>
+In short: TWR and CloakUp follow the classic model of **filtering at the campaign level and redirecting**. HidePages controls the **whole flow** (pages, hosting, filtering and routing) in one product and on one domain.
+</Info>
+
+## What you get from it
+
+- **Smaller footprint** → fewer signals for the network and scanners to cross-check.
+- **Safer scaling** → no redirect chains that become predictable at volume.
+- **Fewer moving parts** → you do not maintain an external builder, separate hosting and a standalone cloaker; it is all the same product.
+- **Consistency** → the URL you submit with the ad is the same one that serves everything, from start to finish.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="How HidePages decides who sees what" icon="filter" href="/en/conceitos/como-decide">
+    The signals behind the real-time decision.
+  </Card>
+  <Card title="Native, Mirror and Redirect" icon="shuffle" href="/en/conceitos/modos-de-entrega">
+    How to choose the mode for each page in the campaign.
+  </Card>
+</CardGroup>
+
+## Further reading on the blog
+
+- [Cloaker without redirect: how Zero-Redirect works](https://www.hidepages.com/blog/cloaker-without-redirect)
+- [Redirects, CPM and the pixel: speed, signal and CPA](https://www.hidepages.com/blog/redirects-cpm-pixel-zero-redirect)

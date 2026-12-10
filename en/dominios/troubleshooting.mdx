@@ -1,0 +1,56 @@
+---
+title: "Domains: statuses and common issues"
+icon: "wrench"
+description: "Fix a domain stuck on Pending, ownership verification, blocked deletion and DNS conflicts."
+---
+
+Here are the most common domain issues and how to fix each one.
+
+<AccordionGroup>
+  <Accordion title="The domain is stuck on 'Pending'" icon="clock">
+    It is almost always DNS. Check:
+
+    1. **Does the right record exist?** Root → **A** record; subdomain → **CNAME** record.
+    2. **Is the value exact?** Compare it with the **DNS Configuration** dialog (**DNS Instructions** icon on the domain row). Use the copy buttons.
+    3. **Is the proxy off?** On Cloudflare, the record must be **"DNS only"** (gray cloud).
+    4. **Has it propagated?** It can take up to **48h**. Check on [whatsmydns.net](https://www.whatsmydns.net).
+    5. Use the **Check Status** icon on the domain row to force a new check.
+  </Accordion>
+
+  <Accordion title="'Verification Needed' shows up" icon="shield-halved">
+    The domain is already registered in another account/project. You need to prove ownership by adding the **TXT** record shown in the dialog:
+
+    1. Open the domain's DNS panel.
+    2. Create the **TXT** (Type / Name / Value exactly as shown).
+    3. Come back and click **Check Status**.
+    4. Once verified, you can remove the TXT.
+  </Accordion>
+
+  <Accordion title="I can't delete the domain" icon="trash-can">
+    A domain **cannot be deleted while it has campaigns attached**. The message is:
+
+    > *"Cannot Delete Domain": the domain has associated campaign(s).*
+
+    Delete the campaigns that use this domain and try again.
+  </Accordion>
+
+  <Accordion title="I edited the domain name and the campaigns went back to 'Pending'" icon="pen">
+    This is expected. Changing the domain makes HidePages **register it again**, so it goes back to **Pending** until DNS is verified once more. Reconfigure/update DNS and wait for it to turn **OK**; the campaigns go back to **Active** on their own.
+  </Accordion>
+
+  <Accordion title="My campaign is 'Pending' and the domain is OK" icon="circle-exclamation">
+    If the domain is already **OK**, the problem is usually a **draft page**. The campaign only becomes **Active** when **all** of its **Native** pages are **published**. Mirror or Redirect pages do not need publishing. Publish each native page and the campaign reactivates on its own.
+  </Accordion>
+
+  <Accordion title="There are other records on the same name (conflict)" icon="triangle-exclamation">
+    If there is already an **A**/**AAAA**/**CNAME** record pointing that same name to another service, it **conflicts** with the HidePages record. Remove or adjust the old records so only the record shown answers for that name.
+  </Accordion>
+
+  <Accordion title="The cloaking filters don't seem to work" icon="user-secret">
+    Suspect number one is the **Cloudflare proxy turned on** (orange cloud). With it on, the visitor's real IP and headers arrive masked and the filter loses accuracy. Leave the record as **"DNS only"**.
+  </Accordion>
+</AccordionGroup>
+
+<Info>
+Still stuck after checking all of this? Contact **Support** (the WhatsApp button in the dashboard) with the domain and a screenshot of your DNS settings.
+</Info>

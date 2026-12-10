@@ -1,0 +1,86 @@
+---
+title: "A/B tests: overview"
+icon: "flask"
+description: "Split offer traffic across several pages to find out which one converts best, without touching the campaign."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+An **A/B Test** splits offer traffic across several **variants** (Builder pages). It takes **the place of a campaign's Black Page**: instead of a single page, the campaign serves one of the variants to each approved visitor.
+
+## Create a test
+
+<Steps>
+  <Step title="A/B Tests → New test">
+    Give the test a **name**, like *Short vs long VSL*. The test editor opens next.
+
+    <Print src="testes-ab/novo" alt="New A/B test dialog with the Test name field" />
+  </Step>
+  <Step title="Pick the test type">
+    - **A/B Test**: splits traffic by fixed weights.
+    - **Rules Manager**: picks pages by URL parameter, with default traffic when no rule matches. See [Rules Manager](/en/testes-ab/rules-manager).
+  </Step>
+  <Step title="Add the variants and save">
+    Each variant is a published page with a **Traffic %**. Click **Save changes**.
+  </Step>
+</Steps>
+
+## Weighted A/B test
+
+<Print src="testes-ab/padrao" alt="A/B Test editor with two variants at 50% each and a 100% total" />
+
+- Up to **20 variants**, each with a different page.
+- The weights have to add up to **100%**. **Distribute evenly** splits the traffic for you.
+- A variant at **0%** is paused without being removed, as long as the total stays at 100%.
+- The same person always sees the same variant.
+
+<Warning>
+Variants have to be published **Builder** pages. A page from the old editor isn't served in the rotation: if they're all old pages, the offer ends up with no page.
+</Warning>
+
+## Use the test in a campaign
+
+<Steps>
+  <Step title="Edit the campaign">
+    In the **Black Page** field, in **Native** mode, tests show up in their own group in the list, with the number of variants.
+
+    <Print src="testes-ab/anexar-black" alt="Black Page list showing the pages and the A/B test group" />
+  </Step>
+  <Step title="Select the test and save">
+    <Print src="testes-ab/campanha-com-teste" alt="Campaign Pages card with the Offer — A vs B test on the Black Page" />
+  </Step>
+</Steps>
+
+<Note>
+Tests don't work in gateway upsell campaigns (Digistore24, Cartpanda, JVZoo). Deleting a test sends the campaigns linked to it back to a fixed Black Page.
+</Note>
+
+## The test list
+
+<Print src="testes-ab/lista" alt="A/B test list with the A/B Test and Rules Manager modes" />
+
+The list shows each test's **mode**, and the number of **variants** and **campaigns** using it. The actions are **Edit**, **Metrics** and **Delete**.
+
+## Metrics
+
+The **Metrics** screen compares variants side by side.
+
+<Print src="testes-ab/metricas" alt="A/B test metrics screen with accesses, conversions, conversion rate and revenue" />
+
+- **Accesses**, **Conversions**, **Conversion Rate** and **Revenue**, for the period you choose.
+- **Traffic by Variant**: a chart of each variant's visits over time.
+- **Variant Comparison**: a table with each variant's numbers. The **Traffic** column is editable: adjust the weights right there and click **Save distribution**.
+- **Access Logs** with the variant served on each visit.
+
+<Warning>
+**Conversions and revenue per variant** only show up with [conversion tracking](/en/conversoes/visao-geral) set up. The conversion key is what carries the variant back along with the sale.
+</Warning>
+
+<CardGroup cols={2}>
+  <Card title="Rules Manager" icon="route" href="/en/testes-ab/rules-manager">
+    Pick the page by the ad parameter.
+  </Card>
+  <Card title="Conversion tracking" icon="chart-line" href="/en/conversoes/visao-geral">
+    Measure conversions and revenue per variant.
+  </Card>
+</CardGroup>

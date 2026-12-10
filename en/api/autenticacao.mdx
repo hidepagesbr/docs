@@ -1,0 +1,65 @@
+---
+title: "Authentication"
+icon: "key"
+description: "Every request carries an API key in the X-API-Key header. The key belongs to the account and works while the subscription is active."
+---
+
+Every request needs the **`X-API-Key`** header:
+
+```bash
+curl https://api.hidepages.com/v1/campaigns \
+  -H "X-API-Key: hp_live_YOUR_KEY"
+```
+
+Without the header, or with an invalid, revoked or expired key, the response is **401
+`UNAUTHORIZED`**.
+
+## Key format
+
+```text
+hp_live_<32 characters>
+```
+
+The `hp_live_` prefix is what the dashboard shows so you can tell keys apart; the rest only
+appears at creation time. The key is stored only as a hash and **can't be recovered**. If you
+lose one, revoke it and create another.
+
+## What the key can reach
+
+The key belongs to the **account**, and what it sees is the account's **active workspace**.
+Lists always come from the active workspace; an individual resource is reachable when it belongs
+to your account or to a workspace where you're a member with enough access: **view** to read,
+**edit** to write.
+
+<Note>
+A resource you can't reach responds with **404**, never 403. A 403 would confirm that the id
+exists, and the API doesn't confirm the existence of what isn't yours.
+</Note>
+
+Invited to another account's workspace? The key reads and writes what your access levels allow
+in that workspace, and the analytics numbers are those of the account that invited you.
+
+## Subscription
+
+<Warning>
+The key works while the account has an **active subscription**, or one that's past due but still
+within the grace period. Otherwise every request responds with **403 `SUBSCRIPTION_INACTIVE`**
+until it's reactivated. Creating a new key doesn't fix it.
+</Warning>
+
+## Maintenance
+
+During a maintenance window, the API responds with **403 `MAINTENANCE_MODE`** for all customer
+keys. It's rare and announced; if it happens, wait and try again.
+
+## Manage keys
+
+In the dashboard, under **API Keys**, you create, rename, deactivate and revoke keys. Through the
+API, the same endpoints are at [`/v1/api-keys`](/en/api/referencia/api-keys/list-api-keys). An
+account keeps up to **three** active keys, enough to rotate without stopping the integration and
+to keep environments separate.
+
+<Tip>
+To rotate: create the new key, swap it in the integration, revoke the old one. Never reuse a key
+in more than one system; if it leaks, you won't know which one to shut off.
+</Tip>

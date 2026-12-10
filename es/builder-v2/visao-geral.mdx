@@ -1,0 +1,115 @@
+---
+title: "Builder: visión general"
+sidebarTitle: "Visión general"
+icon: "wand-magic-sparkles"
+description: "El editor visual de HidePages: dónde está cada parte y cómo guardar, previsualizar y publicar."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+El **Builder** es el editor visual de páginas de HidePages. Armas la página arrastrando widgets, ajustas cada elemento en un panel lateral y publicas cuando está lista. Las páginas hechas aquí son las que HidePages sirve en el modo [Nativo](/es/conceitos/modos-de-entrega) de las campañas.
+
+<Print src="builder/editor-visao-geral" alt="Editor del Builder con el panel de widgets a la izquierda, la página en el centro y el inspector a la derecha" />
+
+## La lista de páginas
+
+En **Páginas** ves todas las páginas del workspace, con el estado de cada una: **Publicada** o **Borrador**.
+
+<Print src="builder/lista" alt="Lista de páginas con tarjetas publicadas y el botón Crear Página" />
+
+- **Crear Página** abre las opciones de creación. Mira [Crear una página](/es/builder-v2/criar-pagina).
+- **Nueva Carpeta** organiza las páginas. Arrastra una tarjeta dentro de una carpeta para moverla.
+- El menú de cada tarjeta tiene **Renombrar**, **Duplicar**, **Analytics** (análisis de etapas) y **Eliminar**.
+
+<Note>
+Una página vinculada a una campaña no se puede eliminar. Quita antes la página de la campaña.
+</Note>
+
+## El editor
+
+<Steps>
+  <Step title="Barra superior">
+    A la izquierda, el botón de volver y el **nombre de la página** (haz clic para renombrarla). A la derecha: el estado de guardado, **Deshacer** y **Rehacer**, **Vista previa**, **Descargar sitio** y **Publicar**.
+  </Step>
+  <Step title="Barra lateral izquierda">
+    Cinco paneles:
+
+    | Panel | Para qué |
+    |---|---|
+    | **Páginas** | Las subpáginas de la página (pre-venta, oferta, backredirect…). Mira [Subpáginas y navegación](/es/builder-v2/sub-paginas-e-navegacao). |
+    | **Página actual** | Nombre, ID, backredirect, layout y código fuente de la subpágina abierta. Mira [Página y scripts](/es/builder-v2/pagina-e-scripts). |
+    | **Widgets** | Los bloques que arrastras a la página. Mira [Widgets y capas](/es/builder-v2/blocos). |
+    | **Capas** | El árbol de elementos de la página. |
+    | **Scripts** | Píxeles y códigos de rastreo por subpágina. |
+  </Step>
+  <Step title="Canvas">
+    La página, tal como la va a ver el visitante. Haz clic en un elemento para seleccionarlo. En la base del canvas están los botones **Desktop**, **Tablet** y **Mobile**, **Marcadores** (muestra etiquetas como Video, Enlace y Retardo) y **Mostrar ocultos** (muestra los elementos escondidos por un retardo).
+  </Step>
+  <Step title="Inspector (a la derecha)">
+    Con un elemento seleccionado, la pestaña **Estilo** ajusta la apariencia y la pestaña **Ajustes** ajusta el comportamiento. Mira [Estilo y ajustes](/es/builder-v2/estilo-e-configuracoes).
+  </Step>
+</Steps>
+
+<Print src="builder/editor-mobile" alt="Editor en la vista Mobile" caption="Los botones de la base del canvas cambian entre Desktop, Tablet y Mobile." />
+
+## Guardar, previsualizar y publicar
+
+<Steps>
+  <Step title="Borrador">
+    El editor **guarda el borrador solo** mientras trabajas. El estado aparece en la barra superior: **Guardando...** y después **Guardado**.
+  </Step>
+  <Step title="Vista previa">
+    **Vista previa** abre la página en una nueva pestaña, tal como el visitante verá el borrador. La vista previa exige haber iniciado sesión en el panel.
+  </Step>
+  <Step title="Publicar">
+    **Publicar** pone el borrador en línea. Es la versión publicada la que sirven las campañas. Mientras haya cambios sin publicar, el botón queda resaltado.
+
+    <Print src="builder/cabecalho-rascunho" alt="Barra superior con el botón Publicar resaltado" />
+
+    Después de publicar, el botón muestra **Publicado**.
+
+    <Print src="builder/cabecalho-publicado" alt="Barra superior con el botón Publicado" />
+  </Step>
+</Steps>
+
+<Info>
+Publicar recalcula el estado de las campañas que usan la página. Una campaña **Pendiente** por una página en borrador pasa a **Activa** sola.
+</Info>
+
+<Tip>
+**Descargar sitio** exporta la página en un archivo ZIP, con la opción de elegir qué subpáginas incluir.
+</Tip>
+
+## Buenas prácticas
+
+<AccordionGroup>
+  <Accordion title="Revisa en Vista previa antes de publicar" icon="eye">
+    El canvas es una vista de edición. **Vista previa** muestra el resultado final, con los scripts corriendo. Revisa siempre después de tocar código o scripts.
+  </Accordion>
+  <Accordion title="Usa URL absolutas" icon="link">
+    Las imágenes y los enlaces con la dirección **`https://...` completa** funcionan igual en el editor y en línea. Las rutas relativas (`/img/foto.png`) pueden romperse después de publicar.
+  </Accordion>
+  <Accordion title="Mantén la página liviana" icon="gauge-high">
+    Las páginas livianas cargan más rápido. Prefiere imágenes optimizadas (la carga acepta hasta 1 MB por imagen) y evita traer bibliotecas enteras de otros sitios.
+  </Accordion>
+  <Accordion title="Los píxeles van en Scripts" icon="code">
+    Pon los píxeles y las etiquetas de rastreo en el panel **Scripts**, no en medio del contenido. Cada subpágina tiene los suyos.
+  </Accordion>
+</AccordionGroup>
+
+## Próximos pasos
+
+<CardGroup cols={2}>
+  <Card title="Crear una página" icon="file-circle-plus" href="/es/builder-v2/criar-pagina">
+    En blanco, importando código o clonando un sitio.
+  </Card>
+  <Card title="Widgets y capas" icon="shapes" href="/es/builder-v2/blocos">
+    Todo lo que puedes arrastrar a la página.
+  </Card>
+  <Card title="Estilo y ajustes" icon="sliders" href="/es/builder-v2/estilo-e-configuracoes">
+    Apariencia, navegación y retardo de cada elemento.
+  </Card>
+  <Card title="Video y retardo de oferta" icon="stopwatch" href="/es/builder-v2/video-e-delay">
+    El reproductor de VTurb y revelar la oferta en el momento justo.
+  </Card>
+</CardGroup>

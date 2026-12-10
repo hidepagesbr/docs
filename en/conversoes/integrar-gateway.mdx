@@ -1,0 +1,95 @@
+---
+title: "Connect a payment gateway"
+icon: "plug"
+description: "The supported gateways, the parameter each one accepts and where to paste the URL HidePages generates."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+The path is the same for all of them: **pick the platform → pick the parameter → copy the URL and paste it into the gateway**. What changes from one gateway to another is the parameter list and the integration type.
+
+## Integration types
+
+| Type | How the gateway notifies |
+|------|---------------------|
+| **Webhook / IPN** | The gateway sends the sale data to the HidePages URL. You paste the URL and you're done. |
+| **S2S Postback** | The gateway calls a URL with the sale data in the URL itself. HidePages builds the URL with the gateway's variables (amount, order, currency), so you just paste it. |
+
+## Gateways and parameters
+
+| Platform | Type | Accepted parameters | RedTrack parameter |
+|------------|------|--------------------|:---:|
+| **Hotmart** | Webhook / IPN | `src`, `sck`, `xcod` | ✅ |
+| **CartPanda Advertiser** | Webhook / IPN | `src`, `sid2` to `sid5` | ✅ |
+| **CartPanda Affiliate** | S2S Postback | `src`, `sid2` to `sid5` | ✅ |
+| **BuyGoods Advertiser** | S2S Postback | `subid`, `subid2` to `subid5` | ✅ |
+| **BuyGoods Affiliate** | S2S Postback | `subid`, `subid2` to `subid5` | ✅ |
+| **Digistore24** | S2S Postback | `sid1` to `sid5` | ✅ |
+| **ClickBank** | Webhook / IPN | `vtid`, `unique_aff_sub2` to `unique_aff_sub5` | ✅ |
+| **Explodely** | Webhook / IPN | `custom1` to `custom5` | — |
+| **Explodely Affiliate** | Webhook / IPN | `affcup`, `tid` | — |
+| **Perfect Pay** | Webhook / IPN | `src`, `sck` | — |
+| **JVZoo** | Webhook / IPN | `tid` | — |
+| **Payt** | Webhook / IPN | `src`, `sck`, `xcod`, `custom1` to `custom5` | ✅ |
+| **N8N (Generic Webhook)** | Webhook | any name, typed by you | — |
+
+<Info>
+The **RedTrack parameter** column shows the platforms that also accept a `sub1` to `sub20` parameter for RedTrack in the same field. See [RedTrack](/en/conversoes/redtrack#redtrack-parameter-in-the-integration).
+</Info>
+
+## Step by step
+
+<Steps>
+  <Step title="Conversions → Add integration">
+    Select up to 4 platforms and click **Continue**.
+  </Step>
+  <Step title="Pick the parameter">
+    One the gateway **accepts in the checkout link and sends back on the sale**. A parameter can only be used by one integration.
+
+    <Print src="conversoes/parametros" alt="Parameters screen with one picker per platform" />
+  </Step>
+  <Step title="Copy the generated URL">
+    Use the copy button in the **Webhook URL** column.
+  </Step>
+  <Step title="Paste it into the gateway">
+    In the gateway's **Webhook**, **IPN** or **Postback** area, with the approved sale event.
+  </Step>
+</Steps>
+
+## Notes by gateway
+
+<AccordionGroup>
+  <Accordion title="Hotmart">
+    Paste the URL under **Tools → Webhook**, with the approved purchase event. `sck` is the most common parameter.
+  </Accordion>
+  <Accordion title="CartPanda">
+    **Advertiser** is for people selling their own product: paste the URL in the store's webhooks. **Affiliate** is for people promoting: paste the postback URL in the affiliate area.
+  </Accordion>
+  <Accordion title="BuyGoods">
+    Paste the postback URL. The amount, order and conversion type variables are already in the URL and BuyGoods fills them in. In the Affiliate version, the recorded amount is the commission.
+  </Accordion>
+  <Accordion title="Digistore24">
+    Paste the URL under **IPN / Postback**. Test transactions are ignored. For upsells inside the checkout, see the [Digistore24 (Upsell)](/en/campanhas/upsell) source.
+  </Accordion>
+  <Accordion title="ClickBank">
+    ClickBank sends encrypted data. Enter your ClickBank **Secret Key** when you create the integration. If it's deleted later, the integration stays in **Key pending** until you enter it again.
+  </Accordion>
+  <Accordion title="Payt">
+    Payt sends back any parameter from the checkout link, which is why it accepts the longest list.
+  </Accordion>
+  <Accordion title="Another gateway">
+    Use [N8N](/en/conversoes/n8n) as a bridge: it receives the sale from your gateway and forwards it to HidePages.
+  </Accordion>
+</AccordionGroup>
+
+## Best practices
+
+<Check>
+  - The parameter you pick in HidePages is the **same** one the gateway saves on the order.
+  - Don't use that parameter for anything else in the ad URL: HidePages overwrites its value in the checkout links.
+  - Test sales may be discarded. A real sale, even a small one, is the most reliable test.
+</Check>
+
+## How to know it worked
+
+After the first sale, the status changes from **Awaiting 1st sale** to **Integrated**, and the conversion shows up in the [Dashboard](/en/painel/dashboard) and in the campaign metrics.

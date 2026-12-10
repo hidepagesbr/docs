@@ -7,15 +7,18 @@ O que faz:
   1. Filtra o spec: remove operações reservadas à equipe (lista EXCLUIR), campos que só
      staff pode enviar (CAMPOS_STAFF), o esquema de segurança BearerJWT e schemas que
      sobram sem referência. Fixa servers/título. Escreve api/openapi.json.
-  2. Reescreve api/referencia/<tag-slug>/<kebab(operationId)>.mdx para cada operação.
-  3. Reescreve os grupos de referência da aba API em docs.json (grupos GRUPOS, na ordem),
-     preservando os grupos que não são de referência ("Comece por aqui", "Guias").
+  2. Reescreve api/referencia/<tag-slug>/<kebab(operationId)>.mdx para cada operação, e a
+     mesma página em en/api/referencia/ e es/api/referencia/ (uma árvore por idioma, ver IDIOMAS).
+  3. Reescreve os grupos de referência da aba API de cada idioma em docs.json (grupos GRUPOS, na
+     ordem, com o nome no idioma), preservando os grupos que não são de referência
+     ("Comece por aqui", "Guias").
 """
 import json, os, re, shutil, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPEC_SAIDA = os.path.join(RAIZ, "api", "openapi.json")
-DIR_REF = os.path.join(RAIZ, "api", "referencia")
+# Idioma do docs.json -> prefixo das páginas. pt-BR é o padrão e fica na raiz.
+IDIOMAS = [("pt-BR", ""), ("en", "en/"), ("es", "es/")]
 DOCS_JSON = os.path.join(RAIZ, "docs.json")
 
 # Operações fora da doc pública: exigem chave ADMIN/SUPPORT ou deixam a conta em estado
@@ -83,14 +86,24 @@ def limpar_descricoes(obj):
         for v in obj:
             limpar_descricoes(v)
 
-# Tag do spec -> (grupo em PT-BR, ordem). A pasta é o slug da tag.
+# Tag do spec -> nome do grupo em (pt-BR, en, es), na ordem. A pasta é o slug da tag.
 GRUPOS = [
-    ("Pages", "Páginas"), ("Domains", "Domínios"), ("Campaigns", "Campanhas"),
-    ("Funnel steps", "Etapas de funil"), ("A/B tests", "Testes A/B"),
-    ("Conversion integrations", "Integrações de conversão"), ("Analytics", "Analytics"),
-    ("Folders", "Pastas"), ("Tags", "Tags"), ("Templates", "Templates"), ("Elements", "Elementos"),
-    ("Workspaces", "Workspaces e membros"), ("API keys", "Chaves de API"),
-    ("Subscriptions", "Assinatura"), ("Plans", "Planos"), ("Users", "Conta"),
+    ("Pages", ("Páginas", "Pages", "Páginas")),
+    ("Domains", ("Domínios", "Domains", "Dominios")),
+    ("Campaigns", ("Campanhas", "Campaigns", "Campañas")),
+    ("Funnel steps", ("Etapas de funil", "Funnel steps", "Pasos del embudo")),
+    ("A/B tests", ("Testes A/B", "A/B tests", "Tests A/B")),
+    ("Conversion integrations", ("Integrações de conversão", "Conversion integrations", "Integraciones de conversión")),
+    ("Analytics", ("Analytics", "Analytics", "Analytics")),
+    ("Folders", ("Pastas", "Folders", "Carpetas")),
+    ("Tags", ("Tags", "Tags", "Tags")),
+    ("Templates", ("Templates", "Templates", "Plantillas")),
+    ("Elements", ("Elementos", "Elements", "Elementos")),
+    ("Workspaces", ("Workspaces e membros", "Workspaces and members", "Workspaces y miembros")),
+    ("API keys", ("Chaves de API", "API keys", "Claves de API")),
+    ("Subscriptions", ("Assinatura", "Subscription", "Suscripción")),
+    ("Plans", ("Planos", "Plans", "Planes")),
+    ("Users", ("Conta", "Account", "Cuenta")),
 ]
 ORDEM_METODO = ["get", "post", "patch", "put", "delete"]
 
@@ -151,27 +164,39 @@ def operacoes(spec):
 
 
 def escrever_paginas(spec):
-    shutil.rmtree(DIR_REF, ignore_errors=True)
+    """Grava a mesma página de referência em cada idioma. Devolve {tag: [caminho sem prefixo]}."""
+    for _, prefixo in IDIOMAS:
+        shutil.rmtree(os.path.join(RAIZ, prefixo, "api", "referencia"), ignore_errors=True)
     grupos = {tag: [] for tag, _ in GRUPOS}
     for m, p, op in operacoes(spec):
         tag = op["tags"][0]
         if tag not in grupos:
             sys.exit(f"tag sem grupo em GRUPOS: {tag!r} ({m.upper()} {p})")
         caminho = f"api/referencia/{slug(tag)}/{kebab(op['operationId'])}"
-        arq = os.path.join(RAIZ, caminho + ".mdx")
-        os.makedirs(os.path.dirname(arq), exist_ok=True)
         titulo = op.get("summary", op["operationId"]).replace('"', '\\"')
-        with open(arq, "w") as f:
-            f.write(f'---\ntitle: "{titulo}"\nopenapi: "/api/openapi.json {m.upper()} {p}"\n---\n')
+        for _, prefixo in IDIOMAS:
+            arq = os.path.join(RAIZ, prefixo + caminho + ".mdx")
+            os.makedirs(os.path.dirname(arq), exist_ok=True)
+            with open(arq, "w") as f:
+                f.write(f'---\ntitle: "{titulo}"\nopenapi: "/api/openapi.json {m.upper()} {p}"\n---\n')
         grupos[tag].append(caminho)
     return grupos
 
 
 def escrever_docs_json(grupos):
     dj = json.load(open(DOCS_JSON))
-    aba = next(t for t in dj["navigation"]["tabs"] if t["tab"] == "API")
-    fixos = [g for g in aba["groups"] if not any(p.startswith("api/referencia/") for p in g["pages"])]
-    aba["groups"] = fixos + [{"group": nome, "pages": grupos[tag]} for tag, nome in GRUPOS if grupos[tag]]
+    nav = dj["navigation"]
+    por_idioma = {l["language"]: l for l in nav.get("languages", [])}
+    for i, (idioma, prefixo) in enumerate(IDIOMAS):
+        # Sem `languages` (docs.json antigo), só existe a árvore pt-BR em navigation.tabs.
+        raiz = por_idioma.get(idioma) or (nav if idioma == "pt-BR" and "tabs" in nav else None)
+        if raiz is None:
+            sys.exit(f"idioma {idioma!r} não encontrado em docs.json navigation.languages")
+        aba = next(t for t in raiz["tabs"] if t["tab"] == "API")
+        ref = prefixo + "api/referencia/"
+        fixos = [g for g in aba["groups"] if not any(p.startswith(ref) for p in g["pages"])]
+        aba["groups"] = fixos + [{"group": nomes[i], "pages": [prefixo + c for c in grupos[tag]]}
+                                 for tag, nomes in GRUPOS if grupos[tag]]
     with open(DOCS_JSON, "w") as f:
         json.dump(dj, f, ensure_ascii=False, indent=2)
         f.write("\n")

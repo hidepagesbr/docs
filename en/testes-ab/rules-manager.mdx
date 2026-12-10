@@ -1,0 +1,61 @@
+---
+title: "A/B tests: Rules Manager"
+icon: "route"
+description: "Pick the offer page by the ad URL parameter, with priority between rules and default traffic."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+**Rules Manager** is the test type that picks pages **by URL parameter** instead of splitting by fixed weight. Use it to show different offers based on a value that comes from the ad, for example `utm_source=facebook` → variant B.
+
+## How it works
+
+- Rules are evaluated **in priority order**. The **first** one that matches decides the pages.
+- Each rule has a **Parameter**, an **Operator** and an **Argument**, plus its own set of pages and weights.
+- **Default traffic** serves anyone who doesn't match any rule.
+- Matching ignores case and ignores square brackets: `[F19]` and `f19` match the same way.
+
+## Build the rules
+
+<Print src="testes-ab/regras" alt="Priority 1 rule: utm_source contains facebook, serving variant B at 100%" />
+
+<Steps>
+  <Step title="Add rule">
+    - **Parameter**: `sub1` to `sub10`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` or **Custom**.
+    - **Operator**: **contains** or **equals**.
+    - **Argument**: the value to compare, without square brackets (e.g. `F19`).
+  </Step>
+  <Step title="Pages for this rule">
+    One or more pages, with weights that add up to 100%.
+  </Step>
+  <Step title="Order by priority">
+    Use the arrows to move rules up and down. Put the most specific ones at the top. The limit is 20 rules.
+  </Step>
+  <Step title="Default traffic">
+    At least two pages for anyone who doesn't match any rule.
+
+    <Print src="testes-ab/regras-padrao" alt="Default traffic card with two variants" />
+  </Step>
+</Steps>
+
+<Warning>
+Switching a test from **Rules Manager** back to **A/B Test** deletes the rules. The dashboard asks you to confirm first.
+</Warning>
+
+## Test before going live
+
+Click **Test rules**, type the parameter value exactly as it comes out of your traffic source and click **Simulate visit**. The simulator shows which rule matched and why.
+
+<Print src="testes-ab/simulador" alt="Test rules simulator showing that utm_source=facebook matches the priority 1 rule" />
+
+## Use it in a campaign
+
+Same as the weighted test: select the test on the campaign's **Black Page**. The rules parameter has to **reach the URL** of your traffic, along with `hpid` and the UTMs:
+
+```text
+https://yourdomain.com/offer?utm_source=facebook&hpid=YOUR_HASH
+```
+
+<Card title="Back to the A/B tests overview" icon="flask" href="/en/testes-ab/visao-geral" horizontal>
+  Weights, metrics and how to plug it into a campaign.
+</Card>

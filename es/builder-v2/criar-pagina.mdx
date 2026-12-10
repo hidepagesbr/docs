@@ -1,0 +1,130 @@
+---
+title: "Crear una página"
+icon: "file-circle-plus"
+description: "Las formas de empezar una página en el Builder: en blanco, importando código, clonando un sitio, subiendo un ZIP o desde una plantilla."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+En **Páginas → Crear Página**, eliges cómo empezar.
+
+<Print src="builder/criar-opcoes" alt="Pantalla Crear Página con las opciones Página en Blanco, Importar, Clonar Sitio y Plantillas" />
+
+<Note>
+La cantidad de páginas depende de tu plan. Al llegar al límite, el panel rechaza la creación.
+</Note>
+
+## Página en Blanco
+
+Empieza desde cero, con el canvas vacío.
+
+<Print src="builder/criar-branco" alt="Diálogo Crear página en blanco con Nombre de la Página y Descripción" />
+
+<Steps>
+  <Step title="Ponle un nombre">
+    **Nombre de la Página** es obligatorio. El slug de la página se genera a partir de él.
+  </Step>
+  <Step title="(Opcional) Descríbela">
+    La **Descripción** es solo para que te organices.
+  </Step>
+  <Step title="Crear Página">
+    El editor se abre enseguida, con la página vacía y las opciones **Agregar elementos** o **Clonar/importar página**.
+  </Step>
+</Steps>
+
+## Importar
+
+Trae una página de otra cuenta mediante un **código de compartir**, con todas sus subpáginas.
+
+<Print src="builder/criar-importar" alt="Diálogo Importar Página con el campo Código de compartir" />
+
+Pega el código y haz clic en **Buscar** para ver la página antes de importarla. Quien la comparte genera el código en el propio editor, en **Páginas → Compartir por código**. Mira [Página y scripts](/es/builder-v2/pagina-e-scripts#compartir-por-código).
+
+## Clonar Sitio
+
+Convierte una página publicada en internet en una página editable del Builder.
+
+<Print src="builder/criar-clonar" alt="Diálogo Clonar Sitio con la URL del sitio y la opción Mejora con IA" />
+
+<Steps>
+  <Step title="Ingresa la URL del sitio y haz clic en Buscar" />
+  <Step title="Revisa el nombre y la descripción" />
+  <Step title="(Opcional) Mejora con IA">
+    Activa una pasada de IA que mejora la estructura de la página clonada.
+  </Step>
+  <Step title="Clonar Página" />
+</Steps>
+
+<Info>
+Los sitios armados con JavaScript (aplicaciones que solo aparecen después de cargar) se detectan y se renderizan antes de clonar, para traer el contenido visible y no una página vacía.
+</Info>
+
+<Warning>
+Algunos sitios usan protección anti-bot (Cloudflare, DataDome y similares) y bloquean cualquier copia automática. En ese caso el clon no se hace y el panel avisa que el sitio está protegido y bloquea las copias automáticas. El bloqueo es una decisión del dueño del sitio; intentarlo de nuevo no cambia el resultado.
+</Warning>
+
+### Limpieza después de clonar
+
+El HTML de otros sitios suele traer peso que tu página no necesita. Conviene eliminar en **Código fuente**:
+
+- bibliotecas y constructores que vinieron junto (jQuery, Elementor, WP Rocket);
+- scripts de traducción, mapas de calor y beacons del sitio original;
+- el CSS gigante de los temas de WordPress;
+- la etiqueta `<base href="...">`, que complica las rutas de las imágenes;
+- trackers duplicados que entran en conflicto con los tuyos.
+
+Y revisa que todas las imágenes usen `https://` absoluto. En las imágenes con *lazy-load*, usa la URL real, no la del placeholder.
+
+## Subir ZIP
+
+Importa un sitio listo que tienes en tu computadora: un `.zip` con los archivos HTML, CSS, JavaScript e imágenes. Cada archivo `.html` se convierte en una subpágina de la misma página del Builder.
+
+<Steps>
+  <Step title="Elige el archivo .zip">
+    En **Subir ZIP**, haz clic en **Elegir archivo**. El ZIP puede tener hasta 50 MB.
+  </Step>
+  <Step title="Ponle un nombre">
+    **Nombre de la Página** genera el slug, como en las otras opciones.
+  </Step>
+  <Step title="Importar">
+    La carga muestra el progreso y, a continuación, se procesan las páginas y los archivos. Al final aparece un resumen y el botón **Abrir en el editor**.
+  </Step>
+</Steps>
+
+### Cómo el ZIP se convierte en página
+
+- **Página principal**: el `index.html` de la raíz del ZIP. Si no existe, se usa el `index.html` más cercano a la raíz y, si no hay ningún `index`, la primera página de la raíz en orden alfabético.
+- **Demás páginas**: cada `.html` se convierte en una [subpágina](/es/builder-v2/sub-paginas-e-navegacao) con el nombre del archivo (`gracias.html` pasa a ser **gracias**; `checkout/index.html` pasa a ser **checkout**).
+- **Enlaces entre páginas**: un enlace a otra página del mismo ZIP (`<a href="gracias.html">`, o un script que hace `location.href = "vsl.html"`) pasa a navegar a la subpágina correspondiente.
+- **Archivos**: imágenes, CSS, JavaScript, fuentes, videos cortos y PDF quedan alojados en HidePages, manteniendo la estructura de carpetas del ZIP, y las rutas en las páginas se ajustan a ellos.
+- **El resto queda como vino**: HidePages no reescribe tu HTML, tus scripts, formularios ni enlaces de checkout. Si una carpeta envuelve todos los archivos (p. ej. `mi-sitio/index.html`), se ignora y `mi-sitio/` pasa a ser la raíz.
+
+Después de la importación, el resumen lista:
+
+- **Archivos citados que no están en el ZIP**: referencias a archivos que faltaron. Quedan como estaban y pueden aparecer rotas; sube un ZIP completo o corrígelas en el editor.
+- **Archivos ignorados**: tipos no aceptados (como `.php`) o nombres inválidos.
+
+### Límites
+
+| | Límite |
+|---|---|
+| Tamaño del `.zip` | 50 MB |
+| Contenido descomprimido | 200 MB en total, 25 MB por archivo |
+| Páginas `.html` | 30, de hasta 3 MB cada una |
+| Archivos aprovechados | 2.000 |
+
+<Note>
+Los ZIP protegidos con contraseña o dañados se rechazan. También los archivos que se expanden de forma anormal al descomprimir (*zip bomb*).
+</Note>
+
+## Plantillas
+
+Empieza a partir de un modelo listo del catálogo de HidePages, que personalizas en el editor. Cuando no hay plantillas publicadas en el momento, la pantalla avisa **No hay plantillas disponibles en este momento.**
+
+## Duplicar una página
+
+En la lista de páginas, usa **Duplicar** en el menú de la tarjeta para crear una copia con todo el contenido y las subpáginas. Es la forma más rápida de crear una variante para un [Test A/B](/es/testes-ab/visao-geral).
+
+<Card title="Siguiente: widgets y capas" icon="shapes" href="/es/builder-v2/blocos" horizontal>
+  Arma el contenido de la página.
+</Card>

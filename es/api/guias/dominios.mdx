@@ -1,0 +1,80 @@
+---
+title: "Dominios"
+icon: "globe"
+description: "Agregar, crear los registros DNS, verificar. Qué significa cada estado y por qué una campaña depende de eso."
+---
+
+Un dominio creado por la API es igual a uno creado en el panel: la plataforma lo registra,
+decide dónde se sirve y devuelve los registros DNS que necesitas crear.
+
+<Steps>
+  <Step title="Agrega el dominio">
+    ```bash
+    curl -X POST https://api.hidepages.com/v1/domains \
+      -H "X-API-Key: hp_live_TU_CLAVE" -H "Content-Type: application/json" \
+      -d '{"name": "ofertas.ejemplo.com"}'
+    ```
+    La respuesta ya trae los registros, en `dns`:
+    ```json
+    {
+      "id": "…", "name": "ofertas.ejemplo.com", "status": "pending",
+      "dns": {
+        "type": "subdomain",
+        "instructions": [{ "type": "CNAME", "name": "ofertas", "value": "…" }],
+        "apexName": "ejemplo.com",
+        "verification": []
+      }
+    }
+    ```
+  </Step>
+  <Step title="Crea los registros en tu proveedor de DNS">
+    Un **subdominio** lleva un `CNAME`; un **dominio raíz** lleva un registro `A`. Usa
+    exactamente el `value` de la respuesta. Si `dns.verification` viene completado, crea también
+    esos registros `TXT`: son la prueba de propiedad que pide la plataforma para un hostname que
+    otra cuenta ya usó.
+  </Step>
+  <Step title="Verifica">
+    ```bash
+    curl -X POST https://api.hidepages.com/v1/domains/{id}/verify -H "X-API-Key: hp_live_TU_CLAVE"
+    ```
+    Puedes llamarlo cuantas veces quieras mientras el DNS se propaga. Cuando la plataforma vea los
+    registros, el estado pasa a **ok**.
+  </Step>
+</Steps>
+
+`GET /v1/domains/{id}/dns` devuelve los mismos registros en cualquier momento.
+
+## Estado
+
+| Estado | Significa |
+|---|---|
+| `pending` | Los registros todavía no apuntan a la plataforma |
+| `verification_needed` | Falta el registro `TXT` de propiedad; consulta `dns.verification` |
+| `ok` | Sirviendo. Las campañas en ese dominio pueden quedar activas |
+| `blocked_*` | Bloqueado por cobro. Solo la reactivación del plan lo resuelve |
+
+<Note>
+El estado lo decide la verificación de DNS. La API no permite que un cliente defina el estado
+directamente.
+</Note>
+
+## Qué depende del dominio
+
+Una campaña solo queda **ok** cuando el dominio está **ok** y todas sus páginas están
+publicadas. Verificar un dominio recalcula las campañas que están en él; un dominio que sale de
+`ok` devuelve sus campañas a `pending`.
+
+## Renombrar y eliminar
+
+- **Renombrar** (`PATCH` con `name`) registra el hostname nuevo y devuelve sus registros. El
+  dominio vuelve a `pending`, porque el nombre nuevo tiene su propio DNS que probar.
+- **Eliminar** se rechaza con **409** mientras una campaña todavía use el dominio. Mueve o
+  elimina las campañas primero.
+
+## Reglas para el nombre
+
+Los hostnames se normalizan a minúsculas. Un nombre que ya existe en la plataforma, en cualquier
+cuenta, es **409**. Los nombres de la propia plataforma se rechazan con **400**.
+
+Si un dominio responde **503 `DOMAIN_SERVICE_UNAVAILABLE`**, el servicio de dominios no le
+respondió a la API y no se cambió nada. Inténtalo de nuevo después del `Retry-After`.

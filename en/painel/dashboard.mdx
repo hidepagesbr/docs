@@ -1,0 +1,79 @@
+---
+title: "Dashboard and metrics"
+icon: "gauge"
+description: "Traffic numbers, the log of every visit, filters and per-campaign metrics."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+The **Dashboard** is the first screen in the app once you have campaigns. It shows traffic for all campaigns, or just one, for the period you pick.
+
+<Print src="painel/dashboard" alt="Dashboard with the traffic cards, the Traffic Overview chart and the Access Logs" />
+
+## The top bar
+
+- **Period**: a single day or a date range.
+- **All Campaigns**: narrows the numbers to one campaign.
+- **Filters**: status, device, country, domain and IP (below).
+- **Hide values / Show values**: blurs the numbers and logs, so you can record your screen or share a screenshot without exposing data.
+- **Refresh**: reloads the numbers.
+
+## The cards
+
+<Print src="painel/cartoes" alt="Total Requests, Valid Access, Blocked, Gray Page and Bots Detected cards" />
+
+| Card | What it counts |
+|--------|-------------|
+| **Total Requests** | Every visit received, not counting bots. |
+| **Valid Access** | Visits that reached the offer (Black Page). |
+| **Blocked** | Visits filtered by HidePages and sent to the White Page, not counting bots. |
+| **Gray Page** | Visits served by the Gray Page (Meta campaigns only), with their conversion rate. |
+| **Bots Detected** | Automated traffic: review bots, crawlers and tools. Always gets the White Page. |
+
+The cards also show **unique** counts, counting each visitor once.
+
+## Traffic Overview
+
+The chart shows requests over the period, split by destination. Use it to spot review spikes from the network and the effect of changes to the campaign.
+
+## Access Logs
+
+The table shows every visit in real time: **date**, **domain/slug**, **IP**, **location**, **device**, **status** (Black, White or Gray) and the **reason** for the decision.
+
+<Print src="painel/logs" alt="Access Logs with White visits by Bot and a Gray visit by Traffic source" />
+
+The **reason** explains why the visit went to that page: *Bot*, *Country*, *Traffic source*, *Missing param*, *Approved*, among others. The full list is in [How HidePages decides](/en/conceitos/como-decide).
+
+<Tip>
+When one of your customers lands on the White Page for no obvious reason, filter the log by their **IP** or **country**. The reason shows what was missing: `hpid` in the URL, the right traffic source or the country allowed in the campaign.
+</Tip>
+
+With **Hide values**, the table is blurred:
+
+<Print src="painel/logs-ocultos" alt="Access Logs with the data blurred by Hide values" />
+
+## Filters
+
+<Print src="painel/filtros" alt="Filters dialog with status, device, country, domain and IP" />
+
+- **Status**: Black, White or Gray.
+- **Device**: Mobile or Desktop.
+- **Country**, **Domain** and **IP**: accept partial matches. Paste the full URL, just the path (e.g. `/my-upsell`), the country name or part of the IP.
+
+Filters apply to the cards, the chart and the logs.
+
+## Campaign metrics
+
+In the **Campaigns** list, the **Metrics** action opens the same view filtered by that campaign, with three extra cards: **Conversions**, **Conversion rate** and **Revenue** (in US dollars).
+
+<Print src="campanhas/metricas" alt="Campaign metrics with conversions, conversion rate, revenue and the traffic cards" />
+
+<Info>
+Conversions and revenue depend on [conversion tracking](/en/conversoes/visao-geral). Without an integration, these cards stay at zero.
+</Info>
+
+To compare variants of an A/B test, use the [test metrics](/en/testes-ab/visao-geral#metrics).
+
+## Timezone
+
+Dates and charts follow the **account timezone**, which you change under [Account](/en/conta/conta-e-faturamento#timezone).

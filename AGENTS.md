@@ -5,12 +5,34 @@ Site Mintlify. Páginas são MDX com frontmatter YAML; a navegação vive em `do
 
 ## Sobre o projeto
 
-- Documentação pública do HidePages: guia do painel e API. Idioma: **português do Brasil**.
+- Documentação pública do HidePages: guia do painel e API. Idioma padrão: **português do
+  Brasil**, com versões em inglês e espanhol (veja [Idiomas](#idiomas)).
 - A referência de endpoints da aba API é **gerada** por `scripts/gen-referencia.py` a partir da
   especificação bruta da API. Não escreva páginas de endpoint à mão nem edite `api/openapi.json`;
   rode o script (README explica) e ele refaz spec, páginas e grupos em `docs.json`.
 - As descrições dentro da especificação estão em inglês, porque vêm do código da API. Os guias
   em volta dela são em português.
+
+## Idiomas
+
+- Três idiomas em `navigation.languages` do `docs.json`: `pt-BR` (padrão, na raiz), `en` em
+  `en/` e `es` em `es/`. As três árvores têm **os mesmos caminhos relativos** (slugs em
+  português também em `en/` e `es/`), para o seletor de idioma levar à página equivalente.
+- Página nova ou mudança de conteúdo vale para os três: crie/edite `x.mdx`, `en/x.mdx` e
+  `es/x.mdx`, e acrescente a página na aba e grupo equivalentes de cada idioma no `docs.json`.
+- Links internos levam o prefixo do idioma (`/en/...`, `/es/...`). Âncoras seguem o título
+  traduzido (`#access-logs`, `#logs-de-acceso`). Links do blog e do site apontam para a versão
+  no mesmo idioma.
+- EN usa "you"; ES usa "tú", espanhol neutro latino-americano. Elementos da interface em
+  negrito usam o texto exato de `messages/en.json` e `messages/es.json` do app.
+- Não se traduzem: White Page, Black Page, Gray Page, Mirror, Redirect, Workspace, hpid, nomes
+  de campos e código. "Nativo" vira **Native** em inglês e fica **Nativo** em espanhol.
+- Os prints são os mesmos do pt-BR (o app em português) nos três idiomas.
+- A referência de endpoints é gerada nos três idiomas pelo `scripts/gen-referencia.py`
+  (`api/referencia/`, `en/api/referencia/`, `es/api/referencia/`); o nome dos grupos por
+  idioma fica em `GRUPOS`. Todas usam o mesmo `api/openapi.json`, cujas descrições são em inglês.
+- `navbar` e `footer` do topo do `docs.json` são os do pt-BR; `en` e `es` têm os seus dentro de
+  `navigation.languages`.
 
 ## Terminologia
 

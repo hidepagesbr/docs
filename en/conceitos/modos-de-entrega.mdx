@@ -1,0 +1,86 @@
+---
+title: "Native, Mirror and Redirect"
+icon: "shuffle"
+description: "The three ways to deliver each page of a campaign, what each one does with the visitor and when to use it."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+Each page of a campaign (White, Black and Gray) has its own **delivery mode**. The mode does not change **who** sees the page; that is still the filter's decision. It changes **how** the content reaches the visitor.
+
+<Print src="campanhas/paginas-nativo" alt="Campaign Pages card with the Native, Mirror and Redirect selector on each page" />
+
+You pick the mode in the **Pages** card of the campaign form, with the selector above each field. The three pages can use different modes in the same campaign.
+
+## The three modes
+
+<CardGroup cols={3}>
+  <Card title="Native" icon="layer-group">
+    Serves a page from the HidePages **Builder**, on your domain, with no redirect.
+  </Card>
+  <Card title="Mirror" icon="clone">
+    Serves a page published at **another address**, under the campaign domain, with no redirect.
+  </Card>
+  <Card title="Redirect" icon="arrow-up-right-from-square">
+    Sends the visitor to **another address** with a redirect.
+  </Card>
+</CardGroup>
+
+### Native
+
+The visitor gets a page you built in the Builder. It is the default mode and the most complete one:
+
+- A page only shows up in the list after it is **published**.
+- The campaign only becomes **Active** when all its native pages are published.
+- It is the only mode in which HidePages **injects the conversion key** into checkout links, forwards UTMs and click IDs, and runs sub-pages and the offer delay.
+- The Black Page can be an **A/B test** instead of a single page.
+
+### Mirror
+
+You enter the URL of a page published elsewhere. HidePages fetches that page and delivers it **on the campaign domain, without the visitor leaving it**. The source page's links, images and scripts keep working.
+
+<Print src="campanhas/modo-mirror" alt="Gray Page set to Mirror mode with the source URL filled in" />
+
+Use Mirror when the page already exists on another platform and you do not want to rebuild it, but you want the ad URL to match the final URL.
+
+- The source page must be **live and reachable**. If it goes down, the campaign stops showing it.
+- Tracking on the page is its own: pixels and scripts already on the source keep running.
+- HidePages **does not inject the conversion key** into a mirrored page. To measure sales, use your tracker (see [RedTrack](/en/conversoes/redtrack)).
+
+### Redirect
+
+You enter a URL and the visitor is **redirected** to it. The visitor's URL parameters (UTMs, `sub1`…, click IDs) travel along to the destination. The HPID hash is removed before the redirect.
+
+<Print src="campanhas/modo-redirect" alt="Dashboard warning when choosing Redirect mode: Redirect is not recommended" />
+
+<Warning>
+The dashboard itself warns: **Redirect is not recommended**. The jump to another domain is recorded by the browser, and it is the pattern reviewers look for to identify cloaking. Whenever you can, prefer **Mirror**: same content, under your domain, no jump. See why in [Structure vs redirect](/en/conceitos/estrutura-vs-redirect).
+</Warning>
+
+## Comparison
+
+| | Native | Mirror | Redirect |
+|---|:---:|:---:|:---:|
+| Where the page lives | HidePages Builder | Another address | Another address |
+| URL the visitor sees | The campaign's | The campaign's | The destination's |
+| Must be published in HidePages | Yes | No | No |
+| HidePages conversion key | Yes | No | No |
+| Sub-pages, offer delay, inline funnel | Yes | No | No |
+| A/B test on the Black Page | Yes | No | No |
+| Visitor parameters reach the destination | Yes | Yes | Yes |
+
+## Filling in the fields
+
+- The URL must be complete. An address without `https://` gets the prefix automatically, and the host must contain a dot (`example.com`).
+- Changing a page's mode clears the other two: a page is served in only one way.
+- White Page and Black Page are required in every mode. The Gray Page stays optional and only exists in Meta campaigns.
+- The same applies to [funnel](/en/campanhas/funil) steps: each step has the mode selector on the White and the Black.
+
+<CardGroup cols={2}>
+  <Card title="Create a campaign" icon="bullseye" href="/en/campanhas/criar">
+    The full form, with the three modes.
+  </Card>
+  <Card title="How HidePages decides who sees what" icon="filter" href="/en/conceitos/como-decide">
+    The decision that comes before the delivery mode.
+  </Card>
+</CardGroup>

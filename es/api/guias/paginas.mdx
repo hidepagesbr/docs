@@ -1,0 +1,104 @@
+---
+title: "Páginas y publicación"
+icon: "file-lines"
+description: "Borrador y publicado, el formato del contenido, imágenes re-alojadas y lo que te cuenta la respuesta del publish."
+---
+
+Una página tiene dos estados, y confundirlos es la duda más común de quien integra.
+
+| | Dónde vive | Quién la ve |
+|---|---|---|
+| **Publicado** | la página en sí | los visitantes, en tu dominio |
+| **Borrador** | una copia de trabajo | nadie, hasta que publiques |
+
+- `PATCH /v1/pages/{id}` escribe **en el borrador**. No cambia lo que ve el visitante.
+- `GET /v1/pages/{id}` y la propia respuesta del `PATCH` devuelven **el borrador por encima del
+  publicado**, así compruebas la escritura al instante.
+- `POST /v1/pages/{id}/publish` promueve el borrador a publicado.
+- `POST /v1/pages/{id}/rollback` descarta el borrador y vuelve al publicado.
+
+Una página creada en el panel puede no tener borrador todavía; el primer `PATCH` crea uno a partir
+del contenido publicado y aplica solo lo que enviaste. Fuera de eso, **cada campo se reemplaza
+entero**: envía el objeto completo, no un pedazo.
+
+## El formato del contenido
+
+```json
+{
+  "name": "Oferta",
+  "slug": "oferta",
+  "elements": {
+    "pages": {
+      "blk1MainPage0001": {
+        "html": "<body>...</body>",
+        "css": "body{margin:0}",
+        "name": "Home",
+        "type": "main"
+      }
+    }
+  },
+  "settings": { "version": "2", "firstPageID": "blk1MainPage0001", "subPagesEnabled": false },
+  "scripts": { "blk1MainPage0001": { "head": "", "body": "", "footer": "" } }
+}
+```
+
+- `elements.pages` es el conjunto de subpáginas, cada una con `html`, `css`, `name` y `type`
+  (`main`, `basic`, `backredirect` o `presell`).
+- `settings.version` es siempre `"2"`. Si lo omites, la API lo completa; si envías otro valor, es
+  400. La plataforma solo sirve páginas del editor actual.
+- `scripts` usa las mismas claves de `elements.pages`, con inyecciones de `head`, `body` y `footer`.
+- `slug` se valida, no se corrige: `Mi Página!` es 400, no `mi-pagina`.
+
+## Imágenes
+
+Al crear o actualizar, la API recorre el contenido y **re-aloja las imágenes** que apuntan afuera,
+guarda la copia en el almacenamiento de la plataforma y reescribe la URL. Es la misma protección
+que aplica el panel al clonar una página: una imagen en un servidor de terceros es una página que
+se rompe el día en que ese servidor se cae.
+
+Si alguna imagen no se puede copiar, la página **se guarda igual**, la URL original queda, y la
+respuesta es **207** con un informe en `imageRehosting`:
+
+```json
+{ "status": "partial", "detected": 4, "rehosted": 3, "failed": 1, "failedUrls": ["https://..."] }
+```
+
+## Publicar
+
+Publicar hace tres cosas además de copiar el borrador:
+
+1. Reescribe los elementos con `data-external-url` como enlaces reales, para que los scripts de
+   rastreo los vean.
+2. Recalcula el estado de cada campaña que sirve la página. Publicar la última página pendiente
+   es lo que pasa una campaña de **pending** a **ok**.
+3. Quita la página de todas las cachés que están entre la plataforma y el visitante.
+
+### Propagación
+
+La respuesta del publish trae `propagation`:
+
+```json
+{ "propagation": { "status": "complete" } }
+```
+
+`complete`, con **200**, significa que el visitante ya recibe la versión nueva. `pending`, con
+**207**, significa que una de las cachés todavía no confirmó; la plataforma reintenta sola y
+`retryAfterSeconds` indica cuánto tiempo puede seguir apareciendo la versión anterior en el peor
+caso. No hay que rehacer nada en ninguno de los dos casos.
+
+<Warning>
+Trata cualquier 2xx como éxito. Un cliente que solo acepta 200 va a republicar una página que ya
+se publicó.
+</Warning>
+
+## Backup
+
+`POST /v1/pages/{id}/backup` copia la página, con el contenido del borrador, a una página nueva
+tuya, con el nombre `<original> (backup YYYY-MM-DD HH:mm)`. Es el único deshacer que sobrevive a
+un publish. Cuenta contra el límite de páginas del plan.
+
+## Vista previa
+
+Toda página devuelve `previewUrl`, un enlace a la vista previa del panel que renderiza el
+borrador. Se autentica con la sesión de la app, no con la clave: es para abrirlo en el navegador,
+no para que lo busque un script.

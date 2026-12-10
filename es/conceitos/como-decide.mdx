@@ -1,0 +1,106 @@
+---
+title: "Cómo decide HidePages quién ve qué"
+icon: "filter"
+description: "Las señales que usa el filtro para separar al comprador del revisor: qué es automático y qué controlas tú en la campaña."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+En cada acceso, HidePages se hace una pregunta central: **"¿este visitante vino de verdad por tu anuncio pago, o está inspeccionando la página?"**. La respuesta define si ve la **Black Page** (oferta), la **White Page** (segura) o la **Gray Page** (sospechoso).
+
+La decisión combina **señales automáticas** (que ya vienen listas y que nosotros mantenemos actualizadas) con **tus reglas** (que defines en la campaña). No necesitas entender cada detalle técnico, pero conocer las señales te ayuda a configurar campañas que conviertan sin recibir bloqueos.
+
+## La señal decisiva: el hash HPID
+
+La más importante de todas. Cada campaña tiene un **hash secreto** (el **HPID**). El **enlace de tu anuncio** tiene que llevar ese hash (`?hpid=...`). Cuando un clic real llega con el hash, HidePages le entrega a ese visitante un "sello" (una cookie firmada), y eso es lo que lo marca como **tráfico legítimo del anuncio**.
+
+<Warning>
+Quien llega **sin el hash** (porque escribió el dominio, porque es un crawler o porque está copiando la página para revisarla) **nunca recibe el sello y cae en la White Page**. Así se filtra a los revisores. Por eso, **olvidar el `hpid` en el enlace del anuncio manda todo tu tráfico pago a la página segura** (y no vendes).
+</Warning>
+
+<Card title="Guía completa del HPID" icon="key" href="/es/campanhas/hpid" horizontal>
+  Dónde encontrar el hash y cómo pegarlo correctamente en el enlace del anuncio.
+</Card>
+
+## Señales automáticas (ya vienen listas)
+
+Estos filtros funcionan solos: no configuras nada. Existen para frenar lo que claramente **no es** un comprador:
+
+<AccordionGroup>
+  <Accordion title="Bots y automatización" icon="robot">
+    Robots, crawlers y navegadores automatizados se reconocen automáticamente y se envían a la White, cubriendo tanto buscadores y herramientas de scraping como la automatización de navegador.
+  </Accordion>
+  <Accordion title="Inteligencia de IP: VPN, proxy y datacenter" icon="server">
+    Las IP de **datacenter** (servidores en la nube) y de **VPN/proxies** no suelen ser de compradores comunes. Esa es la señal detrás de la regla **Bloquear Conexiones Sospechosas** (mira abajo), que activas en la campaña.
+  </Accordion>
+  <Accordion title="Herramientas de verificación de anuncios" icon="shield-virus">
+    Las redes y empresas terceras usan herramientas para auditar campañas. Esos accesos automatizados se reconocen y se envían a la White.
+  </Accordion>
+  <Accordion title="Regiones y redes de revisión" icon="earth-asia">
+    Los accesos desde redes y regiones típicamente asociadas a equipos de revisión se tratan como sospechosos y van a la White.
+  </Accordion>
+  <Accordion title="Filtros específicos por fuente de tráfico" icon="fingerprint">
+    Cada red de anuncios tiene sus propios patrones de revisión y vista previa. Cuando declaras la **fuente de tráfico** en la campaña, HidePages aplica automáticamente los filtros de esa red para separar un clic real de un acceso de auditoría. No configuras nada: solo tienes que elegir la fuente correcta.
+  </Accordion>
+</AccordionGroup>
+
+## Tus reglas (las configuras en la campaña)
+
+Aquí es donde tienes el control. Al crear o editar la campaña defines:
+
+| Regla | Qué hace |
+|---|---|
+| **Países** | Permitir **solo** los países seleccionados, o **bloquear** los seleccionados. Quien quede fuera de la regla va a la White. |
+| **Idiomas** | La misma lógica de permitir/bloquear, según el idioma del navegador. |
+| **Dispositivo** | Móvil y/o Escritorio. Quien no esté en el dispositivo permitido va a la White. |
+| **Bloquear Conexiones Sospechosas** | Manda VPN, proxies y datacenters a la **Gray** (o White). **Recomendamos activarlo**, y queda fijo en activado para la mayoría de las fuentes (mira [fuentes de tráfico](/es/campanhas/fontes-de-trafego)). |
+| **Fuente de tráfico** | HidePages verifica si el visitante realmente vino de la red que declaraste. Si no coincide, el acceso se trata como sospechoso (Gray). |
+
+<Card title="Reglas y requisitos por fuente de tráfico" icon="sliders" href="/es/campanhas/fontes-de-trafego" horizontal>
+  Mira qué reglas son obligatorias para cada red de anuncios.
+</Card>
+
+## El resultado de la decisión
+
+<Steps>
+  <Step title="Pasó todo → Black Page">
+    Tiene el sello del HPID, no es bot, tiene IP limpia, coincide con la fuente y con tus reglas de país/idioma/dispositivo. Este es tu comprador, y ve la **oferta**.
+  </Step>
+  <Step title="Falló algo crítico → White Page">
+    Sin hash, es bot, es verificador, región de revisión o está fuera de tus reglas. Ve la **página segura**.
+  </Step>
+  <Step title="Sospechoso, pero no confirmado → Gray Page">
+    Por ejemplo, una conexión sospechosa (VPN) con la regla activada. Va a la **Gray** (o a la White, si no hay Gray configurada).
+  </Step>
+</Steps>
+
+## Sigues todo en los logs
+
+Cada acceso se convierte en una fila en los **Logs de Acceso** del Dashboard, con la página servida (**Estado**) y el **Motivo** de la decisión.
+
+<Print src="painel/logs" alt="Logs de Acceso con visitas clasificadas como White por Bot y Gray por Fuente de tráfico" />
+
+| Motivo | Qué significa |
+|---|---|
+| **Aprobado** | Pasó todo. Vio la Black Page. |
+| **Parámetro ausente** | Llegó sin el hash HPID en el enlace. |
+| **Bot** | Robot, crawler o navegador automatizado. |
+| **Automatización** | Señales de automatización de navegador. |
+| **Headers sospechosos** | Cabeceras de la solicitud que un navegador real no envía. |
+| **Región de bot** | Red o región asociada a equipos de revisión. |
+| **Verificación de ad** | Herramienta de verificación de anuncios. |
+| **Sospechoso** | Conexión sospechosa (VPN, proxy, datacenter) con la regla activada. |
+| **Fuente de tráfico** | No vino de la red declarada en la campaña. |
+| **País**, **Idioma**, **Dispositivo** | Fuera de las reglas que configuraste. |
+
+Así puedes **ajustar las reglas con datos reales**. Mira cómo filtrar y leer los logs en [Dashboard y logs](/es/painel/dashboard).
+
+<Info>
+**¿Y los navegadores "SamsungBrowser" y "Android 10"?** Hoy Chrome en Android **reduce su propio User-Agent** por privacidad (queda algo como `Android 10; K`), y Samsung Internet es un navegador masivo, así que son **compradores reales**. Tranquilo: esos visitantes se tratan como **usuarios reales**, no como bots. Si viste recomendaciones viejas de "bloquear" esos navegadores, ignóralas: bloquearlos mataría la conversión.
+</Info>
+
+## Lee también en el blog
+
+- [Tráfico bot en anuncios nativos: Taboola, Outbrain y MGID](https://www.hidepages.com/blog/trafico-bot-en-anuncios-nativos)
+- [Cómo proteger tu landing de las spy tools](https://www.hidepages.com/blog/proteger-landing-de-spy-tools)
+- [How to spot and block fake traffic (en inglés)](https://www.hidepages.com/blog/stop-fake-traffic-block-bots)

@@ -1,0 +1,93 @@
+---
+title: "Rastreo de conversiones: visión general"
+icon: "chart-line"
+description: "Cómo HidePages atribuye cada venta a la campaña, a la página y a la variante del test A/B, y qué configuras tú."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+El **Rastreo de Conversiones** conecta tus **gateways de pago** con HidePages. Cada venta vuelve automáticamente y aparece en **Conversiones** e **Ingresos**, por campaña, por página y por variante de test A/B.
+
+## Cómo funciona
+
+Todo gira en torno a una **clave de conversión**, un valor que empieza con `hp1_` e identifica la campaña, la página y, si lo hay, el test A/B y la variante.
+
+<Steps>
+  <Step title="El visitante ve la oferta">
+    HidePages agrega la clave `hp1_...` a los enlaces de checkout de la Black Page, dentro del **parámetro** que elegiste en la integración (ej.: `sck` en Hotmart, `sid1` en Digistore24).
+  </Step>
+  <Step title="El comprador paga">
+    La clave viaja al gateway y queda guardada en el pedido.
+  </Step>
+  <Step title="El gateway avisa a HidePages">
+    En la venta, el gateway llama a la **URL de webhook o postback** de la integración y devuelve la clave.
+  </Step>
+  <Step title="HidePages registra la venta">
+    La clave indica de qué campaña, página y variante vino la venta. El valor se convierte a dólares y los pedidos repetidos se ignoran.
+  </Step>
+</Steps>
+
+<Warning>
+La clave se agrega automáticamente solo en las Black Pages en modo **Nativo**, es decir, páginas del Builder. En **Mirror** y **Redirect** la página es tuya, fuera de HidePages, y la venta no vuelve al panel de HidePages. Consulta [los tres modos de entrega](/es/conceitos/modos-de-entrega).
+</Warning>
+
+## Configurar
+
+La pantalla empieza vacía, con el botón **Agregar integración**.
+
+<Print src="conversoes/vazio" alt="Pantalla Rastreo de Conversiones sin integraciones" />
+
+<Steps>
+  <Step title="Selecciona las plataformas">
+    Hasta **4 plataformas** por workspace.
+
+    <Print src="conversoes/plataformas" alt="Selección de plataformas con Hotmart, Digistore24 y N8N marcadas" />
+  </Step>
+  <Step title="Elige el parámetro de cada una">
+    El parámetro que el gateway acepta en el enlace de checkout y devuelve en la venta. Por ahí viaja la clave. Un parámetro solo puede usarlo una integración.
+
+    <Print src="conversoes/parametros" alt="Pantalla de parámetros con un selector por plataforma" />
+  </Step>
+  <Step title="Copia la URL y pégala en el gateway">
+    La tabla muestra la **URL Webhook** de cada integración, ya con el token de autenticación. Cópiala y pégala en el área de webhook, IPN o postback del gateway.
+
+    <Print src="conversoes/integracoes" alt="Tabla de integraciones con Hotmart, Digistore24 y N8N esperando la primera venta" />
+  </Step>
+</Steps>
+
+<Card title="Paso a paso por gateway" icon="plug" href="/es/conversoes/integrar-gateway" horizontal>
+  Los parámetros que acepta cada plataforma y dónde pegar la URL.
+</Card>
+
+## Estado
+
+| Estado | Significado |
+|--------|-------------|
+| **Esperando 1ª venta** | La integración está lista, pero todavía no llegó ninguna venta. |
+| **Integrado** | Ya recibió al menos una venta. |
+| **Key pendiente** | Solo en ClickBank: falta la Secret Key. Sin ella, las ventas no se pueden leer. |
+
+## Dos rastreos distintos
+
+<CardGroup cols={2}>
+  <Card title="Panel de HidePages" icon="chart-line">
+    Conversiones e ingresos en el panel, mediante la clave `hp1_`. Sirve para comparar campañas, páginas y variantes.
+  </Card>
+  <Card title="Red de anuncios y tracker" icon="bullhorn">
+    Quienes acreditan la venta en Facebook, Google o RedTrack son los **píxeles** y el **postback del propio gateway** hacia tu tracker. HidePages mantiene el click ID hasta el checkout, pero no reenvía la venta a la red.
+  </Card>
+</CardGroup>
+
+## Próximos pasos
+
+<CardGroup cols={3}>
+  <Card title="Integrar un gateway" icon="plug" href="/es/conversoes/integrar-gateway">
+    Los 13 gateways soportados.
+  </Card>
+  <Card title="RedTrack" icon="arrow-right-arrow-left" href="/es/conversoes/redtrack">
+    Configuración en Nativo, Mirror y Redirect.
+  </Card>
+  <Card title="N8N" icon="circle-nodes" href="/es/conversoes/n8n">
+    Para gateways sin integración lista.
+  </Card>
+</CardGroup>

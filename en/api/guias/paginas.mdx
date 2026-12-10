@@ -1,0 +1,104 @@
+---
+title: "Pages and publishing"
+icon: "file-lines"
+description: "Draft and published, the content format, re-hosted images and what the publish response tells you."
+---
+
+A page has two states, and mixing them up is the most common question from people building
+integrations.
+
+| | Where it lives | Who sees it |
+|---|---|---|
+| **Published** | the page itself | visitors, on your domain |
+| **Draft** | a working copy | nobody, until you publish |
+
+- `PATCH /v1/pages/{id}` writes **to the draft**. It doesn't change what the visitor sees.
+- `GET /v1/pages/{id}` and the `PATCH` response itself return **the draft layered over the
+  published version**, so you can check your write right away.
+- `POST /v1/pages/{id}/publish` promotes the draft to published.
+- `POST /v1/pages/{id}/rollback` discards the draft and goes back to the published version.
+
+A page created in the dashboard may not have a draft yet; the first `PATCH` creates one from the
+published content and applies only what you sent. Other than that, **each field is replaced
+whole**: send the complete object, not a piece of it.
+
+## The content format
+
+```json
+{
+  "name": "Offer",
+  "slug": "offer",
+  "elements": {
+    "pages": {
+      "blk1MainPage0001": {
+        "html": "<body>...</body>",
+        "css": "body{margin:0}",
+        "name": "Home",
+        "type": "main"
+      }
+    }
+  },
+  "settings": { "version": "2", "firstPageID": "blk1MainPage0001", "subPagesEnabled": false },
+  "scripts": { "blk1MainPage0001": { "head": "", "body": "", "footer": "" } }
+}
+```
+
+- `elements.pages` is the set of sub-pages, each with `html`, `css`, `name` and `type`
+  (`main`, `basic`, `backredirect` or `presell`).
+- `settings.version` is always `"2"`. If you omit it, the API fills it in; if you send another
+  value, it's a 400. The platform only serves pages from the current editor.
+- `scripts` uses the same keys as `elements.pages`, with `head`, `body` and `footer` injections.
+- `slug` is validated, not corrected: `My Page!` is a 400, not `my-page`.
+
+## Images
+
+On create or update, the API scans the content and **re-hosts images** that point elsewhere,
+saving a copy in the platform's storage and rewriting the URL. It's the same protection the
+dashboard applies when cloning a page: an image on a third-party server is a page that breaks the
+day that server goes down.
+
+If an image can't be copied, the page **saves anyway**, the original URL stays, and the response
+is **207** with a report in `imageRehosting`:
+
+```json
+{ "status": "partial", "detected": 4, "rehosted": 3, "failed": 1, "failedUrls": ["https://..."] }
+```
+
+## Publish
+
+Publishing does three things besides copying the draft:
+
+1. Rewrites elements with `data-external-url` into real links, so tracking scripts can see them.
+2. Recalculates the status of every campaign that serves the page. Publishing the last pending
+   page is what moves a campaign from **pending** to **ok**.
+3. Purges the page from every cache between the platform and the visitor.
+
+### Propagation
+
+The publish response includes `propagation`:
+
+```json
+{ "propagation": { "status": "complete" } }
+```
+
+`complete`, with **200**, means visitors already get the new version. `pending`, with **207**,
+means one of the caches hasn't confirmed yet; the platform retries on its own and
+`retryAfterSeconds` says how long the previous version may still show up in the worst case.
+Nothing needs to be redone in either case.
+
+<Warning>
+Treat any 2xx as success. A client that only accepts 200 will republish a page that was already
+published.
+</Warning>
+
+## Backup
+
+`POST /v1/pages/{id}/backup` copies the page, with the draft content, to a new page of yours,
+named `<original> (backup YYYY-MM-DD HH:mm)`. It's the only undo that survives a publish. It
+counts against your plan's page limit.
+
+## Preview
+
+Every page returns `previewUrl`, a link to the dashboard preview that renders the draft. It
+authenticates with the app session, not with the key: it's meant to be opened in a browser, not
+fetched by a script.

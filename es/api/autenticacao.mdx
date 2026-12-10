@@ -1,0 +1,65 @@
+---
+title: "Autenticación"
+icon: "key"
+description: "Cada solicitud lleva una clave de API en el header X-API-Key. La clave es de la cuenta y funciona mientras la suscripción está activa."
+---
+
+Cada solicitud necesita el header **`X-API-Key`**:
+
+```bash
+curl https://api.hidepages.com/v1/campaigns \
+  -H "X-API-Key: hp_live_TU_CLAVE"
+```
+
+Sin el header, o con una clave inválida, revocada o expirada, la respuesta es **401
+`UNAUTHORIZED`**.
+
+## Formato de la clave
+
+```text
+hp_live_<32 caracteres>
+```
+
+El prefijo `hp_live_` es lo que el panel muestra para que distingas las claves; el resto solo
+aparece al momento de crearla. La clave se guarda solo como hash y **no se puede recuperar**. Si
+pierdes una, revócala y crea otra.
+
+## Qué alcanza la clave
+
+La clave es de la **cuenta**, y lo que ve es el **workspace activo** de la cuenta. Las listas
+son siempre del workspace activo; un recurso individual es alcanzable cuando pertenece a tu
+cuenta o a un workspace del que eres miembro con nivel suficiente: **view** para leer, **edit**
+para escribir.
+
+<Note>
+Un recurso que no puedes alcanzar responde **404**, nunca 403. Un 403 confirmaría que el id
+existe, y la API no confirma la existencia de lo que no es tuyo.
+</Note>
+
+¿Te invitaron a un workspace de otra cuenta? La clave lee y escribe lo que tus niveles permiten
+en ese workspace, y los números de analytics son los de la cuenta que te invitó.
+
+## Suscripción
+
+<Warning>
+La clave funciona mientras la cuenta tiene una **suscripción activa**, o atrasada pero dentro del
+plazo. Fuera de eso, cada solicitud responde **403 `SUBSCRIPTION_INACTIVE`** hasta la
+reactivación. Crear una clave nueva no lo resuelve.
+</Warning>
+
+## Mantenimiento
+
+Durante una ventana de mantenimiento, la API responde **403 `MAINTENANCE_MODE`** para todas las
+claves de clientes. Es raro y se anuncia; si ocurre, espera e inténtalo de nuevo.
+
+## Gestionar claves
+
+En el panel, en **Claves de API**, creas, renombras, desactivas y revocas claves. Por la API, los
+mismos endpoints están en [`/v1/api-keys`](/es/api/referencia/api-keys/list-api-keys). Una
+cuenta mantiene hasta **tres** claves activas, suficiente para rotar sin detener la integración y
+separar entornos.
+
+<Tip>
+Para rotar: crea la clave nueva, cámbiala en la integración y revoca la anterior. Nunca reutilices
+una clave en más de un sistema; si se filtra, no sabrás cuál apagar.
+</Tip>

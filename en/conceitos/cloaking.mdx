@@ -1,0 +1,79 @@
+---
+title: "What is cloaking (White, Black and Gray)"
+icon: "mask"
+description: "Understand the concept of cloaking and the role of each of the three pages in a HidePages campaign."
+---
+
+**Cloaking** means showing **different content to different audiences on the same URL**. In paid traffic, it means serving a **safe, policy-compliant** page to whoever is inspecting (ad network reviewers, robots, crawlers, verification tools) and your **real offer page** to the buyer who clicked your ad.
+
+<Info>
+The goal is to **protect the account and the campaign** from automatic rejection. The White Page must genuinely comply with the network's policies: it is your public face.
+</Info>
+
+## Why it is needed
+
+When you launch a campaign, the ad network does not look at your page only once. It:
+
+- **Crawls** the URL before approving the ad.
+- **Revisits** it periodically with bots and human reviewers.
+- Uses **third-party verification tools** that open your page from servers.
+
+None of these visits **is your buyer**, and they almost never arrive the way a real click does (with the ad parameter, from the right device and region, without a datacenter VPN). HidePages uses exactly those differences to tell them apart.
+
+## The three pages
+
+<Steps>
+  <Step title="White Page: the safe page">
+    This is the page that **passes review**. It must be legitimate content within the network's rules (an article, a company page, a blog, a neutral comparison…). It is what **reviewers, bots and any suspicious traffic** see.
+
+    <Warning>
+    If your White Page breaks the policies, cloaking cannot save anything: it is exactly what the network will evaluate. Treat it as a real page that needs to be approved.
+    </Warning>
+  </Step>
+  <Step title="Black Page: the offer page">
+    This is your **page that converts** (VSL, aggressive advertorial, direct offer). It is only served to **approved human traffic** that came from your paid ad. This is where the selling happens.
+
+    The Black Page can be **a single page** or an **A/B test** (several variants competing for the same traffic).
+
+    Each page can come from the Builder (**Native**), be mirrored from another address (**Mirror**) or be a redirect (**Redirect**). See [the three modes](/en/conceitos/modos-de-entrega).
+  </Step>
+  <Step title="Gray Page: the middle ground (optional)">
+    A page for traffic that is **suspicious but not confirmed as a bot**, for example someone behind a VPN. It works as a buffer: it neither delivers the offer nor treats the visit as a pure bot.
+
+    If you **do not** set a Gray Page, suspicious traffic simply gets the **White Page**. The Gray Page only exists in campaigns with the **Meta** traffic source.
+  </Step>
+</Steps>
+
+## How it all connects
+
+Pages alone do nothing. The **Campaign** wires everything together: it ties a **domain + slug** to a trio of pages (White / Black / Gray) and to a set of **rules** (country, language, device, blocking suspicious connections).
+
+```
+Campaign  =  domain.com/slug
+             ├── White Page  → reviewer / bot / suspicious
+             ├── Black Page  → approved buyer (the offer)
+             └── Gray Page   → suspicious (optional; otherwise goes to White)
+             + Rules: country, language, device, suspicious connections
+```
+
+<Note>
+The decision of **which page to show** is made on every visit, in real time, on your own domain, **without redirecting** the visitor anywhere else. That is what makes HidePages different from traditional cloakers.
+</Note>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Native, Mirror and Redirect" icon="shuffle" href="/en/conceitos/modos-de-entrega">
+    The three ways to deliver each page.
+  </Card>
+  <Card title="How HidePages decides who sees what" icon="filter" href="/en/conceitos/como-decide">
+    The signals that separate the buyer from the reviewer.
+  </Card>
+</CardGroup>
+
+## Further reading on the blog
+
+- [What is a cloaker? How a traffic filter works](https://www.hidepages.com/blog/what-is-a-cloaker)
+- [What is a white page and how to build a good one](https://www.hidepages.com/blog/what-is-a-white-page)
+- [Cloaker vs tracker: the difference and when to use both](https://www.hidepages.com/blog/cloaker-vs-tracker)
+- [HidePages traffic filter](https://www.hidepages.com/traffic-filter)

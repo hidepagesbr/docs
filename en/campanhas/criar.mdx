@@ -1,0 +1,151 @@
+---
+title: "Create a campaign"
+icon: "bullseye"
+description: "A walkthrough of the campaign form: basic information, pages with the three delivery modes, and the filtering rules."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+A **campaign** ties a **domain + slug** to your pages (White, Black and Gray) and to the filtering **rules**. On every visit, it decides who sees the offer and who sees the safe page.
+
+<Note>
+**Before you start**, have a **domain with OK status**. If your pages come from the Builder (Native mode), keep them **published**: only published pages show up in the list.
+</Note>
+
+In **Campaigns**, click **Create Campaign**. The form has three cards.
+
+<Print src="campanhas/form-vazio" alt="Create Campaign form with the Basic Information, Pages and Rules cards" />
+
+## 1. Basic Information
+
+<Print src="campanhas/info-basicas" alt="Basic Information card filled in with name, domain, slug, Meta source, meta title and meta description" />
+
+<Steps>
+  <Step title="Campaign Name (required)">
+    A name to keep yourself organized. The **slug** is suggested from it.
+  </Step>
+  <Step title="Domain (required)">
+    Only domains with **OK** status show up, with a usage badge (**New**, **In use**, **Used**). The **+ Add Domain** shortcut adds a domain without leaving the form.
+  </Step>
+  <Step title="Slug (optional)">
+    The path after the domain: `domain.com/{slug}`. Lowercase letters, numbers and hyphens only, no hyphen at the start or end, and unique within the domain.
+
+    <Tip>Leave the slug **empty** to have the campaign answer at the domain **root** (`domain.com`).</Tip>
+  </Step>
+  <Step title="Traffic Source (required)">
+    The network your traffic comes from. Your choice turns on filters specific to that network and sets which rules are required.
+
+    <Print src="campanhas/fontes-lista" alt="Traffic source list with the ad networks and the Upsell options" />
+
+    The options marked **Upsell** are special modes for post-purchase upsells. See [Upsell](/en/campanhas/upsell).
+
+    <Card title="Requirements by traffic source" icon="sliders" href="/en/campanhas/fontes-de-trafego" horizontal>
+      What each network requires and allows.
+    </Card>
+  </Step>
+  <Step title="Meta Title and Meta Description (optional)">
+    The SEO text for the served page. **Meta Title** takes up to 70 characters and shows in the browser tab. **Meta Description** takes up to 160.
+  </Step>
+</Steps>
+
+## 2. Pages
+
+This is where you choose what each audience sees.
+
+<Print src="campanhas/paginas-nativo" alt="Pages card with the White Page and Black Page in Native mode and an empty Gray Page" />
+
+| Field | Required | What it is |
+|-------|:---:|---------|
+| **White Page** | ✅ | The **safe** page, for moderators, bots and suspicious visitors. |
+| **Black Page** | ✅ | The **offer**. It can be a page or an **A/B Test**. |
+| **Gray Page** | ⬜ | An in-between page for suspicious visitors. **Meta campaigns only.** If empty, suspicious visitors go to the White Page. |
+
+Each page has a **delivery mode** picker:
+
+- **Native**: a published Builder page. The eye button opens the preview.
+- **Mirror**: the URL of a page published elsewhere, served under your domain.
+- **Redirect**: the URL the visitor is redirected to. The dashboard advises against this mode.
+
+<Card title="Native, Mirror and Redirect" icon="shuffle" href="/en/conceitos/modos-de-entrega" horizontal>
+  What each mode does and when to use it.
+</Card>
+
+<Info>
+The same page can fill more than one field. On the Black Page, **A/B Tests** show up in their own group in the list. See [A/B Tests](/en/testes-ab/visao-geral#use-the-test-in-a-campaign).
+</Info>
+
+## 3. Rules
+
+The rules you control. They run **on top of** the automatic filters for bots, verifiers and review IPs.
+
+<Print src="campanhas/regras" alt="Rules card with Brazil and Portugal as countries, Portuguese as language, Mobile and Desktop checked and Block Suspicious Connections on" />
+
+<AccordionGroup>
+  <Accordion title="Countries" icon="earth-americas">
+    Pick the countries and the mode with the toggle: **Allow only selected** or **Block selected**. Anyone outside the rule goes to the White Page.
+  </Accordion>
+  <Accordion title="Languages" icon="language">
+    Same logic, based on the visitor's browser language.
+  </Accordion>
+  <Accordion title="Device (required)" icon="mobile-screen">
+    Check **Mobile**, **Desktop** or both. Both start unchecked, and at least one is required.
+  </Accordion>
+  <Accordion title="Block Suspicious Connections" icon="shield-halved">
+    Blocks VPNs, proxies and data centers. It's on by default. For most sources it's **locked on**; see [traffic sources](/en/campanhas/fontes-de-trafego). When it's on, your connect rate may drop a little, in exchange for blocking bots that pose as people. It's a plan feature.
+  </Accordion>
+</AccordionGroup>
+
+## 4. Save and get the ad link
+
+Click **Create Campaign**. The success screen shows the campaign address and the **HPID hash**.
+
+<Print src="campanhas/criada-sucesso" alt="Campaign Created Successfully dialog showing the campaign domain and the HPID hash" />
+
+<Warning>
+**Add the hash to your ad link.** Without it, all paid traffic is treated as White and you don't sell. See [the HPID hash](/en/campanhas/hpid).
+</Warning>
+
+## Campaign status
+
+<Print src="campanhas/lista" alt="Campaign list with the Active campaign, the funnel column and the hidden HPID hash" />
+
+The status is calculated automatically. There's no activate button.
+
+| Status | When it happens |
+|--------|-----------------|
+| **Active** | Domain is **OK** and every **Native** page is published. |
+| **Pending** | The domain still needs to be OK, or a native page still needs to be published. |
+| **Subscription Blocked**, **Quota Exceeded**, **Payment Pending** | A billing issue suspended the campaign. |
+
+<Check>
+Publishing a page or verifying the domain **reactivates the campaign on its own**. You don't need to recreate anything.
+</Check>
+
+## In the campaign list
+
+- **Search**, filter by **Source** and sorting (newest, highest revenue, most visits, most sales, name).
+- **Domain / Slug** with a button to copy the URL.
+- **Funnel**: **Create funnel** or the number of steps. See [Sales funnel](/en/campanhas/funil).
+- **HPID Hash**: show and copy the hash at any time.
+- Actions: **Edit**, **Metrics**, **Duplicate** and **Delete**.
+
+<Tip>
+**Duplicate** creates a copy with all the settings and opens the editor, which is handy for variations of the same offer on another traffic source.
+</Tip>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="The HPID hash" icon="key" href="/en/campanhas/hpid">
+    Build the ad link. Read this before sending traffic.
+  </Card>
+  <Card title="Sales funnel" icon="filter-circle-dollar" href="/en/campanhas/funil">
+    Upsell, downsell and thank-you page.
+  </Card>
+  <Card title="Campaign metrics" icon="chart-line" href="/en/painel/dashboard#campaign-metrics">
+    Visits, conversions and revenue.
+  </Card>
+  <Card title="Conversion tracking" icon="plug" href="/en/conversoes/visao-geral">
+    Sales flowing back into the dashboard.
+  </Card>
+</CardGroup>

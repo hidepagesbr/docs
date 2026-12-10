@@ -1,0 +1,75 @@
+---
+title: "Video and offer delay"
+icon: "stopwatch"
+description: "Add the VTurb player and reveal the offer by time or by video progress, with no code."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+The Builder has a built-in **offer delay**: you hide the offer until the right moment in the VSL by picking an option in the panel, with no script to paste.
+
+## 1. Add the video
+
+<Steps>
+  <Step title="Drag the Video widget onto the page" />
+  <Step title="Open Settings → Video">
+    <Print src="builder/video-ajustes" alt="Video widget settings with Video Name, VTurb Provider and Embed Code" />
+
+    - **Video Name**: a name to recognize this player in the delay list.
+    - **Provider**: **VTurb**.
+    - **VTurb Embed Code**: paste the VTurb code. It also accepts just the player script URL. The **VTurb Video ID** and **VTurb Account ID** are detected automatically.
+  </Step>
+</Steps>
+
+<Tip>
+Give the video a clear name, like "Main VSL". That's how you link the delay to the right player.
+</Tip>
+
+## 2. Set up the delay
+
+The delay works on any element: the pricing section, a button, a whole container.
+
+<Steps>
+  <Step title="Select the offer element" />
+  <Step title="Open Settings → Delay">
+    Under **Visibility Delay**, pick the mode:
+
+    <Print src="builder/atraso-opcoes" alt="Visibility Delay options: No delay, Custom timer and Video progress" />
+
+    | Mode | What it does |
+    |---|---|
+    | **No delay** | The element is always visible. |
+    | **Custom timer** | Reveals it after X seconds on the page (**Delay (seconds)**). |
+    | **Video progress** | Reveals it when the video reaches X seconds watched. |
+  </Step>
+  <Step title="With Video progress, link it to the player">
+    - **Video**: pick the player by name.
+    - **Reveal At (seconds)**: the point in the video where the offer shows up. `2400` is 40 minutes.
+    - **Reveal per A/B variant** (optional): when VTurb runs a video A/B test, set one time per variant. **Refresh variants from VTurb** fetches the list.
+  </Step>
+  <Step title="(Optional) Scroll on Reveal">
+    Scrolls the page down to the offer automatically when it appears.
+  </Step>
+</Steps>
+
+## What a VSL looks like
+
+<Steps>
+  <Step title="Video at the top">
+    A **Video** widget with VTurb and a name.
+  </Step>
+  <Step title="Offer with a delay">
+    The pricing section set to **Video progress**, linked to the video, with **Reveal At** at the moment of the pitch and **Scroll on Reveal** turned on.
+  </Step>
+  <Step title="Publish and check">
+    Publish and open **Preview**: the offer shows up when the video reaches the time you set.
+  </Step>
+</Steps>
+
+<Note>
+To edit an element hidden by the delay, use **Reveal hidden** at the bottom of the canvas. It shows hidden elements only inside the editor.
+</Note>
+
+<Card title="Next: sub-pages and navigation" icon="diagram-project" href="/en/builder-v2/sub-paginas-e-navegacao" horizontal>
+  Build a funnel inside a single page.
+</Card>

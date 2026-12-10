@@ -1,0 +1,92 @@
+---
+title: "API introduction"
+icon: "code"
+description: "Everything the dashboard does, over REST and JSON: pages, campaigns, domains, funnels, A/B tests, conversions and analytics."
+---
+
+The **HidePages API** exposes the platform through a REST interface authenticated with an API
+key. Whatever you do in the dashboard, you can do through it: create and publish pages, connect
+domains, build campaigns and funnels, run A/B tests, manage conversion integrations and read the
+same numbers as the dashboard.
+
+<CardGroup cols={2}>
+  <Card title="Authentication" icon="key" href="/en/api/autenticacao">
+    The `X-API-Key` header, the key format and how it ties to your subscription.
+  </Card>
+  <Card title="Errors and limits" icon="triangle-exclamation" href="/en/api/erros">
+    The error envelope, every code, and the request and plan limits.
+  </Card>
+  <Card title="Guides" icon="book-open" href="/en/api/guias/paginas">
+    Drafts and publishing, domains, campaigns and analytics explained before the reference.
+  </Card>
+  <Card title="Endpoint reference" icon="list" href="/en/api/referencia/pages/list-pages">
+    Every endpoint with parameters, body, responses and examples, generated from the API itself.
+  </Card>
+</CardGroup>
+
+## Base URL
+
+```text
+https://api.hidepages.com/v1
+```
+
+All reference paths are relative to this base. The API only responds over HTTPS.
+
+## How to create a key
+
+<Steps>
+  <Step title="Open API Keys in the app">
+    In the sidebar, under the **Advanced** group, click **API Keys**.
+  </Step>
+  <Step title="Create the key">
+    Click **New API Key**, give it a name that identifies the integration and confirm. An account
+    can keep up to **three** active keys.
+  </Step>
+  <Step title="Copy it right away">
+    The key is shown **only once**. Store it in a secrets vault; the system only keeps its hash
+    and can't show it again.
+  </Step>
+</Steps>
+
+## First call
+
+```bash
+curl -s https://api.hidepages.com/v1/pages \
+  -H "X-API-Key: hp_live_YOUR_KEY" \
+  -H "Accept: application/json"
+```
+
+The response is a paginated list of the pages in your active workspace:
+
+```json
+{
+  "data": [
+    {
+      "id": "cl9cab4c7c25db40658d3222",
+      "name": "Black Page | Offer",
+      "slug": "offer",
+      "isPublished": true,
+      "createdAt": "2026-09-01T12:00:00Z",
+      "updatedAt": "2026-09-20T18:30:00Z"
+    }
+  ],
+  "pagination": { "page": 1, "pageSize": 20, "totalItems": 1, "totalPages": 1, "hasNext": false, "hasPrev": false }
+}
+```
+
+## Conventions
+
+- Request and response bodies are **JSON**. On writes, send `Content-Type: application/json`.
+- Unknown fields in a write are **rejected with 400**, not ignored. A misspelled field name
+  never slips through silently.
+- IDs are opaque strings. Don't infer anything from their format.
+- Dates and times are **ISO 8601 in UTC**, except where the reference says otherwise (analytics
+  windows use the account timezone).
+- The API is versioned by path. Breaking changes only arrive in a `/v2`; within `/v1`, changes
+  are additive.
+
+## Tools
+
+The reference is generated from the API's OpenAPI spec. You can download it at
+[`/api/openapi.json`](/api/openapi.json) to generate a client in your language or import it into
+Postman and Insomnia.

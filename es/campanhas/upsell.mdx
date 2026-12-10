@@ -1,0 +1,71 @@
+---
+title: "Upsell"
+icon: "cart-plus"
+description: "Campañas de upsell post-compra: el modo de cada gateway (Digistore24, Cartpanda, JVZoo) y el Upsell universal, que funciona con cualquier checkout."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+Una campaña de **Upsell** no recibe tráfico de anuncios: atiende al **comprador que acaba de pagar**, al volver del checkout. Por eso no usa el hash HPID ni la Gray Page.
+
+Creas una campaña de upsell eligiendo, en **Fuente de Tráfico**, una de las opciones marcadas como **Upsell**.
+
+## Upsell por gateway
+
+**Digistore24**, **Cartpanda** y **JVZoo** tienen su propia área de upsell dentro del checkout. En estos modos:
+
+<Steps>
+  <Step title="Crea la campaña con la fuente del gateway">
+    White Page y Black Page como en cualquier campaña. La Black es la oferta de upsell.
+  </Step>
+  <Step title="Copia el enlace de la campaña">
+    La pantalla de éxito muestra la URL de la campaña y explica que va en la configuración de upsell del gateway.
+  </Step>
+  <Step title="Instala el enlace en el gateway">
+    Pega la URL de la campaña en la configuración de upsell del producto, dentro de Digistore24, Cartpanda o JVZoo.
+  </Step>
+</Steps>
+
+<Note>
+En estos modos no hay Test A/B en la Black Page.
+</Note>
+
+## Upsell universal
+
+El **Upsell universal** funciona con **cualquier checkout**: Hotmart, Kiwify, Digistore24, Stripe o el enlace de un tracker como RedTrack. Es una función del plan; sin ella, la opción aparece con candado.
+
+El botón de compra de tu página de oferta pasa un instante por el dominio de la campaña de upsell, donde HidePages guarda una cookie propia, y recién entonces sigue al checkout. Cuando el comprador vuelve del pago, la campaña lo reconoce y sirve la Black Page de upsell.
+
+<Print src="campanhas/upsell-universal" alt="Tarjeta Upsell universal con URL del checkout, Ofertas permitidas y Cómo conectarlo" />
+
+<Steps>
+  <Step title="Crea la campaña con la fuente Upsell universal">
+    El slug es obligatorio en este modo.
+  </Step>
+  <Step title="URL del checkout (obligatorio)">
+    El enlace del checkout del producto principal. Puede ser el enlace del gateway o el enlace de clic de tu tracker.
+  </Step>
+  <Step title="Ofertas permitidas">
+    Tus campañas que pueden mandar compradores a este upsell. Vacío acepta cualquiera.
+  </Step>
+  <Step title="Guarda y sigue el bloque Cómo conectarlo">
+    Después de guardar, la tarjeta **Cómo conectarlo** muestra los tres pasos con tus valores:
+
+    1. **Haz que el checkout devuelva aquí**: configura en el gateway el retorno post-compra hacia la URL de la campaña de upsell.
+    2. **Carga el script en la página de oferta**: una etiqueta `<script>` que apunta al dominio del upsell.
+    3. **Marca el botón de compra**: en el Builder, en **Ajustes → Navegación → Destino → Checkout de upsell**; en HTML, con el atributo `data-checkout`; o con el botón del reproductor VTurb, usando el script alternativo indicado.
+  </Step>
+</Steps>
+
+<Tip>
+En el Builder, el destino **Checkout de upsell** ya agrega el script a la página. Indica el **Dominio del upsell** y el **Slug de la campaña de upsell** en el propio ajuste del botón.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Embudo de ventas" icon="filter-circle-dollar" href="/es/campanhas/funil">
+    Upsell, downsell y agradecimiento en el mismo dominio de la oferta.
+  </Card>
+  <Card title="Estilo y ajustes" icon="sliders" href="/es/builder-v2/estilo-e-configuracoes#navegación">
+    El destino Checkout de upsell en los botones.
+  </Card>
+</CardGroup>

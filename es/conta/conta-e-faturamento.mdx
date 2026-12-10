@@ -1,0 +1,65 @@
+---
+title: "Cuenta, facturación y claves de API"
+icon: "user-gear"
+description: "Tu perfil, la zona horaria de los informes, el plan, el uso de solicitudes y las claves de API."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+## Cuenta
+
+En **Cuenta** están tus datos de contacto.
+
+<Print src="conta/perfil" alt="Pantalla Cuenta con Mi perfil y Zona horaria de la cuenta" />
+
+- **Nombre** y **WhatsApp**: soporte usa el WhatsApp para hablar contigo. Incluye el código del país.
+- **Correo**: es tu login y no se cambia aquí.
+
+### Zona horaria
+
+La **Zona horaria de la cuenta** define en qué horario aparecen los logs de acceso y los gráficos. Elige la zona y haz clic en **Guardar**.
+
+## Facturación
+
+En **Facturación** ves el plan, el uso y lo que el plan incluye.
+
+<Print src="conta/faturamento" alt="Pantalla Facturación con el plan actual, el uso de solicitudes y los límites del plan" />
+
+- **Plan Actual**: el plan, el estado, el inicio del período y el próximo cobro. **Gestionar Facturación** abre el área de pago, donde cambias la tarjeta y descargas las facturas.
+- **Uso de Solicitudes**: cuántas solicitudes usó el workspace en el período y cuándo se reinicia el contador. El uso también aparece al pie de la barra lateral.
+- **Límites del Plan**: campañas, páginas, dominios y solicitudes por mes, el precio de las solicitudes extra y las funciones incluidas, como Test A/B, subpáginas, Embudo de Upsell y detección de conexión sospechosa.
+- **Cambiar Plan**: para subir o bajar de plan.
+
+Para comparar los planes y entender el costo por mil solicitudes, consulta [Precios de HidePages explicados](https://www.hidepages.com/blog/precios-hidepages).
+
+<Info>
+Cuando la suscripción tiene un problema, las campañas cambian de estado: **Suscripción Bloqueada**, **Cuota Excedida** o **Pago Pendiente**. Consulta [los estados de la campaña](/es/campanhas/criar#estado-de-la-campaña).
+</Info>
+
+## Claves de API
+
+En **Claves de API** creas las claves para usar la [API de HidePages](/es/api/introducao).
+
+<Print src="conta/chaves-api" alt="Pantalla Claves de API con la lista de claves y el bloque Cómo usar la API" />
+
+<Steps>
+  <Step title="Nueva clave de API">
+    Ponle un nombre que diga dónde se va a usar y haz clic en **Crear clave**.
+
+    <Print src="conta/chave-nova" alt="Diálogo Crear clave de API con el campo Nombre de la clave" />
+  </Step>
+  <Step title="Copia la clave">
+    La clave empieza con `hp_live_` y aparece **una sola vez**, justo después de crearla. Guárdala en un lugar seguro.
+  </Step>
+  <Step title="Úsala en el header X-API-Key">
+    ```bash
+    curl https://api.hidepages.com/v1/pages \
+      -H "X-API-Key: hp_live_..." \
+      -H "Accept: application/json"
+    ```
+  </Step>
+</Steps>
+
+<Warning>
+La clave da acceso a todo el workspace. No la pongas en páginas, repositorios públicos ni capturas. Si se filtra, elimínala de la lista (ícono de papelera) y crea otra.
+</Warning>

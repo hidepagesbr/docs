@@ -1,0 +1,41 @@
+---
+title: "Pagination and lists"
+icon: "list"
+description: "List endpoints accept page, pageSize, sortBy, sortDir and search, and return items in an envelope."
+---
+
+List endpoints accept `page`, `pageSize`, `sortBy`, `sortDir` and, where supported, `search`:
+
+```bash
+curl "https://api.hidepages.com/v1/pages?page=1&pageSize=20&sortBy=createdAt&sortDir=desc&search=offer" \
+  -H "X-API-Key: hp_live_YOUR_KEY"
+```
+
+## Response format
+
+```json
+{
+  "data": [ /* items */ ],
+  "pagination": {
+    "page": 1,
+    "pageSize": 20,
+    "totalItems": 137,
+    "totalPages": 7,
+    "hasNext": true,
+    "hasPrev": false
+  }
+}
+```
+
+- `page` starts at **1**. `pageSize` is capped at **100**.
+- `sortBy` accepts any field in the response; a field that doesn't exist is a **400**.
+- `search` matches against the name, case-insensitively.
+- Sorting follows the database collation: uppercase comes before lowercase.
+
+<Note>
+Lists always come from the account's **active workspace**. To list another workspace you're a
+member of, switch the active one with `POST /v1/workspaces/{id}/switch`.
+</Note>
+
+The only exception to the envelope is `GET /v1/api-keys`, which responds with a plain list,
+because an account has at most three keys.

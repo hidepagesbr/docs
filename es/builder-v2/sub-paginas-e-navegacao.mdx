@@ -1,0 +1,93 @@
+---
+title: "Subpáginas y navegación"
+icon: "diagram-project"
+description: "Arma un embudo dentro de una página, con pre-venta, oferta y backredirect, y conecta una etapa con la otra sin cambiar de URL."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+Una página del Builder puede tener varias **subpáginas**: una pre-venta, la oferta, una página de salida. El visitante pasa de una a otra **sin cambiar de URL**, lo que mantiene todo el embudo en la misma estructura.
+
+## El panel Páginas
+
+<Print src="builder/painel-paginas" alt="Panel Páginas con las subpáginas Pre-venta y Oferta y las herramientas" />
+
+- La lista muestra las subpáginas. Las etiquetas indican el rol de cada una: **Principal**, **Inicial**, **Pre-venta**, **Upsell**, **Downsell** y **Backredirect**.
+- **Agregar página** crea una nueva subpágina.
+- La **Inicial** es la primera que ve el visitante.
+
+El menú **⋯** de cada subpágina tiene:
+
+| Opción | Qué hace |
+|---|---|
+| **Renombrar** | Cambia el nombre. |
+| **Duplicar** | Crea una copia de la subpágina. |
+| **Clonar en esta página** | Reemplaza el contenido por el de un sitio o de otra página tuya. |
+| **Copiar ID de página** | Copia el ID, que se usa en la navegación por código. |
+| **Establecer como página inicial** | La convierte en la primera página. |
+| **Eliminar** | Borra la subpágina. |
+
+En **Herramientas**, **Análisis de etapas** muestra cuántos visitantes pasan de una subpágina a la siguiente, por campaña.
+
+## Conectar una subpágina con otra
+
+<Steps>
+  <Step title="Selecciona el botón, la imagen o el texto" />
+  <Step title="Abre Ajustes → Navegación" />
+  <Step title="En Destino, elige la subpágina">
+    <Print src="builder/navegacao" alt="Destino de la navegación apuntando a la subpágina Oferta" />
+  </Step>
+</Steps>
+
+<Tip>
+Un embudo común: en la **pre-venta**, el botón lleva a la subpágina **Oferta**. En la oferta, el botón de compra usa **URL externa** con el enlace del checkout.
+</Tip>
+
+<Info>
+**Reemplazar enlaces en masa**, en **Página actual**, cambia de una vez todos los enlaces que apuntan a un destino, por ejemplo el enlace viejo del checkout por el nuevo.
+</Info>
+
+## Backredirect
+
+El **backredirect** muestra una subpágina cuando el visitante intenta salir: el botón de atrás del navegador y, con **Intención de salida** activada, el cursor yendo a cerrar la pestaña.
+
+<Print src="builder/backredirect" alt="Sección Backredirect en Página actual, con el destino y la opción Intención de salida" />
+
+Configúralo en **Página actual → Backredirect**: elige la subpágina de destino y activa o desactiva la **Intención de salida**.
+
+## Navegación por código
+
+En un widget **HTML**, navegas entre subpáginas por el ID:
+
+```html
+<a data-page-link="ID_DE_LA_PAGINA">Continuar</a>
+```
+
+```js
+pageNavigator.goTo("ID_DE_LA_PAGINA");
+```
+
+El ID está en **Página actual → ID de página** o en **Copiar ID de página**, en el menú de la subpágina.
+
+## Análisis de etapas
+
+El **Análisis de etapas** muestra cuántos visitantes llegaron a cada subpágina y cuántos pasaron de una a otra. Ábrelo desde el panel **Páginas** del editor, en **Herramientas → Análisis de etapas**, o desde la lista de páginas, en el menú **⋮** de la tarjeta → **Analytics**.
+
+- Cada barra es una subpágina, con su nombre, **en el orden del embudo**: la primera página y después las páginas a las que llevan los enlaces, en el orden en que aparecen.
+- Las páginas a las que no llega ningún enlace, como la política de privacidad y el backredirect, aparecen al final y quedan fuera de la **Tasa entre etapas**.
+- Elige el período y, si la página está en más de una campaña, una campaña o **Todas las campañas**.
+- Una subpágina borrada después de recibir visitas aparece como **Página eliminada**.
+
+<Note>
+El análisis usa la versión **publicada** de la página. Si reordenas el embudo, el nuevo orden aparece después de publicar.
+</Note>
+
+<Tip>
+Una etapa con más visitas que la anterior indica tráfico que entra directo en ella, sin pasar por la etapa de arriba, como un anuncio que apunta a una subpágina en medio del embudo.
+</Tip>
+
+Los mismos números están en la API, en [`GET /v1/analytics/funnel-steps`](/es/api/guias/analytics#etapas-del-embudo).
+
+<Card title="Siguiente: página y scripts" icon="gear" href="/es/builder-v2/pagina-e-scripts" horizontal>
+  Layout, código fuente, compartir y píxeles.
+</Card>

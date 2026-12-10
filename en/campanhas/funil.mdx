@@ -1,0 +1,56 @@
+---
+title: "Sales funnel (upsell, downsell and thank-you)"
+icon: "filter-circle-dollar"
+description: "Add upsell, downsell and thank-you steps after the main offer, on the same campaign domain."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+The **Sales Funnel** chains steps **after the main offer**: upsells, downsells and the thank-you page. Each step answers on its own slug on the **same domain** as the campaign and has its own White Page and Black Page.
+
+<Info>
+The Funnel is a **plan** feature. Without it, the screen shows *"Sales funnel is not available in your current plan."*
+</Info>
+
+## How to open it
+
+In the **Campaigns** list, click **Create funnel** in the **Funnel** column. If the funnel already exists, the column shows the number of steps.
+
+## Add steps
+
+<Steps>
+  <Step title="Click Add Step" />
+  <Step title="Fill in the dialog">
+    <Print src="campanhas/funil-etapa" alt="Add Step dialog with name, slug, Upsell type and the White and Black pages" />
+
+    | Field | What it is |
+    |-------|---------|
+    | **Step Name** | A name for you, like *Upsell 1*. |
+    | **Slug** | Becomes `domain.com/{slug}`. It has to be unique within the domain, counting campaigns and other steps. |
+    | **Type** | **Upsell**, **Downsell** or **Thank You**. |
+    | **White Page** | The step's safe page. |
+    | **Black Page** | The step's offer. |
+
+    Step pages also have the **Native / Mirror / Redirect** picker. See [the three modes](/en/conceitos/modos-de-entrega).
+  </Step>
+  <Step title="Save Step" />
+</Steps>
+
+<Print src="campanhas/funil" alt="Sales Funnel screen with the Upsell 1 and Thank You steps" />
+
+<Tip>
+A classic funnel: **main offer** (the campaign) → **Upsell 1** → if declined, **Downsell 1** → **Thank You**. On the offer page, the checkout link sends the buyer back to the slug of the first step.
+</Tip>
+
+## When steps go live
+
+Steps follow the campaign. When the campaign becomes **Active**, the steps whose pages are published are activated along with it. A step with a native page still in draft stays inactive until the page is published.
+
+## Edit and delete
+
+- Each row has actions to **edit** and **delete** the step.
+- **Delete funnel** removes all steps at once. The main campaign stays.
+
+<Note>
+A step has no Gray Page, even in Meta campaigns.
+</Note>

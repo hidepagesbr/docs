@@ -1,0 +1,125 @@
+---
+title: "The HPID hash (the ad link)"
+icon: "key"
+description: "The HPID hash is what marks traffic as legitimate. Without it in the ad link, all paid traffic lands on the White Page."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+<Warning>
+**Read this page before sending any traffic.** Forgetting the HPID hash in the ad link is mistake #1, and the symptom is always the same: **"no sales, everything lands on the White Page"**.
+</Warning>
+
+## What the HPID hash is
+
+Every campaign has a **secret hash**: the **HPID**. It's the "password" that tells HidePages: *"this visitor really came from my paid ad"*.
+
+When someone opens your campaign **with the hash in the URL**, HidePages gives that person a pass (a signed cookie) that marks them as **legitimate ad traffic**.
+
+The hash is **required, but not enough on its own**. To see the **Black Page**, the visit also has to **come from the traffic source set** in the campaign and pass the other rules (device, country, language, connection). In other words, the hash *unlocks the door*, but the visitor still has to be a **real click from the right network**.
+
+Anyone who arrives **without the hash** (a moderator copying the URL, a crawler, someone typing the domain) **doesn't get the pass and sees the White Page**. That's exactly how reviewers get filtered out.
+
+<Info>
+The dashboard itself says: *"Without the HPID hash, every visit to your campaign is logged as white (no source). Add it to your paid traffic UTMs."*
+</Info>
+
+## Where to find the hash
+
+<Steps>
+  <Step title="On the creation screen">
+    Right after you create the campaign, the **Campaign Created Successfully!** screen shows the hash already formatted as `&hpid=xxxxxxxx`, with a copy button.
+
+    <Print src="campanhas/criada-sucesso" alt="Campaign success screen with the HPID hash" />
+  </Step>
+  <Step title="In the campaign list">
+    In the **Campaigns** list, the **HPID Hash** column has **Show hash** and **Copy hash** buttons. The copy button copies it already formatted as `&hpid=...`.
+  </Step>
+</Steps>
+
+## How to build the ad link
+
+The rule is simple: **append `hpid=` to the campaign URL** using the right separator.
+
+<Steps>
+  <Step title="Start with the campaign URL">
+    ```
+    https://yourdomain.com/your-offer
+    ```
+  </Step>
+  <Step title="Append the hash">
+    - If the URL **doesn't have** a `?` yet, use `?hpid=`:
+      ```
+      https://yourdomain.com/your-offer?hpid=YOUR_HASH
+      ```
+    - If the URL **already has** parameters (a `?` before), use `&hpid=`:
+      ```
+      https://yourdomain.com/your-offer?utm_source=taboola&utm_campaign=123&hpid=YOUR_HASH
+      ```
+  </Step>
+  <Step title="Use that link in the ad">
+    Paste the final URL into the destination/URL field of your campaign on the ad network.
+  </Step>
+</Steps>
+
+<Tip>
+`hpid` **works alongside your UTMs and tracking parameters**. You can (and should) keep `utm_source`, `utm_campaign`, click IDs and so on. Just make sure `hpid` is there too.
+</Tip>
+
+## Ready-made examples
+
+<CodeGroup>
+```text Google Ads
+https://yourdomain.com/offer?hpid=a1b2c3d4e5f6a7b8
+```
+
+```text Outbrain (with click ID)
+https://yourdomain.com/offer?utm_source=outbrain&click_id={{ob_click_id}}&hpid=a1b2c3d4e5f6a7b8
+```
+
+```text Taboola (no HPID)
+https://yourdomain.com/offer?utm_source=taboola&tblci={click_id}
+```
+
+```text Meta
+https://yourdomain.com/offer?utm_source=fb&utm_medium={{adset.name}}&hpid=a1b2c3d4e5f6a7b8
+```
+</CodeGroup>
+
+## How to check it
+
+<Warning>
+**Just opening the link in your browser won't show the Black Page.** The offer only shows up for a **real click from the traffic source** set in the campaign (on top of the hash and the other rules). If you paste the link straight into the browser, you should see the **White Page**. That's the filter working, not an error.
+</Warning>
+
+<Steps>
+  <Step title="Watch the Access Logs (recommended)">
+    After your ad goes live, open the **Access Logs** in the Dashboard. Approved real clicks show up with the reason **Approved** (they got the offer). Visits without the hash show up as **Missing param**. This is where you confirm that **real traffic** is being approved. See [Dashboard and logs](/en/painel/dashboard#access-logs).
+  </Step>
+  <Step title="Check the offer with the preview">
+    To check that the *Black Page* itself is right (layout, checkout), use the page **preview**. It shows the offer without going through the cloaking filter.
+  </Step>
+  <Step title="Confirm the White Page without the hash">
+    Open `yourdomain.com/your-offer` **without** the hash: you should see the **White Page**. That confirms your safe page is live.
+  </Step>
+</Steps>
+
+## Common mistakes
+
+<AccordionGroup>
+  <Accordion title="I forgot hpid in the link" icon="circle-xmark">
+    The classic symptom: **everything lands on the White Page, zero sales**. Check the ad link and add `hpid`.
+  </Accordion>
+  <Accordion title="I used the wrong separator (? instead of &)" icon="link-slash">
+    A URL can only have **one** `?`. If there's already a `?` earlier, `hpid` has to come with `&`. Two `?` break the parameters.
+  </Accordion>
+  <Accordion title="The network stripped the parameters" icon="scissors">
+    Some networks rewrite the destination URL. On a real click, confirm that `hpid` makes it to the page (the log check above shows this right away).
+  </Accordion>
+</AccordionGroup>
+
+<Info>
+**Exceptions:**
+- **Taboola** doesn't need the HPID. HidePages uses Taboola's own click ID (`tblci`), and the column shows **Not required**.
+- **Upsell** campaigns (Digistore24, Cartpanda, JVZoo and Universal upsell) **don't use HPID**. See [Upsell](/en/campanhas/upsell).
+</Info>

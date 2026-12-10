@@ -1,0 +1,128 @@
+---
+title: "Agregar un dominio y configurar el DNS"
+icon: "globe"
+description: "Conecta tu propio dominio a HidePages y apunta el DNS para que sirva tus campañas."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+Toda campaña corre en **un dominio tuyo**. Es en él donde se sirven la White, la Black y la Gray. Agregas el dominio una vez y puedes usarlo en **varias campañas**, cada una con un slug distinto.
+
+## 1. Agregar el dominio
+
+<Steps>
+  <Step title="Abre Dominios → Agregar Dominio">
+    En el menú lateral, haz clic en **Dominios** y después en **Agregar Dominio**. El botón **Registrar dominio** de la guía [Cómo empezar](/es/primeiros-passos) lleva al mismo lugar.
+  </Step>
+  <Step title="Escribe el dominio, sin protocolo">
+    Ingresa solo el nombre, sin `http://` ni `https://`:
+
+    - ✅ `ejemplo.com`
+    - ✅ `ofertas.ejemplo.com` (subdominio)
+    - ❌ `https://ejemplo.com`
+
+    <Print src="dominios/adicionar-form" alt="Formulario Agregar Dominio con el campo Nombre del Dominio completado" />
+
+    <Note>La cantidad de dominios depende de tu plan. Al llegar al límite, el panel rechaza el registro y muestra cuántos ya usas.</Note>
+  </Step>
+  <Step title="Guarda y mira las instrucciones de DNS">
+    Al guardar, el dominio entra en la lista como **Pendiente** y el diálogo **Configuración DNS** se abre solo con el registro que tienes que crear.
+  </Step>
+</Steps>
+
+## 2. Crear el registro de DNS
+
+<Print src="dominios/dns-dialog" alt="Diálogo Configuración DNS con el registro A, sus campos Tipo, Nombre y Valor y el aviso de proxy desactivado" />
+
+Ve al panel de DNS **de donde está registrado el dominio** (GoDaddy, Cloudflare, Namecheap…) y crea el registro indicado. Usa los botones de copiar junto a **Tipo**, **Nombre** y **Valor**.
+
+<Tabs>
+  <Tab title="Dominio raíz (ejemplo.com)">
+    Crea un registro de tipo **A**:
+
+    | Tipo | Nombre | Valor |
+    |------|------|-------|
+    | `A` | `@` | *(la IP que muestra el diálogo)* |
+
+    El `@` representa la raíz del dominio.
+  </Tab>
+  <Tab title="Subdominio (ofertas.ejemplo.com)">
+    Crea un registro de tipo **CNAME**:
+
+    | Tipo | Nombre | Valor |
+    |------|------|-------|
+    | `CNAME` | `ofertas` | *(el destino que muestra el diálogo)* |
+
+    En **Nombre**, usa solo la parte del subdominio (`ofertas`), no el dominio completo.
+  </Tab>
+</Tabs>
+
+<Warning>
+Usa **siempre los valores del diálogo** de tu cuenta. No copies IP de tutoriales viejos: el valor correcto es el que muestra HidePages para tu dominio.
+</Warning>
+
+### Proxy desactivado
+
+Si el DNS está en **Cloudflare** o en otra CDN, deja el registro como **DNS only**, la **nube gris**. Con el proxy activado, la IP y las cabeceras del visitante llegan enmascaradas y los filtros de cloaking pierden precisión.
+
+### Un registro por nombre
+
+En el mismo nombre (`@` o el subdominio), **elimina otros registros A, AAAA o CNAME** que no sean el indicado. Los registros viejos o duplicados impiden la validación del dominio.
+
+## 3. Verificación de propiedad (si la pide)
+
+Si el estado queda en **Verificación Necesaria**, el dominio ya estuvo vinculado a otra cuenta y tienes que demostrar que eres el dueño. El diálogo pasa a mostrar también un registro **TXT**.
+
+<Steps>
+  <Step title="Agrega el registro TXT que muestra el diálogo" />
+  <Step title="Mantén el registro A o CNAME apuntado" />
+  <Step title="Vuelve a HidePages y verifica el estado" />
+  <Step title="Después de verificado, elimina el TXT">
+    Solo sirve para la verificación inicial.
+  </Step>
+</Steps>
+
+## 4. Espera la verificación
+
+Un cambio de DNS tarda desde unos minutos hasta **48 horas** en propagarse. Mientras tanto, el dominio queda **Pendiente**.
+
+- HidePages **verifica los dominios pendientes solo**, cada pocos minutos.
+- Para verificar en el momento, usa el ícono **Verificar Estado** en la fila del dominio.
+- Para comprobar desde afuera, usa **Verificar propagación DNS** en el diálogo.
+
+Cuando el DNS está correcto, el estado pasa a **OK** y el dominio queda listo para recibir campañas.
+
+<Print src="dominios/lista-ok" alt="Lista de dominios con el dominio en estado OK y la etiqueta de uso Nuevo" />
+
+## La lista de dominios
+
+| Columna | Qué muestra |
+|--------|-------------|
+| **Estado** | **OK** (listo), **Pendiente** (esperando el DNS) o **Verificación Necesaria** (falta el TXT). |
+| **Uso** | **Nuevo** (nunca usado), **En uso** (tiene una campaña activa) o **Usado** (ya tuvo campaña). |
+| **Acciones** | **Instrucciones DNS**, **Verificar Estado**, **Editar dominio** y **Eliminar dominio**. |
+
+<Info>
+Cuando un dominio pasa a **OK**, se recalcula el estado de las campañas vinculadas a él. Una campaña que estaba **Pendiente** por el dominio pasa a **Activa** sola.
+</Info>
+
+## Un dominio, varias campañas
+
+Cada campaña usa un **slug** distinto en el mismo dominio:
+
+```
+ejemplo.com/oferta-a     → Campaña A
+ejemplo.com/oferta-b     → Campaña B
+ejemplo.com              → Campaña en la raíz (slug vacío)
+```
+
+## Próximos pasos
+
+<CardGroup cols={2}>
+  <Card title="¿Problemas con el dominio?" icon="wrench" href="/es/dominios/troubleshooting">
+    Estado trabado, eliminación bloqueada y conflictos de DNS.
+  </Card>
+  <Card title="Crear una campaña" icon="bullseye" href="/es/campanhas/criar">
+    Con el dominio en OK, conecta las páginas y las reglas.
+  </Card>
+</CardGroup>

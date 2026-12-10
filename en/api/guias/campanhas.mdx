@@ -1,0 +1,79 @@
+---
+title: "Campaigns, funnels and A/B tests"
+icon: "bullseye"
+description: "The three surfaces, the calculated status, the rules the platform builds, and how funnels and A/B tests fit in."
+---
+
+A campaign ties together a domain, a slug and up to three **surfaces**: **white** for
+moderators and filtered traffic, **black** for the buyer, and **gray**, optional, for suspicious
+traffic. Each surface is served in one of three ways: a HidePages page (`whitePageId`), a mirror
+(`whiteMirrorUrl`) or a redirect (`whiteRedirectUrl`). White and black are required.
+
+```bash
+curl -X POST https://api.hidepages.com/v1/campaigns \
+  -H "X-API-Key: hp_live_YOUR_KEY" -H "Content-Type: application/json" \
+  -d '{
+    "name": "Offer US", "slug": "offer", "domainId": "…",
+    "whitePageId": "…", "blackPageId": "…",
+    "rules": { "trafficSource": "meta", "device": ["mobile", "desktop"], "allowedCountries": ["US"] }
+  }'
+```
+
+## The status is calculated
+
+You don't set a campaign's status. It's derived:
+
+| Status | When |
+|---|---|
+| `ok` | The domain is `ok` **and** every referenced page is published |
+| `pending` | One of the two conditions is missing |
+| `blocked_*` | Billing. Doesn't recover on its own |
+
+Publishing the last pending page, or verifying the domain, is what moves a campaign to `ok`.
+Nothing else needs to be called.
+
+## Rules are built, not stored as you sent them
+
+`rules` is validated and completed by the platform based on the **traffic source**. A few
+examples of what happens on save:
+
+- The suspicious connection check is **forced on** for every source other than Meta. Sending
+  `false` doesn't turn it off.
+- The **gray** surface only exists for Meta. On any other source, the gray page, mirror and
+  redirect are silently cleared.
+- An empty device list is refused: empty doesn't mean "any".
+- Tracking scripts go through an allowlist of vendors. A script outside the list is a **400**,
+  never silently dropped, because it would go to a page that real traffic sees.
+
+Read the campaign back after writing: what the API stored is what counts.
+
+## Current-editor pages only
+
+A campaign or funnel step doesn't accept a page built in the old editor. The response is a
+**400** naming the surface. Migrate the page in the dashboard before pointing to it.
+
+## Funnels
+
+`POST /v1/campaigns/{campaignId}/funnel-steps` adds a step. Each step has its own slug, its own
+surfaces and its own scripts; **nothing is inherited from the campaign**. A step with only a
+black page responds 404 to every visitor the cloaker sends to white, including you testing from
+a terminal.
+
+A step only serves when the campaign is `ok`, the step is `isActive` and its pages are
+published. Publishing the last page of a pending campaign activates the steps whose pages are
+already published.
+
+## A/B tests
+
+An A/B test runs on the **black** surface. Create the test, add the variants (each one a page,
+with a weight) and, if it's a rules-based test, the rules; then **attach** the test to the
+campaign with `PATCH /v1/campaigns/{id}` and `blackAbTestId`. Without attaching it, the test
+exists but doesn't run.
+
+<Warning>
+Variants are added one at a time, and the API can't check that the weights add up. Read
+`GET /v1/ab-tests/{id}/variants` back and add them up: a test built with weights that don't
+total 100 runs skewed without any error.
+</Warning>
+
+Each variant's numbers are in [Analytics](/en/api/guias/analytics#a/b-tests).

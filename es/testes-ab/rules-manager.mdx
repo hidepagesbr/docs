@@ -1,0 +1,61 @@
+---
+title: "Tests A/B: Rules Manager"
+icon: "route"
+description: "Elige la página de la oferta según el parámetro de la URL del anuncio, con prioridad entre reglas y un tráfico predeterminado."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+El **Rules Manager** es el tipo de test que elige las páginas **por el parámetro de la URL**, en vez de dividir por peso fijo. Sirve para mostrar ofertas distintas según un valor que viene del anuncio, por ejemplo `utm_source=facebook` → variante B.
+
+## Cómo funciona
+
+- Las reglas se evalúan **en orden de prioridad**. La **primera** que coincide decide las páginas.
+- Cada regla tiene **Parámetro**, **Operador** y **Argumento**, y su propio conjunto de páginas y pesos.
+- El **Tráfico predeterminado** atiende a quien no coincide con ninguna regla.
+- La comparación ignora mayúsculas y minúsculas y también los corchetes: `[F19]` y `f19` coinciden igual.
+
+## Armar las reglas
+
+<Print src="testes-ab/regras" alt="Regla de prioridad 1: utm_source contiene facebook, sirviendo la variante B al 100%" />
+
+<Steps>
+  <Step title="Agregar regla">
+    - **Parámetro**: `sub1` a `sub10`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term` o **Personalizado**.
+    - **Operador**: **contiene** o **igual a**.
+    - **Argumento**: el valor a comparar, sin corchetes (ej.: `F19`).
+  </Step>
+  <Step title="Páginas de esta regla">
+    Una o más páginas, con pesos que suman 100%.
+  </Step>
+  <Step title="Ordena por prioridad">
+    Usa las flechas para subir y bajar las reglas. Pon las más específicas arriba. El límite es de 20 reglas.
+  </Step>
+  <Step title="Tráfico predeterminado">
+    Al menos dos páginas para quien no coincide con ninguna regla.
+
+    <Print src="testes-ab/regras-padrao" alt="Tarjeta Tráfico predeterminado con dos variantes" />
+  </Step>
+</Steps>
+
+<Warning>
+Volver un test de **Rules Manager** a **Test A/B** borra las reglas. El panel pide confirmación antes.
+</Warning>
+
+## Probar antes de publicar
+
+Haz clic en **Probar reglas**, escribe el valor del parámetro exactamente como sale de tu fuente de tráfico y haz clic en **Simular visita**. El simulador muestra qué regla coincidió y por qué.
+
+<Print src="testes-ab/simulador" alt="Simulador Probar reglas mostrando que utm_source=facebook coincide con la regla de prioridad 1" />
+
+## Usar en la campaña
+
+Igual que el test por peso: selecciona el test en la **Black Page** de la campaña. El parámetro de las reglas tiene que **llegar en la URL** del tráfico, junto con el `hpid` y las UTMs:
+
+```text
+https://tudominio.com/oferta?utm_source=facebook&hpid=TU_HASH
+```
+
+<Card title="Volver a la visión general de Tests A/B" icon="flask" href="/es/testes-ab/visao-geral" horizontal>
+  Pesos, métricas y cómo conectarlo a la campaña.
+</Card>

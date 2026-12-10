@@ -1,0 +1,74 @@
+---
+title: "Widgets y capas"
+icon: "shapes"
+description: "Los widgets que arrastras a la página, desde las piezas básicas hasta las secciones listas, y cómo organizar todo con las capas."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+En el panel **Widgets**, arrastras bloques al canvas. Usa el buscador **Buscar widgets...** para encontrar un widget por su nombre.
+
+<Print src="builder/painel-widgets" alt="Panel Widgets con los grupos Básico y Secciones" />
+
+## Básico
+
+<CardGroup cols={3}>
+  <Card title="Texto" icon="font">
+    Títulos y párrafos.
+  </Card>
+  <Card title="Imagen" icon="image">
+    Sube un JPG, PNG o WEBP de hasta 1 MB, con texto alternativo.
+  </Card>
+  <Card title="Video" icon="play">
+    El reproductor VTurb. Consulta [Video y delay](/es/builder-v2/video-e-delay).
+  </Card>
+  <Card title="Botón" icon="hand-pointer">
+    Un botón de acción. El destino se define en **Ajustes → Navegación**.
+  </Card>
+  <Card title="Contenedor" icon="square-dashed">
+    Agrupa otros elementos para armar secciones y columnas.
+  </Card>
+  <Card title="HTML" icon="code">
+    Tu propio código HTML, con editor de código.
+  </Card>
+</CardGroup>
+
+## Secciones
+
+Las secciones vienen con plantillas listas. Arrastra una a la página y elige la plantilla en **Ajustes**. Una vez aplicada, cada texto, precio y botón se convierte en un elemento común, que editas como cualquier otro.
+
+<AccordionGroup>
+  <Accordion title="DTC — tarjetas de precio" icon="table-cells">
+    La tabla de paquetes (1, 3 o 6 unidades, por ejemplo). Son 8 plantillas, con presets de colores.
+  </Accordion>
+  <Accordion title="Encabezado — barra estilo portal" icon="window-maximize">
+    Un encabezado al estilo de portales de noticias y plataformas de video. Son 9 plantillas.
+  </Accordion>
+  <Accordion title="Acordeón — preguntas frecuentes" icon="list">
+    Preguntas y respuestas que se abren y se cierran.
+  </Accordion>
+  <Accordion title="Comentarios — prueba social" icon="comments">
+    Una sección de comentarios o testimonios. Plantillas Clásico, YouTube y Facebook.
+  </Accordion>
+  <Accordion title="Garantía" icon="shield-check">
+    Sello, texto y botón de garantía.
+  </Accordion>
+</AccordionGroup>
+
+<Warning>
+Las plantillas de **Encabezado** y de **Comentarios** imitan el aspecto de marcas conocidas. Úsalas con cuidado y solo en la **Black Page**: la **White Page** tiene que pasar la revisión de la red de anuncios.
+</Warning>
+
+## Capas
+
+El panel **Capas** muestra el árbol de elementos de la página abierta. Úsalo para seleccionar un elemento difícil de hacer clic en el canvas, ocultar temporalmente un bloque (ícono de ojo) y entender la estructura de la página.
+
+<Print src="builder/painel-camadas" alt="Panel Capas con el árbol Body, Section, Text y Div" />
+
+## Marcadores en el canvas
+
+Con **Marcadores** activado (en la parte inferior del canvas), los elementos especiales llevan una etiqueta: **Video**, **Enlace**, **Retardo**, **DTC**, **Formulario**. Al hacer clic en la etiqueta vas directo a los ajustes de ese elemento.
+
+<Card title="Siguiente: estilo y ajustes" icon="sliders" href="/es/builder-v2/estilo-e-configuracoes" horizontal>
+  Apariencia, navegación y retardo de cada elemento.
+</Card>

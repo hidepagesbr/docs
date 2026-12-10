@@ -1,0 +1,56 @@
+---
+title: "Embudo de ventas (upsell, downsell y agradecimiento)"
+icon: "filter-circle-dollar"
+description: "Agrega pasos de upsell, downsell y agradecimiento después de la oferta principal, en el mismo dominio de la campaña."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+El **Embudo de Ventas** encadena pasos **después de la oferta principal**: upsells, downsells y la página de agradecimiento. Cada paso responde en un slug propio del **mismo dominio** de la campaña y tiene su propia White Page y Black Page.
+
+<Info>
+El Embudo es una función **del plan**. Sin ella, la pantalla muestra *"El embudo de ventas no está disponible en tu plan actual."*
+</Info>
+
+## Cómo abrirlo
+
+En la lista de **Campañas**, haz clic en **Crear embudo** en la columna **Embudo**. Si el embudo ya existe, la columna muestra el número de pasos.
+
+## Agregar pasos
+
+<Steps>
+  <Step title="Haz clic en Agregar Paso" />
+  <Step title="Completa el diálogo">
+    <Print src="campanhas/funil-etapa" alt="Diálogo Agregar Paso con nombre, slug, tipo Upsell y las páginas White y Black" />
+
+    | Campo | Qué es |
+    |-------|---------|
+    | **Nombre del Paso** | Un nombre para ti, como *Upsell 1*. |
+    | **Slug** | Se convierte en `dominio.com/{slug}`. Tiene que ser único en el dominio, contando campañas y otros pasos. |
+    | **Tipo** | **Upsell**, **Downsell** o **Agradecimiento**. |
+    | **Página White** | La página segura del paso. |
+    | **Página Black** | La oferta del paso. |
+
+    Las páginas del paso también tienen el selector **Nativo / Mirror / Redirect**. Consulta [los tres modos](/es/conceitos/modos-de-entrega).
+  </Step>
+  <Step title="Guardar Paso" />
+</Steps>
+
+<Print src="campanhas/funil" alt="Pantalla Embudo de Ventas con los pasos Upsell 1 y Agradecimiento" />
+
+<Tip>
+Un embudo clásico: **oferta principal** (la campaña) → **Upsell 1** → si lo rechaza, **Downsell 1** → **Agradecimiento**. En la página de oferta, el enlace del checkout devuelve al comprador al slug del primer paso.
+</Tip>
+
+## Cuándo salen al aire los pasos
+
+Los pasos acompañan a la campaña. Cuando la campaña queda **Activa**, los pasos cuyas páginas están publicadas se activan junto con ella. Un paso con una página nativa en borrador queda inactivo hasta que la página se publique.
+
+## Editar y eliminar
+
+- Cada fila tiene las acciones de **editar** y **eliminar** el paso.
+- **Eliminar embudo** borra todos los pasos de una vez. La campaña principal sigue.
+
+<Note>
+Un paso no tiene Gray Page, ni siquiera en campañas de Meta.
+</Note>

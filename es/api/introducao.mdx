@@ -1,0 +1,92 @@
+---
+title: "Introducción a la API"
+icon: "code"
+description: "Todo lo que hace el panel, por REST y JSON: páginas, campañas, dominios, embudos, tests A/B, conversiones y analytics."
+---
+
+La **API de HidePages** expone la plataforma mediante una interfaz REST autenticada con clave de
+API. Lo que haces en el panel, lo haces con ella: crear y publicar páginas, conectar dominios,
+armar campañas y embudos, correr tests A/B, gestionar integraciones de conversión y leer los
+mismos números del dashboard.
+
+<CardGroup cols={2}>
+  <Card title="Autenticación" icon="key" href="/es/api/autenticacao">
+    El header `X-API-Key`, el formato de la clave y el vínculo con la suscripción.
+  </Card>
+  <Card title="Errores y límites" icon="triangle-exclamation" href="/es/api/erros">
+    El envelope de error, todos los códigos y los límites de solicitudes y de plan.
+  </Card>
+  <Card title="Guías" icon="book-open" href="/es/api/guias/paginas">
+    Borrador y publicación, dominios, campañas y analytics explicados antes de la referencia.
+  </Card>
+  <Card title="Referencia de endpoints" icon="list" href="/es/api/referencia/pages/list-pages">
+    Cada endpoint con parámetros, body, respuestas y ejemplos, generada desde la propia API.
+  </Card>
+</CardGroup>
+
+## Base URL
+
+```text
+https://api.hidepages.com/v1
+```
+
+Todas las rutas de la referencia son relativas a esa base. La API responde solo por HTTPS.
+
+## Cómo generar una clave
+
+<Steps>
+  <Step title="Abre Claves de API en la app">
+    En el menú lateral, grupo **Avanzado**, haz clic en **Claves de API**.
+  </Step>
+  <Step title="Crea la clave">
+    Haz clic en **Nueva clave de API**, ponle un nombre que identifique la integración y confirma.
+    Una cuenta puede mantener hasta **tres** claves activas.
+  </Step>
+  <Step title="Cópiala en el momento">
+    La clave aparece **una sola vez**. Guárdala en un gestor de secretos; el sistema almacena solo
+    el hash y no puede mostrarla de nuevo.
+  </Step>
+</Steps>
+
+## Primera llamada
+
+```bash
+curl -s https://api.hidepages.com/v1/pages \
+  -H "X-API-Key: hp_live_TU_CLAVE" \
+  -H "Accept: application/json"
+```
+
+La respuesta es una lista paginada de las páginas de tu workspace activo:
+
+```json
+{
+  "data": [
+    {
+      "id": "cl9cab4c7c25db40658d3222",
+      "name": "Black Page | Oferta",
+      "slug": "oferta",
+      "isPublished": true,
+      "createdAt": "2026-09-01T12:00:00Z",
+      "updatedAt": "2026-09-20T18:30:00Z"
+    }
+  ],
+  "pagination": { "page": 1, "pageSize": 20, "totalItems": 1, "totalPages": 1, "hasNext": false, "hasPrev": false }
+}
+```
+
+## Convenciones
+
+- Los bodies de solicitud y respuesta son **JSON**. En escrituras, envía `Content-Type: application/json`.
+- Los campos desconocidos en una escritura se **rechazan con 400**, no se ignoran. Un nombre de
+  campo mal escrito nunca pasa en silencio.
+- Los IDs son strings opacos. No deduzcas nada de su formato.
+- Las fechas y horas son **ISO 8601 en UTC**, salvo donde la referencia diga lo contrario (las
+  ventanas de analytics usan la zona horaria de la cuenta).
+- La API se versiona por la ruta. Los cambios que rompen compatibilidad solo llegan en un `/v2`;
+  dentro de `/v1` los cambios son aditivos.
+
+## Herramientas
+
+La referencia se genera desde la especificación OpenAPI de la API. Puedes descargarla en
+[`/api/openapi.json`](/api/openapi.json) para generar un cliente en tu lenguaje o importarla en
+Postman e Insomnia.

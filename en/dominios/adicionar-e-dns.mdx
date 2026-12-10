@@ -1,0 +1,128 @@
+---
+title: "Add a domain and set up DNS"
+icon: "globe"
+description: "Connect your own domain to HidePages and point its DNS so it serves your campaigns."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+Every campaign runs on **a domain you own**. That is where the White, Black and Gray pages are served. You add the domain once and can use it in **several campaigns**, each with a different slug.
+
+## 1. Add the domain
+
+<Steps>
+  <Step title="Open Domains → Add Domain">
+    In the sidebar, click **Domains** and then **Add Domain**. The **Add domain** button in the [Getting started](/en/primeiros-passos) checklist takes you to the same place.
+  </Step>
+  <Step title="Type the domain, without the protocol">
+    Enter only the name, without `http://` or `https://`:
+
+    - ✅ `example.com`
+    - ✅ `offers.example.com` (subdomain)
+    - ❌ `https://example.com`
+
+    <Print src="dominios/adicionar-form" alt="Add Domain form with the Domain Name field filled in" />
+
+    <Note>The number of domains depends on your plan. When you reach the limit, the dashboard rejects the new domain and shows how many you already use.</Note>
+  </Step>
+  <Step title="Save and see the DNS instructions">
+    When you save, the domain shows up in the list as **Pending** and the **DNS Configuration** dialog opens on its own with the record you need to create.
+  </Step>
+</Steps>
+
+## 2. Create the DNS record
+
+<Print src="dominios/dns-dialog" alt="DNS Configuration dialog showing the A record with Type, Name and Value and the proxy-off notice" />
+
+Go to the DNS panel **where the domain is registered** (GoDaddy, Cloudflare, Namecheap…) and create the record shown. Use the copy buttons next to **Type**, **Name** and **Value**.
+
+<Tabs>
+  <Tab title="Root domain (example.com)">
+    Create an **A** record:
+
+    | Type | Name | Value |
+    |------|------|-------|
+    | `A` | `@` | *(the IP shown in the dialog)* |
+
+    The `@` stands for the root of the domain.
+  </Tab>
+  <Tab title="Subdomain (offers.example.com)">
+    Create a **CNAME** record:
+
+    | Type | Name | Value |
+    |------|------|-------|
+    | `CNAME` | `offers` | *(the target shown in the dialog)* |
+
+    In **Name**, use only the subdomain part (`offers`), not the full domain.
+  </Tab>
+</Tabs>
+
+<Warning>
+**Always use the values from the dialog** in your account. Do not copy IPs from old tutorials: the right value is the one HidePages shows for your domain.
+</Warning>
+
+### Proxy off
+
+If your DNS is on **Cloudflare** or another CDN, leave the record as **DNS only**, the **gray cloud**. With the proxy on, the visitor's IP and headers arrive masked and the cloaking filters lose accuracy.
+
+### One record per name
+
+On the same name (`@` or the subdomain), **remove any other A, AAAA or CNAME records** besides the one shown. Old or duplicate records keep the domain from validating.
+
+## 3. Ownership verification (if requested)
+
+If the status stays at **Verification Needed**, the domain was previously linked to another account and you need to prove you own it. The dialog then also shows a **TXT** record.
+
+<Steps>
+  <Step title="Add the TXT record shown in the dialog" />
+  <Step title="Keep the A or CNAME record pointed" />
+  <Step title="Go back to HidePages and check the status" />
+  <Step title="Once verified, remove the TXT">
+    It is only used for the initial verification.
+  </Step>
+</Steps>
+
+## 4. Wait for verification
+
+A DNS change takes from a few minutes up to **48 hours** to propagate. Meanwhile the domain stays **Pending**.
+
+- HidePages **checks pending domains on its own** every few minutes.
+- To check right away, use the **Check Status** icon on the domain row.
+- To check from the outside, use **Check DNS propagation** in the dialog.
+
+When DNS is right, the status turns **OK** and the domain is ready to receive campaigns.
+
+<Print src="dominios/lista-ok" alt="Domain list with the domain in OK status and the New usage badge" />
+
+## The domain list
+
+| Column | What it shows |
+|--------|-------------|
+| **Status** | **OK** (ready), **Pending** (waiting for DNS) or **Verification Needed** (TXT missing). |
+| **Usage** | **New** (never used), **In use** (has an active campaign) or **Used** (had a campaign before). |
+| **Actions** | **DNS Instructions**, **Check Status**, **Edit domain** and **Delete domain**. |
+
+<Info>
+When a domain turns **OK**, the status of the campaigns linked to it is recalculated. A campaign that was **Pending** because of the domain becomes **Active** on its own.
+</Info>
+
+## One domain, several campaigns
+
+Each campaign uses a different **slug** on the same domain:
+
+```
+example.com/offer-a     → Campaign A
+example.com/offer-b     → Campaign B
+example.com             → Campaign at the root (empty slug)
+```
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Domain issues?" icon="wrench" href="/en/dominios/troubleshooting">
+    Stuck status, blocked deletion and DNS conflicts.
+  </Card>
+  <Card title="Create a campaign" icon="bullseye" href="/en/campanhas/criar">
+    With the domain OK, connect the pages and the rules.
+  </Card>
+</CardGroup>

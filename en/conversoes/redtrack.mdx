@@ -1,0 +1,165 @@
+---
+title: "RedTrack"
+icon: "arrow-right-arrow-left"
+description: "How to carry the RedTrack click ID all the way to checkout in each Black Page delivery mode: Native, Mirror and Redirect."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+RedTrack credits the sale through the **click ID**: it has to reach the checkout, and the **gateway's postback** to RedTrack sends the sale back. What changes is **who carries the click ID to the checkout**, and that depends on the Black Page mode in the campaign.
+
+| Black Page mode | Who carries the click ID to checkout | Sale in the HidePages dashboard |
+|---------------|----------------------------------|:---:|
+| **Native** (Builder page) | The scripts you paste on the page | ✅ with a conversion integration |
+| **Mirror** | HidePages, automatically | — |
+| **Redirect** | Your destination page | — |
+
+<Info>
+RedTrack isn't an integration in the HidePages dashboard: there's no RedTrack domain or postback field. The postback that credits the sale comes **from the gateway** and is set up in the gateway and in RedTrack.
+</Info>
+
+## Native
+
+The offer is a Builder page. The RedTrack link points to the campaign URL on HidePages, with `hpid` and your traffic source's parameters.
+
+<Steps>
+  <Step title="Get the RedTrack script">
+    The campaign's `track.js` from RedTrack, with your tracking domain and the `rtkcmpid`.
+  </Step>
+  <Step title="Paste both scripts in the Black Page Head">
+    In the Builder, open **Scripts → Head** and paste `track.js` and, after it, the `clickid` forwarder (below). See [Page and scripts](/en/builder-v2/pagina-e-scripts).
+  </Step>
+  <Step title="Publish the page" />
+  <Step title="Set up the gateway postback to RedTrack">
+    In the gateway, RedTrack's server-to-server postback, passing along the `clickid`.
+  </Step>
+</Steps>
+
+**1. RedTrack tracking script**
+
+```html
+<script type="text/javascript" src="https://trk.yourdomain.com/track.js?rtkcmpid=xxxxxxxxxxxxx"></script>
+```
+
+**2. `clickid` forwarder to the checkout**
+
+```html
+<script>
+(function () {
+  var PARAM = "clickid";
+
+  function gc(name) {
+    var parts = document.cookie.split(/;\s*/);
+    for (var i = 0; i < parts.length; i++) {
+      var eq = parts[i].indexOf("=");
+      if (eq === -1) continue;
+      if (parts[i].substring(0, eq).trim() === name)
+        return parts[i].substring(eq + 1);
+    }
+    return "";
+  }
+
+  function getId() {
+    var raw = gc("rtkclickid-store");
+    if (!raw) return "";
+    var dec = raw;
+    try { dec = decodeURIComponent(raw); } catch (e) {}
+    try {
+      var j = JSON.parse(dec);
+      if (j && typeof j === "object") return j.rtkcid || j.clickid || "";
+    } catch (e) {}
+    return dec.trim();
+  }
+
+  function fix(a, val) {
+    try {
+      var u = new URL(a.href);
+      if (u.origin === location.origin) return;
+      u.searchParams.set(PARAM, val);
+      a.href = u.toString();
+    } catch (e) {}
+  }
+
+  function run() {
+    var val = getId();
+    if (!val) return;
+    document.querySelectorAll("a[href]").forEach(function (a) { fix(a, val); });
+  }
+
+  function boot() {
+    run();
+    [500, 1500, 3000, 6000, 10000].forEach(function (ms) { setTimeout(run, ms); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else setTimeout(boot, 0);
+
+  document.addEventListener("click", function (e) {
+    var val = getId();
+    if (!val) return;
+    var path = e.composedPath ? e.composedPath() : [];
+    for (var i = 0; i < path.length; i++) {
+      if (path[i].tagName === "A" && path[i].href) { fix(path[i], val); return; }
+    }
+  }, true);
+})();
+</script>
+```
+<Warning>
+Replace `trk.yourdomain.com` and `rtkcmpid=xxxxxxxxxxxxx` with the values from your RedTrack account. `PARAM = "clickid"` is the parameter that carries the click ID to the checkout: it has to be the same one the gateway sends back to RedTrack in the postback.
+</Warning>
+
+`track.js` saves the click ID in the `rtkclickid-store` cookie. The forwarder reads that cookie and adds `clickid` to every **external** link on the page. It repeats this for a few seconds and also on click, which covers bundle buttons and VSL players that swap the link on the fly.
+
+### RedTrack parameter in the integration
+
+To see sales **in the HidePages dashboard too**, create a [conversion integration](/en/conversoes/integrar-gateway). If your RedTrack already passes a `sub` to the gateway through the Offer URL, select that `sub` (from `sub1` to `sub20`) as the **RedTrack parameter** in the same field as the gateway parameter.
+
+<Print src="conversoes/parametro-popover" alt="Hotmart parameter picker with sck and the list of RedTrack parameters" />
+
+The dashboard then shows the setup RedTrack needs:
+
+<Print src="conversoes/redtrack-guia" alt="RedTrack Configuration guide with the steps for Traffic Channel and Offer URL" />
+
+1. In RedTrack's **Traffic Channel**, `sub1` goes in as a tracking parameter on the campaign URL.
+2. In RedTrack's **Offer URL**, the `sub1` value goes to a parameter the gateway accepts, for example `?sck={sub1}`.
+3. The Offer URL parameter can't be in use by the traffic source.
+
+<Warning>
+The HidePages key only goes in the gateway parameter (in the example, `sck`). Use **different** parameters for the HidePages key and for the RedTrack `clickid`, so one doesn't overwrite the other at checkout.
+</Warning>
+
+## Mirror
+
+In **Mirror**, HidePages serves your offer page hosted elsewhere, under the campaign domain. The RedTrack scripts are the ones already **on your source page**: don't paste anything into HidePages.
+
+The visitor arrives through the **RedTrack click link**, which redirects to the campaign URL with the click ID in the query. HidePages reads that click ID and adds it as `clickid` to the checkout links on the mirrored page, including links the page's script builds after it loads.
+
+<Steps>
+  <Step title="In the campaign, Black Page in Mirror">
+    Enter your offer page URL. See [the three modes](/en/conceitos/modos-de-entrega).
+  </Step>
+  <Step title="In RedTrack, the Offer URL is the campaign URL">
+    With `hpid` and the parameters you use.
+  </Step>
+  <Step title="Gateway postback to RedTrack">
+    Same as Native.
+  </Step>
+</Steps>
+
+<Note>
+In Mirror, the HidePages `hp1_` key isn't added. Sales show up in RedTrack, not in the HidePages conversions dashboard.
+</Note>
+
+## Redirect
+
+In **Redirect**, the approved visitor is sent to the Black Page URL. HidePages **passes along** the visitor's query: UTMs, `sub1`…`sub10`, click IDs. Only `hpid` is removed.
+
+All tracking lives **on the destination page**: RedTrack's `track.js` and forwarding the click ID to checkout are set up there, just as you would without HidePages.
+
+## Pixels
+
+Facebook, Google and other pixels go in the same place as the scripts: the page **Scripts** in Native, or on the page itself in Mirror and Redirect modes.
+
+<Card title="Back to the conversions overview" icon="chart-line" href="/en/conversoes/visao-geral" horizontal>
+  How the conversion key works.
+</Card>

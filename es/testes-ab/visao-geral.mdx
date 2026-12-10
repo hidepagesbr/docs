@@ -1,0 +1,86 @@
+---
+title: "Tests A/B: visión general"
+icon: "flask"
+description: "Divide el tráfico de la oferta entre varias páginas para descubrir cuál convierte más, sin tocar la campaña."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+Un **Test A/B** divide el tráfico de la oferta entre varias **variantes** (páginas del Builder). Ocupa **el lugar de la Black Page** de una campaña: en vez de una página única, la campaña sirve una de las variantes a cada visitante aprobado.
+
+## Crear un test
+
+<Steps>
+  <Step title="Tests A/B → Nuevo test">
+    Ponle un **nombre** al test, como *VSL corta vs larga*. El editor del test se abre enseguida.
+
+    <Print src="testes-ab/novo" alt="Diálogo Nuevo test A/B con el campo Nombre del test" />
+  </Step>
+  <Step title="Elige el tipo de test">
+    - **Test A/B**: divide el tráfico por pesos fijos.
+    - **Rules Manager**: elige las páginas por parámetro de la URL, con un tráfico predeterminado cuando ninguna regla coincide. Consulta [Rules Manager](/es/testes-ab/rules-manager).
+  </Step>
+  <Step title="Agrega las variantes y guarda">
+    Cada variante es una página publicada con un **Tráfico %**. Haz clic en **Guardar cambios**.
+  </Step>
+</Steps>
+
+## Test A/B por peso
+
+<Print src="testes-ab/padrao" alt="Editor del Test A/B con dos variantes al 50% cada una y un total de 100%" />
+
+- Hasta **20 variantes**, cada una con una página distinta.
+- La suma de los pesos tiene que dar **100%**. **Distribuir uniformemente** divide el tráfico por ti.
+- Una variante en **0%** queda pausada sin eliminarse, siempre que el total siga en 100%.
+- La misma persona ve siempre la misma variante.
+
+<Warning>
+Las variantes tienen que ser páginas del **Builder**, publicadas. Una página del editor antiguo no se entrega en la rotación: si todas son antiguas, la oferta se queda sin página.
+</Warning>
+
+## Usar el test en la campaña
+
+<Steps>
+  <Step title="Edita la campaña">
+    En el campo **Black Page**, en modo **Nativo**, los tests aparecen en un grupo propio de la lista, con el número de variantes.
+
+    <Print src="testes-ab/anexar-black" alt="Lista de la Black Page con las páginas y el grupo de tests A/B" />
+  </Step>
+  <Step title="Selecciona el test y guarda">
+    <Print src="testes-ab/campanha-com-teste" alt="Tarjeta Páginas de la campaña con el test Oferta — A vs B en la Black Page" />
+  </Step>
+</Steps>
+
+<Note>
+El test no funciona en campañas de upsell por gateway (Digistore24, Cartpanda, JVZoo). Eliminar un test devuelve las campañas conectadas a él a la Black Page fija.
+</Note>
+
+## La lista de tests
+
+<Print src="testes-ab/lista" alt="Lista de tests A/B con los modos A/B Test y Rules Manager" />
+
+La lista muestra el **modo** de cada test y el número de **variantes** y de **campañas** que lo usan. Las acciones son **Editar**, **Métricas** y **Eliminar**.
+
+## Métricas
+
+La pantalla **Métricas** compara las variantes lado a lado.
+
+<Print src="testes-ab/metricas" alt="Pantalla de métricas del test A/B con accesos, conversiones, tasa de conversión e ingresos" />
+
+- **Accesos**, **Conversiones**, **Tasa de Conversión** e **Ingresos Generados**, en el período elegido.
+- **Tráfico por Variante**: el gráfico de accesos de cada variante a lo largo del tiempo.
+- **Comparativa por Variante**: la tabla con los números de cada una. La columna **Tráfico** es editable: ajusta los pesos ahí mismo y haz clic en **Guardar distribución**.
+- **Logs de Acceso** con la variante servida en cada visita.
+
+<Warning>
+**Las conversiones y los ingresos por variante** solo aparecen con el [rastreo de conversiones](/es/conversoes/visao-geral) configurado. Es la clave de conversión la que trae la variante de vuelta junto con la venta.
+</Warning>
+
+<CardGroup cols={2}>
+  <Card title="Rules Manager" icon="route" href="/es/testes-ab/rules-manager">
+    Elige la página según el parámetro del anuncio.
+  </Card>
+  <Card title="Rastreo de conversiones" icon="chart-line" href="/es/conversoes/visao-geral">
+    Mide conversiones e ingresos por variante.
+  </Card>
+</CardGroup>

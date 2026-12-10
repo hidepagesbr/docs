@@ -1,0 +1,78 @@
+---
+title: "Estilo y ajustes"
+icon: "sliders"
+description: "El inspector del Builder: la pestaña Estilo para la apariencia y la pestaña Ajustes para navegación, retardo y las opciones de cada widget."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+Selecciona un elemento en el canvas (o en **Capas**) y el inspector, a la derecha, muestra dos pestañas: **Estilo** y **Ajustes**.
+
+<Print src="builder/editor-selecionado" alt="Botón seleccionado en el canvas con el inspector abierto en la pestaña Estilo" />
+
+## Estilo
+
+La apariencia del elemento.
+
+<Print src="builder/inspetor-estilo" alt="Pestaña Estilo del inspector" />
+
+| Sección | Qué ajusta |
+|---|---|
+| **Espaciado** | Espacio interno y externo. |
+| **Tamaño** | Ancho completo, automático o fijo. |
+| **Colores** | Color del texto y del fondo. |
+| **Texto** | Fuente, tamaño, peso y alineación. |
+| **Alineación** | Posición del elemento dentro del bloque. |
+| **Bordes y esquinas** | Borde, color del borde y redondeo. |
+| **Sombra** | Intensidad de la sombra. |
+| **Avanzado (CSS)** | Cualquier propiedad CSS del elemento. |
+
+<Tip>
+El estilo se aplica **por dispositivo**. Cambia a **Tablet** o **Móvil** en la parte inferior del canvas y ajusta cada uno por separado.
+</Tip>
+
+## Ajustes
+
+El comportamiento del elemento. Las secciones cambian según el widget seleccionado.
+
+<Print src="builder/inspetor-ajustes-botao" alt="Pestaña Ajustes de un botón con las secciones Navegación y Retardo" />
+
+### Navegación
+
+Define a dónde lleva el elemento al visitante. Funciona en botones, imágenes y textos.
+
+<Print src="builder/navegacao" alt="Sección Navegación con el Destino apuntando a la subpágina Oferta" />
+
+| Destino | Qué hace |
+|---|---|
+| **Ninguno** | El elemento no lleva a ningún lugar. |
+| *Una subpágina* | Va a otra subpágina del embudo, sin cambiar de URL. |
+| **URL externa** | Va a otra dirección, por ejemplo el checkout. |
+| **Checkout de upsell** | Pasa por el dominio de una campaña de [Upsell universal](/es/campanhas/upsell) antes de ir al checkout. |
+
+<Print src="builder/navegacao-destinos" alt="Lista de destinos: Ninguno, Oferta, URL externa y Checkout de upsell" />
+
+### Retardo
+
+Oculta el elemento hasta que pase un tiempo o un video llegue a cierto punto. Es el **delay de oferta**. Consulta [Video y delay](/es/builder-v2/video-e-delay).
+
+### Ajustes por widget
+
+<AccordionGroup>
+  <Accordion title="Imagen" icon="image">
+    Sube un JPG, PNG o WEBP de hasta **1 MB** y define el **Texto alternativo**.
+  </Accordion>
+  <Accordion title="Video" icon="play">
+    Proveedor VTurb y código de inserción. Consulta [Video y delay](/es/builder-v2/video-e-delay).
+  </Accordion>
+  <Accordion title="HTML" icon="code">
+    El contenido HTML del bloque, con un editor de código más grande.
+  </Accordion>
+  <Accordion title="Secciones listas" icon="table-cells">
+    DTC, Encabezado, Comentarios, Acordeón y Garantía tienen aquí el selector de plantilla.
+  </Accordion>
+</AccordionGroup>
+
+<Card title="Siguiente: video y delay de oferta" icon="stopwatch" href="/es/builder-v2/video-e-delay" horizontal>
+  El reproductor VTurb y la oferta que aparece en el momento justo.
+</Card>

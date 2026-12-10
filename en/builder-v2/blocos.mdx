@@ -1,0 +1,74 @@
+---
+title: "Widgets and layers"
+icon: "shapes"
+description: "The widgets you drag onto the page, from the basic pieces to ready-made sections, and how to organize everything with layers."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+In the **Widgets** panel, you drag blocks onto the canvas. Use **Search widgets...** to find a widget by name.
+
+<Print src="builder/painel-widgets" alt="Widgets panel with the Basic and Sections groups" />
+
+## Basic
+
+<CardGroup cols={3}>
+  <Card title="Text" icon="font">
+    Headings and paragraphs.
+  </Card>
+  <Card title="Image" icon="image">
+    Upload a JPG, PNG or WEBP up to 1 MB, with alt text.
+  </Card>
+  <Card title="Video" icon="play">
+    The VTurb player. See [Video and delay](/en/builder-v2/video-e-delay).
+  </Card>
+  <Card title="Button" icon="hand-pointer">
+    A call-to-action button. You set its destination in **Settings → Navigation**.
+  </Card>
+  <Card title="Container" icon="square-dashed">
+    Groups other elements to build sections and columns.
+  </Card>
+  <Card title="HTML" icon="code">
+    Your own HTML code, with a code editor.
+  </Card>
+</CardGroup>
+
+## Sections
+
+Sections come with ready-made templates. Drag one onto the page and pick the template in **Settings**. Once applied, every text, price and button becomes a regular element that you edit like any other.
+
+<AccordionGroup>
+  <Accordion title="DTC — pricing cards" icon="table-cells">
+    The bundle table (1, 3 or 6 units, for example). There are 8 templates, with color presets.
+  </Accordion>
+  <Accordion title="Header — portal-style top bar" icon="window-maximize">
+    A header styled like news portals and video platforms. There are 9 templates.
+  </Accordion>
+  <Accordion title="Accordion — FAQ" icon="list">
+    Questions and answers that open and close.
+  </Accordion>
+  <Accordion title="Comments — social proof" icon="comments">
+    A comments or testimonials section. Classic, YouTube and Facebook templates.
+  </Accordion>
+  <Accordion title="Guarantee" icon="shield-check">
+    Guarantee badge, text and button.
+  </Accordion>
+</AccordionGroup>
+
+<Warning>
+The **Header** and **Comments** templates mimic the look of well-known brands. Use them carefully and only on the **Black Page**: the **White Page** has to pass the ad network's review.
+</Warning>
+
+## Layers
+
+The **Layers** panel shows the element tree of the open page. Use it to select an element that's hard to click on the canvas, temporarily hide a block (eye icon) and understand the page structure.
+
+<Print src="builder/painel-camadas" alt="Layers panel with the Body, Section, Text and Div tree" />
+
+## Canvas markers
+
+With **Markers** turned on (at the bottom of the canvas), special elements get a badge: **Video**, **Link**, **Delay**, **DTC**, **Form**. Clicking the badge takes you straight to that element's settings.
+
+<Card title="Next: style and settings" icon="sliders" href="/en/builder-v2/estilo-e-configuracoes" horizontal>
+  Look, navigation and delay for each element.
+</Card>

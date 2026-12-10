@@ -1,0 +1,88 @@
+---
+title: "Errors and limits"
+icon: "triangle-exclamation"
+description: "One envelope, stable codes for you to handle, and the limits the API and the edge apply."
+---
+
+Every error uses the same envelope:
+
+```json
+{
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "pageType must be one of [black, white, gray]",
+    "field": "pageType",
+    "timestamp": "2026-09-22T17:15:06Z"
+  }
+}
+```
+
+Handle errors by **`code`**, which is stable. `message` is meant for people and may change.
+`field` names the offending request field, when the error is about a field.
+
+## Codes
+
+| HTTP | `code` | When |
+|---|---|---|
+| 400 | `VALIDATION_ERROR` | Malformed body, unknown field, missing or badly formatted parameter, invalid enum value |
+| 401 | `UNAUTHORIZED` | `X-API-Key` missing, invalid, revoked or expired |
+| 403 | `FORBIDDEN` | Authenticated, but not allowed to perform the action in that workspace |
+| 403 | `SUBSCRIPTION_INACTIVE` | The account subscription isn't active |
+| 403 | `MAINTENANCE_MODE` | Maintenance window |
+| 404 | `RESOURCE_NOT_FOUND` | The resource doesn't exist, or your key can't reach it |
+| 405 | `METHOD_NOT_ALLOWED` | HTTP method not supported on that path |
+| 409 | `CONFLICT` | Uniqueness violated (slug, hostname), or the resource is still in use by another one |
+| 415 | `UNSUPPORTED_MEDIA_TYPE` | Write without `Content-Type: application/json` |
+| 422 | `QUOTA_EXCEEDED` | A plan limit was reached; `field` says which one (`max_pages`, `max_domains`, `max_campaigns`) |
+| 429 | `RATE_LIMIT_EXCEEDED` | Request limit or authentication attempt limit; see below |
+| 503 | `ANALYTICS_UNAVAILABLE` | The analytics store didn't respond. Never replaced with zeros |
+| 503 | `DOMAIN_SERVICE_UNAVAILABLE` | The domain service didn't respond; nothing was changed |
+| 500 | `INTERNAL_ERROR` | Unexpected failure. Never exposes internal details |
+
+Every **503** response includes the `Retry-After` header in seconds. Every **429** includes
+`Retry-After` and the `retryAfter` field in the body.
+
+## 207 responses
+
+Two writes can respond with **207 Multi-Status**: the main operation succeeded, and a secondary
+part didn't.
+
+- `POST /v1/pages` and `PATCH /v1/pages/{id}`: the page was saved, but one or more images
+  couldn't be re-hosted. The body includes `imageRehosting` saying which ones.
+- `POST /v1/pages/{id}/publish`: the page was published, but one of the caches between the
+  platform and the visitor hasn't confirmed yet. The body includes `propagation` with
+  `retryAfterSeconds`. See [Pages and publishing](/en/api/guias/paginas#propagation).
+
+<Tip>
+Treat **any 2xx as success**. A client that only accepts 200 will treat a 207 as a failure and
+redo an operation that already worked.
+</Tip>
+
+## Request limits
+
+There are two limits, and they respond differently:
+
+| Where | Limit | How it responds |
+|---|---|---|
+| The API, per key | 120 requests per minute, available all at once | 429 in JSON with `RATE_LIMIT_EXCEEDED` and `retryAfter` |
+| The edge, per IP address | 60 requests every 10 seconds | 429 in HTML, with no JSON envelope |
+
+A dashboard or script that fires many calls at once hits the edge limit first. Spread the calls
+out, and handle 429 by reading the `Content-Type`: if it isn't JSON, it's the edge.
+
+There's also an **authentication attempt** limit: ten key failures within five minutes from the
+same address block that address for the rest of the window, even for valid keys. The body says
+"Too many failed authentication attempts". An integration that keeps retrying with a revoked key
+locks itself out.
+
+## Plan limits
+
+Pages, domains and campaigns count against the **account**, not the workspace. When you hit the
+limit, creation responds with **422 `QUOTA_EXCEEDED`** with `field` naming the limit. The plans
+screen shows your current usage.
+
+## Body size
+
+A page's content (HTML and CSS inside `elements`) can be large, and that's accepted. A page
+usually stays well under a few megabytes; if yours goes past that, the problem is usually an
+image in a `data:` URI, which the API re-hosts for you when you send it as a URL.

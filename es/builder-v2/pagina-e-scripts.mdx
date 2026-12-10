@@ -1,0 +1,71 @@
+---
+title: "Página y scripts"
+icon: "gear"
+description: "Los ajustes de toda la página en el Builder (diseño, código fuente, compartir) y dónde pegar píxeles y etiquetas de rastreo."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+Además de los ajustes de cada elemento, el Builder tiene los ajustes de la **subpágina abierta**, en el panel **Página actual**, y un lugar propio para los **píxeles**, el panel **Scripts**.
+
+## Página actual
+
+<Print src="builder/painel-pagina-atual" alt="Panel Página actual con nombre, ID, Backredirect, Reemplazar enlaces en masa y Código fuente" />
+
+<AccordionGroup>
+  <Accordion title="Nombre e ID de la página" icon="tag">
+    El nombre de la subpágina y el **ID**, con botón para copiar. El ID se usa en la [navegación por código](/es/builder-v2/sub-paginas-e-navegacao#navegación-por-código).
+  </Accordion>
+  <Accordion title="Backredirect" icon="arrow-rotate-left">
+    La subpágina que se muestra cuando el visitante intenta salir. Consulta [Backredirect](/es/builder-v2/sub-paginas-e-navegacao#backredirect).
+  </Accordion>
+  <Accordion title="Diseño" icon="table-columns">
+    Ancho máximo, relleno, espaciado, alineación, color de fondo y altura mínima de la página. Solo aparece en páginas armadas con el contenedor de diseño del Builder.
+  </Accordion>
+  <Accordion title="Reemplazar enlaces en masa" icon="arrows-rotate">
+    Reemplaza todas las apariciones de un enlace en la página, internos o externos.
+  </Accordion>
+  <Accordion title="Código fuente" icon="code">
+    Edita el HTML y el CSS de la página. Con **Tiempo real**, los cambios aparecen en el canvas al instante. **Editar con IA** pide cambios en lenguaje natural. También puedes **Importar página externa** y **Exportar página**.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+**Clonar/importar página**, en la parte inferior del panel, reemplaza el contenido, los estilos y los scripts de la subpágina actual por los de un sitio (por URL) o de otra página tuya (**Mis sitios**).
+</Tip>
+
+## Scripts
+
+El panel **Scripts** es donde van los píxeles y las etiquetas de rastreo: Meta Pixel, Google Tag, RedTrack, Clarity.
+
+<Print src="builder/scripts" alt="Diálogo Scripts con la elección de la página y los campos Head, Body y Footer" />
+
+<Steps>
+  <Step title="Elige la subpágina">
+    Cada subpágina tiene sus propios scripts, así puedes medir cada etapa del embudo por separado.
+  </Step>
+  <Step title="Pega en el campo correcto">
+    | Campo | Dónde va |
+    |---|---|
+    | **Head** | Dentro de `<head>`. El lugar correcto para los píxeles. |
+    | **Body** | Justo después de la apertura de `<body>`. |
+    | **Footer** | Antes del cierre de `</body>`. |
+  </Step>
+  <Step title="Publica la página">
+    Los scripts solo salen al aire después de **Publicar**.
+  </Step>
+</Steps>
+
+## Compartir por código
+
+En **Páginas → Compartir por código**, activa **Importación mediante código** para generar un **Código de importación**. Quien tenga el código importa la página entera, con las subpáginas, con la opción [Importar](/es/builder-v2/criar-pagina#importar).
+
+<Print src="builder/compartilhar-codigo" alt="Sección Compartir por código en el panel Páginas" />
+
+<Warning>
+Cualquier persona con el código puede copiar la página. Desactiva la importación cuando ya no necesites compartirla.
+</Warning>
+
+<Card title="Volver a la visión general del Builder" icon="wand-magic-sparkles" href="/es/builder-v2/visao-geral" horizontal>
+  El editor, guardar y publicar.
+</Card>

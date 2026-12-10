@@ -1,0 +1,79 @@
+---
+title: "Campañas, embudos y tests A/B"
+icon: "bullseye"
+description: "Las tres superficies, el estado calculado, las reglas que arma la plataforma, y cómo encajan los embudos y los tests A/B."
+---
+
+Una campaña une un dominio, un slug y hasta tres **superficies**: **white** para moderadores y
+tráfico filtrado, **black** para el comprador, y **gray**, opcional, para tráfico sospechoso.
+Cada superficie se sirve de una de tres formas: una página de HidePages (`whitePageId`), un
+espejo (`whiteMirrorUrl`) o un redirect (`whiteRedirectUrl`). White y black son obligatorias.
+
+```bash
+curl -X POST https://api.hidepages.com/v1/campaigns \
+  -H "X-API-Key: hp_live_TU_CLAVE" -H "Content-Type: application/json" \
+  -d '{
+    "name": "Oferta MX", "slug": "oferta", "domainId": "…",
+    "whitePageId": "…", "blackPageId": "…",
+    "rules": { "trafficSource": "meta", "device": ["mobile", "desktop"], "allowedCountries": ["MX"] }
+  }'
+```
+
+## El estado se calcula
+
+No defines el estado de una campaña. Se deriva:
+
+| Estado | Cuándo |
+|---|---|
+| `ok` | El dominio está `ok` **y** toda página referenciada está publicada |
+| `pending` | Falta una de las dos condiciones |
+| `blocked_*` | Cobro. No vuelve solo |
+
+Publicar la última página pendiente, o verificar el dominio, es lo que mueve una campaña a `ok`.
+No hace falta llamar nada más.
+
+## Las reglas se arman, no se guardan como las enviaste
+
+`rules` lo valida y completa la plataforma según la **fuente de tráfico**. Algunos ejemplos de lo
+que ocurre al guardar:
+
+- La verificación de conexión sospechosa se **fuerza** en toda fuente que no sea Meta. Enviar
+  `false` no la desactiva.
+- La superficie **gray** solo existe para Meta. En otra fuente, la página gray, el espejo y el
+  redirect se limpian en silencio.
+- Una lista de dispositivos vacía se rechaza: vacío no significa "cualquiera".
+- Los scripts de rastreo pasan por una lista de proveedores permitidos. Un script fuera de la
+  lista es **400**, nunca se descarta en silencio, porque iría a una página que ve el tráfico real.
+
+Lee la campaña de vuelta después de escribir: lo que guardó la API es lo que vale.
+
+## Solo páginas del editor actual
+
+Una campaña o paso de embudo no acepta una página construida en el editor antiguo. La respuesta
+es **400** nombrando la superficie. Migra la página en el panel antes de apuntar a ella.
+
+## Embudos
+
+`POST /v1/campaigns/{campaignId}/funnel-steps` agrega un paso. Cada paso tiene su propio slug,
+sus propias superficies y sus propios scripts; **nada se hereda de la campaña**. Un paso con solo
+la página black responde 404 a todo visitante que el cloaker manda a white, incluido tú probando
+desde una terminal.
+
+Un paso solo sirve cuando la campaña está `ok`, el paso está `isActive` y sus páginas están
+publicadas. Publicar la última página de una campaña pendiente activa los pasos cuyas páginas ya
+están publicadas.
+
+## Tests A/B
+
+Un test A/B corre en la superficie **black**. Crea el test, agrega las variantes (cada una una
+página, con peso) y, si es un test por reglas, las reglas; después **conecta** el test a la
+campaña con `PATCH /v1/campaigns/{id}` y `blackAbTestId`. Sin esa conexión, el test existe pero
+no corre.
+
+<Warning>
+Las variantes se agregan una por una, y la API no puede verificar la suma de los pesos. Lee
+`GET /v1/ab-tests/{id}/variants` de vuelta y suma: un test armado con pesos que no cierran en 100
+corre desbalanceado sin ningún error.
+</Warning>
+
+Los números de cada variante están en [Analytics](/es/api/guias/analytics#tests-a/b).

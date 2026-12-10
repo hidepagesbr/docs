@@ -1,0 +1,130 @@
+---
+title: "Create a page"
+icon: "file-circle-plus"
+description: "The ways to start a page in the Builder: blank, imported from code, cloned from a site, uploaded as a ZIP or from a template."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+In **Pages → Create Page**, you choose how to start.
+
+<Print src="builder/criar-opcoes" alt="Create Page screen with the Blank Page, Import, Clone Site and Templates options" />
+
+<Note>
+The number of pages depends on your plan. When you reach the limit, the dashboard refuses to create new ones.
+</Note>
+
+## Blank Page
+
+Starts from scratch, with an empty canvas.
+
+<Print src="builder/criar-branco" alt="Create blank page dialog with Page Name and Description" />
+
+<Steps>
+  <Step title="Give it a name">
+    **Page Name** is required. The page slug is generated from it.
+  </Step>
+  <Step title="(Optional) Describe it">
+    The **Description** is just for your own organization.
+  </Step>
+  <Step title="Create Page">
+    The editor opens next, with the empty page and the **Add elements** or **Clone/import page** options.
+  </Step>
+</Steps>
+
+## Import
+
+Brings in a page from another account through a **share code**, with all its sub-pages.
+
+<Print src="builder/criar-importar" alt="Import Page dialog with the Share code field" />
+
+Paste the code and click **Search** to see the page before importing. Whoever shares it generates the code in the editor, under **Pages → Share by code**. See [Page and scripts](/en/builder-v2/pagina-e-scripts#share-by-code).
+
+## Clone Site
+
+Turns a page published on the web into an editable Builder page.
+
+<Print src="builder/criar-clonar" alt="Clone Site dialog with the website URL and the AI Enhancement option" />
+
+<Steps>
+  <Step title="Enter the website URL and click Search" />
+  <Step title="Review the name and description" />
+  <Step title="(Optional) AI Enhancement">
+    Turns on an AI pass that improves the structure of the cloned page.
+  </Step>
+  <Step title="Clone Page" />
+</Steps>
+
+<Info>
+Sites built with JavaScript (apps that only show up after loading) are detected and rendered before cloning, so you get the visible content and not an empty page.
+</Info>
+
+<Warning>
+Some sites use anti-bot protection (Cloudflare, DataDome and similar) and block any automated copy. In that case the clone does not happen and the dashboard warns that the site is protected and blocks automated copies. Blocking is the site owner's choice; trying again does not change the result.
+</Warning>
+
+### Clean up after cloning
+
+HTML from other sites usually carries weight your page does not need. It is worth removing in **Source Code**:
+
+- libraries and builders that came along (jQuery, Elementor, WP Rocket);
+- translation scripts, heatmaps and beacons from the original site;
+- the huge CSS from WordPress themes;
+- the `<base href="...">` tag, which breaks image paths;
+- duplicate trackers that conflict with yours.
+
+Also check that every image uses an absolute `https://` URL. For *lazy-load* images, use the real URL, not the placeholder's.
+
+## Upload ZIP
+
+Imports a ready-made site you have on your computer: a `.zip` with the HTML, CSS, JavaScript and image files. Each `.html` file becomes a sub-page of the same Builder page.
+
+<Steps>
+  <Step title="Choose the .zip file">
+    In **Upload ZIP**, click **Choose file**. The ZIP can be up to 50 MB.
+  </Step>
+  <Step title="Give it a name">
+    **Page Name** generates the slug, like in the other options.
+  </Step>
+  <Step title="Import">
+    The upload shows its progress, then the pages and files are processed. At the end you get a summary and the **Open in editor** button.
+  </Step>
+</Steps>
+
+### How the ZIP becomes a page
+
+- **Main page**: the `index.html` at the root of the ZIP. Without it, the `index.html` closest to the root is used and, if there is no `index` at all, the first root page in alphabetical order.
+- **Other pages**: each `.html` becomes a [sub-page](/en/builder-v2/sub-paginas-e-navegacao) named after the file (`thanks.html` becomes **thanks**; `checkout/index.html` becomes **checkout**).
+- **Links between pages**: a link to another page in the same ZIP (`<a href="thanks.html">`, or a script that does `location.href = "vsl.html"`) now navigates to the matching sub-page.
+- **Files**: images, CSS, JavaScript, fonts, short videos and PDFs are hosted by HidePages, keeping the ZIP's folder structure, and the paths in the pages are adjusted to them.
+- **Everything else stays as it was**: HidePages does not rewrite your HTML, scripts, forms or checkout links. If one folder wraps all the files (e.g. `my-site/index.html`), it is ignored and `my-site/` becomes the root.
+
+After the import, the summary lists:
+
+- **Referenced files missing from the ZIP**: references to files that were not included. They stay as they were and may show up broken; upload a complete ZIP or fix them in the editor.
+- **Ignored files**: types that are not accepted (such as `.php`) or invalid names.
+
+### Limits
+
+| | Limit |
+|---|---|
+| `.zip` size | 50 MB |
+| Uncompressed content | 200 MB total, 25 MB per file |
+| `.html` pages | 30, up to 3 MB each |
+| Files used | 2,000 |
+
+<Note>
+Password-protected or corrupted ZIPs are rejected. So are files that expand abnormally when uncompressed (*zip bombs*).
+</Note>
+
+## Templates
+
+Starts from a ready-made template in the HidePages catalog, which you customize in the editor. When no templates are published at the moment, the screen shows **No templates available at the moment.**
+
+## Duplicate a page
+
+In the page list, use **Duplicate** in the card menu to create a copy with all the content and sub-pages. It is the fastest way to create a variant for an [A/B test](/en/testes-ab/visao-geral).
+
+<Card title="Next: widgets and layers" icon="shapes" href="/en/builder-v2/blocos" horizontal>
+  Build the page content.
+</Card>

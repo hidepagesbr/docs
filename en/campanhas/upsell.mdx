@@ -1,0 +1,71 @@
+---
+title: "Upsell"
+icon: "cart-plus"
+description: "Post-purchase upsell campaigns: the mode for each gateway (Digistore24, Cartpanda, JVZoo) and Universal upsell, which works with any checkout."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+An **Upsell** campaign doesn't receive ad traffic: it serves the **buyer who just paid**, on the way back from checkout. That's why it doesn't use the HPID hash or the Gray Page.
+
+You create an upsell campaign by picking one of the options marked **Upsell** under **Traffic Source**.
+
+## Gateway upsell
+
+**Digistore24**, **Cartpanda** and **JVZoo** have their own upsell area inside the checkout. In these modes:
+
+<Steps>
+  <Step title="Create the campaign with the gateway as the source">
+    White Page and Black Page as in any campaign. The Black Page is the upsell offer.
+  </Step>
+  <Step title="Copy the campaign link">
+    The success screen shows the campaign URL and explains that it goes into the gateway's upsell settings.
+  </Step>
+  <Step title="Add the link to the gateway">
+    Paste the campaign URL into the product's upsell settings, inside Digistore24, Cartpanda or JVZoo.
+  </Step>
+</Steps>
+
+<Note>
+These modes don't support an A/B Test on the Black Page.
+</Note>
+
+## Universal upsell
+
+**Universal upsell** works with **any checkout**: Hotmart, Kiwify, Digistore24, Stripe or a tracker link like RedTrack. It's a plan feature; without it, the option shows a lock.
+
+The buy button on your offer page briefly passes through the upsell campaign's domain, where HidePages sets its own cookie, and only then moves on to the checkout. When the buyer comes back from payment, the campaign recognizes them and serves the upsell Black Page.
+
+<Print src="campanhas/upsell-universal" alt="Universal upsell card with Checkout URL, Allowed offers and Wiring it up" />
+
+<Steps>
+  <Step title="Create the campaign with Universal upsell as the source">
+    The slug is required in this mode.
+  </Step>
+  <Step title="Checkout URL (required)">
+    The checkout link for the main product. It can be the gateway link or your tracker's click link.
+  </Step>
+  <Step title="Allowed offers">
+    Your campaigns that can send buyers to this upsell. Leave it empty to accept any of them.
+  </Step>
+  <Step title="Save and follow the Wiring it up block">
+    After you save, the **Wiring it up** card shows the three steps with your values:
+
+    1. **Send the checkout back here**: in the gateway, set the post-purchase return to the upsell campaign URL.
+    2. **Load the script on the offer page**: a `<script>` tag pointing to the upsell domain.
+    3. **Mark the buy button**: in the Builder, under **Settings → Navigation → Destination → Upsell checkout**; in HTML, with the `data-checkout` attribute; or through the VTurb player button, with the alternative script shown.
+  </Step>
+</Steps>
+
+<Tip>
+In the Builder, the **Upsell checkout** destination adds the script to the page for you. Enter the **Upsell domain** and the **Upsell campaign slug** right in the button setting.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Sales funnel" icon="filter-circle-dollar" href="/en/campanhas/funil">
+    Upsell, downsell and thank-you on the same domain as the offer.
+  </Card>
+  <Card title="Style and settings" icon="sliders" href="/en/builder-v2/estilo-e-configuracoes#navigation">
+    The Upsell checkout destination on buttons.
+  </Card>
+</CardGroup>

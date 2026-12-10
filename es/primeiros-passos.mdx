@@ -1,0 +1,118 @@
+---
+title: "Cómo empezar"
+icon: "rocket"
+description: "El panel te guía desde cero hasta tu primera campaña activa: dominio, página y campaña, en ese orden."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+Mientras tu cuenta no tenga ninguna campaña, el **Dashboard** muestra una guía llamada **Empieza aquí**. Es el camino más corto hasta tu primera campaña activa, y esta página explica cada uno de sus pasos.
+
+<Print src="inicio/onboarding" alt="Dashboard de una cuenta nueva con la guía Empieza aquí" />
+
+<Note>
+**Requisito:** una **suscripción activa**. Sin un plan activo, el panel te lleva a **Facturación** y no habilita las demás pantallas.
+</Note>
+
+## La guía
+
+<Print src="inicio/onboarding-card" alt="Tarjeta Empieza aquí con los pasos: registrar dominio, crear página, activar campaña y conectar agente de IA" />
+
+El contador de la esquina (**0 de 2 completados**) solo cuenta los dos pasos obligatorios: el dominio y la campaña. Cada paso completado recibe un check y sale de tu lista de pendientes. En cuanto se crea la primera campaña, la guía da lugar al dashboard de métricas.
+
+<Steps>
+  <Step title="Registra tu dominio" icon="globe">
+    Conecta un dominio tuyo y apunta el DNS a HidePages. Es en él donde se sirven las páginas de la campaña.
+
+    Haz clic en **Registrar dominio**, ingresa el dominio y crea el registro que muestra el panel. El dominio necesita llegar al estado **OK** antes de recibir una campaña.
+
+    <Card title="Guía: agregar un dominio" icon="globe" href="/es/dominios/adicionar-e-dns" horizontal>
+      Registros A y CNAME, verificación por TXT y propagación.
+    </Card>
+  </Step>
+  <Step title="Crea o importa tu página (opcional)" icon="pen-ruler">
+    Arma la **White Page** y la **Black Page** en el **Builder**, desde cero, clonando un sitio o importando código. Después, **publica** las dos.
+
+    El paso es opcional porque una campaña también puede servir páginas que ya existen en otra dirección, con los modos **Mirror** y **Redirect**. Aun así, recomendamos páginas de HidePages: solo ellas reciben el rastreo de conversiones y el embudo sin redirección.
+
+    <CardGroup cols={2}>
+      <Card title="Guía: el Builder" icon="wand-magic-sparkles" href="/es/builder-v2/visao-geral">
+        Crear, editar y publicar páginas.
+      </Card>
+      <Card title="Nativo, Mirror y Redirect" icon="shuffle" href="/es/conceitos/modos-de-entrega">
+        Las tres formas de servir una página.
+      </Card>
+    </CardGroup>
+  </Step>
+  <Step title="Activa tu campaña" icon="bullseye">
+    La campaña une el dominio con las páginas y define las reglas de filtrado: fuente de tráfico, países, idiomas, dispositivos y conexiones sospechosas.
+
+    Al guardar, el panel muestra la dirección de la campaña y el **hash HPID**. El hash va en el enlace del anuncio; sin él, todo el tráfico pago cae en la White Page.
+
+    <CardGroup cols={2}>
+      <Card title="Guía: crear una campaña" icon="bullseye" href="/es/campanhas/criar">
+        Todos los campos, paso a paso.
+      </Card>
+      <Card title="Guía: el hash HPID" icon="key" href="/es/campanhas/hpid">
+        Cómo armar el enlace del anuncio.
+      </Card>
+    </CardGroup>
+  </Step>
+  <Step title="Conecta tu agente de IA (opcional)" icon="robot">
+    Genera una **clave de API** para automatizar la cuenta con un agente de IA o con tus propias herramientas: crear páginas, publicar, consultar métricas.
+
+    <Card title="API de HidePages" icon="code" href="/es/api/introducao" horizontal>
+      Autenticación, endpoints y ejemplos.
+    </Card>
+  </Step>
+</Steps>
+
+## Después de la guía
+
+La guía cubre lo esencial. Antes de enviar tráfico pago, conviene configurar también:
+
+<CardGroup cols={2}>
+  <Card title="Rastreo de conversiones" icon="chart-line" href="/es/conversoes/visao-geral">
+    Conecta tu plataforma de pago para que cada venta aparezca en el panel, por campaña y por página.
+  </Card>
+  <Card title="Embudo de ventas" icon="filter-circle-dollar" href="/es/campanhas/funil">
+    Upsell, downsell y agradecimiento después de la oferta principal.
+  </Card>
+  <Card title="Tests A/B" icon="flask" href="/es/testes-ab/visao-geral">
+    Divide el tráfico de la oferta entre variantes.
+  </Card>
+  <Card title="Dashboard y logs" icon="gauge" href="/es/painel/dashboard">
+    Sigue cada visita y el motivo de cada decisión.
+  </Card>
+</CardGroup>
+
+## Checklist antes de enviar tráfico
+
+<Card title="Revisa todo esto" icon="clipboard-check">
+  - [ ] Dominio con estado **OK**
+  - [ ] White Page y Black Page **publicadas** (cuando son de tipo Nativo)
+  - [ ] Campaña con estado **Activa**
+  - [ ] **Fuente de tráfico** igual a la red que va a enviar el tráfico
+  - [ ] **Bloquear Conexiones Sospechosas** activado
+  - [ ] Enlace del anuncio **con el hash HPID**
+  - [ ] Integración de **conversiones** configurada
+</Card>
+
+<Tip>
+Pegar el enlace del anuncio directo en el navegador muestra la **White Page**, y eso es el filtro funcionando. Para confirmar que el tráfico real llega a la oferta, sigue los [Logs de Acceso](/es/painel/dashboard#logs-de-acceso) cuando el anuncio empiece a correr.
+</Tip>
+
+## Por vertical
+
+Cada vertical tiene riesgos de tráfico distintos. Mira cómo se aplica HidePages a tu caso:
+
+<CardGroup cols={2}>
+  <Card title="iGaming y apuestas" icon="dice" href="https://www.hidepages.com/es/cloaker-para-igaming" />
+  <Card title="Nutra" icon="leaf" href="https://www.hidepages.com/es/cloaker-para-nutra" />
+  <Card title="Generación de leads" icon="address-card" href="https://www.hidepages.com/es/cloaker-para-generacion-de-leads" />
+  <Card title="Dating" icon="heart" href="https://www.hidepages.com/es/cloaker-para-dating" />
+  <Card title="Anuncios nativos" icon="newspaper" href="https://www.hidepages.com/es/cloaker-para-anuncios-nativos" />
+  <Card title="Blog de HidePages" icon="book-open" href="https://www.hidepages.com/blog" />
+</CardGroup>
+
+¿Vienes de otra herramienta? Mira la [migración asistida a HidePages](https://www.hidepages.com/blog/migrar-a-hidepages).

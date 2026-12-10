@@ -1,0 +1,133 @@
+---
+title: "Analytics"
+icon: "chart-line"
+description: "Los mismos números del dashboard, por la API: tráfico, connect rate, conversiones, ingresos, embudo, tests A/B y el log de visitas."
+---
+
+Los endpoints de `/v1/analytics` leen **el mismo almacén que el dashboard**. Un número aquí es el
+número que muestra la pantalla para la misma cuenta y la misma ventana.
+
+## Ventana y zona horaria
+
+`from` y `to` son fechas `YYYY-MM-DD`, **ambas inclusivas**, interpretadas en la **zona horaria
+de la cuenta** (la misma configurada en el panel; `America/Sao_Paulo` por defecto). La ventana
+puede tener hasta 400 días.
+
+## El alcance es la cuenta
+
+Los eventos registran la cuenta dueña de la campaña, no el workspace. Sin `campaignId`, un
+endpoint responde sobre la cuenta dueña de tu workspace activo. Con `campaignId`, responde sobre
+esa campaña, que tiene que ser alcanzable por tu clave; si no, es **404**.
+
+## Endpoints
+
+| Endpoint | Trae |
+|---|---|
+| `GET /v1/analytics/summary` | requests, black, white, gray, bots, y loads y views por superficie |
+| `GET /v1/analytics/chart` | serie por día, o por hora hasta dos días, con filtros |
+| `GET /v1/analytics/campaign/summary` | views, connect rate, conversiones, tasa de conversión, ingresos |
+| `GET /v1/analytics/campaigns/bulk-summary` | views, conversiones e ingresos de todas las campañas del workspace |
+| `GET /v1/analytics/funnel-steps` | visitas por subpágina de una página, con nombre y en el orden del embudo |
+| `GET /v1/analytics/logs` | una fila por visita |
+| `GET /v1/analytics/ab-tests/{id}/summary` | totales del test y de cada variante |
+| `GET /v1/analytics/ab-tests/{id}/chart` | visitas por variante a lo largo del tiempo |
+| `GET /v1/analytics/ab-tests/{id}/logs` | las visitas que decidió el test, cada una atribuida a su variante |
+| `GET /v1/analytics/ab-tests/bulk-summary` | views, conversiones e ingresos por test |
+
+## Qué significa cada campo
+
+| Campo | Significa |
+|---|---|
+| `totalRequests` | visitas que decidió el cloaker, **sin** los bots |
+| `validAccess` | visitas enviadas a la **black**, el comprador |
+| `blockedAccess` | visitas enviadas a la **white**, filtradas por una regla |
+| `botsDetected` | reconocidas como bot; contadas aparte, fuera del total |
+| `grayAccess` | enviadas a la gray |
+| `blackLoads`, `whiteLoads`, `grayLoads` | páginas que el navegador realmente cargó, por superficie, deduplicadas por sesión |
+| `blackViews`, `whiteViews`, `grayViews` | visitas por superficie, deduplicadas por sesión; el denominador del connect rate |
+
+**Las tasas son porcentajes**, de 0 a 100 con dos decimales. El connect rate es `loads / views`
+con dedup por sesión; la tasa de conversión es `conversions / views`. Los ingresos son en USD.
+
+<Note>
+Las conversiones y los ingresos dependen de una integración de conversión que funcione. Ceros con
+tráfico sano significan que el postback no está llegando, no que nadie compró.
+</Note>
+
+## Filtros
+
+`chart`, `logs` y los logs de A/B aceptan los mismos filtros. Un valor con formato incorrecto es
+**400** nombrando el campo.
+
+| Filtro | Acepta |
+|---|---|
+| `pageType` | `black`, `white` o `gray` |
+| `device` | `mobile` o `desktop` |
+| `country` | códigos ISO 3166-1 alpha-2, separados por coma: `BR,US` |
+| `domain` | un hostname, o una URL de la que se extrae el hostname |
+| `ip` | una dirección o un prefijo: `203.0.` |
+
+## Etapas del embudo
+
+`funnel-steps` es el **Análisis de etapas** del panel: una etapa por **subpágina** de la página en
+`pageId` (la oferta, las pre-ventas, el upsell dentro de la página), con el nombre de cada una.
+
+```bash
+curl "https://api.hidepages.com/v1/analytics/funnel-steps?from=2026-09-01&to=2026-09-23&pageId=TU_PAGE_ID" \
+  -H "X-API-Key: hp_live_..."
+```
+
+```json
+{
+  "steps": [
+    { "stepIndex": 0, "totalSteps": 3, "views": 1200, "viewsRaw": 1540,
+      "subPageId": "a1b2c3d4e5f6g7h8", "name": "Pre-venta", "isMain": false,
+      "missing": false, "inFlow": true },
+    { "stepIndex": 1, "totalSteps": 3, "views": 830, "viewsRaw": 990,
+      "subPageId": "h8g7f6e5d4c3b2a1", "name": "Oferta", "isMain": true,
+      "missing": false, "inFlow": true },
+    { "stepIndex": 2, "totalSteps": 3, "views": 40, "viewsRaw": 41,
+      "subPageId": "p0l1t1c4pr1v4c1d", "name": "Política de privacidad", "isMain": false,
+      "missing": false, "inFlow": false }
+  ]
+}
+```
+
+- **El orden es el del embudo**: la primera página, después las páginas a las que llevan sus
+  enlaces, en el orden en que aparecen, después las que ningún enlace alcanza (páginas legales,
+  backredirect) y, al final, las subpáginas eliminadas (`missing: true`, `name: null`).
+- **Compara solo etapas consecutivas con `inFlow: true`.** Una política de privacidad con menos
+  visitas que la oferta no es abandono.
+- `views` cuenta una visita por sesión; `viewsRaw` cuenta cada visualización.
+- Vale la estructura **publicada** de la página. Si reordenaste el embudo en un borrador, el
+  nuevo orden aparece después de publicar.
+- `campaignId` es opcional: sin él, entran todas las campañas que sirven la página.
+- Una página de otra cuenta, o que no existe, es **404**.
+
+## El log de visitas
+
+`logs` devuelve una fila por visita, de la más reciente a la más antigua, con `limit` de 1 a 100
+y `offset`. Cada fila trae la hora en la zona horaria de la cuenta, campaña, dominio, slug, IP,
+país, superficie servida, el motivo de la decisión, dispositivo y, si un test A/B eligió la
+página, el test, la regla y la variante.
+
+## Tests A/B
+
+El `summary` de un test trae los totales y cada variante, con views, views únicas, connect rate,
+conversiones, tasa e ingresos. `variantId` lo restringe a una variante; `campaignId` a una
+campaña.
+
+Una visita se atribuye a una variante por la página servida y, en un test por reglas, por la
+regla que la eligió. Una visita cuyo par no coincide con ninguna variante actual del test **no
+cuenta en ninguna**, y el total del test es la suma de las variantes. Por eso un test al que le
+cambiaron las variantes a mitad de camino puede mostrar menos visitas que la campaña en la que
+corre. Es la misma regla del dashboard.
+
+## Caché e indisponibilidad
+
+Las consultas idénticas se responden desde memoria durante algunos segundos, así que un número
+puede atrasarse algunos segundos respecto a un polling agresivo.
+
+Si el almacén no responde, la respuesta es **503 `ANALYTICS_UNAVAILABLE`** con `Retry-After`.
+La API **nunca** devuelve ceros en lugar de un error: ceros significan que no hubo tráfico en la
+ventana.

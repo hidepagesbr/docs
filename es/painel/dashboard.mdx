@@ -1,0 +1,79 @@
+---
+title: "Dashboard y métricas"
+icon: "gauge"
+description: "Los números del tráfico, los logs de cada visita, los filtros y las métricas por campaña."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+El **Dashboard** es la primera pantalla del panel una vez que tienes campañas. Muestra el tráfico de todas las campañas, o de una sola, en el período elegido.
+
+<Print src="painel/dashboard" alt="Dashboard con las tarjetas de tráfico, el gráfico Visión de Tráfico y los Logs de Acceso" />
+
+## La barra superior
+
+- **Período**: un día o un rango de fechas.
+- **Todas las Campañas**: limita los números a una campaña.
+- **Filtros**: estado, dispositivo, país, dominio e IP (abajo).
+- **Ocultar datos / Mostrar datos**: difumina los números y los logs, para grabar la pantalla o compartir una captura sin exponer datos.
+- **Actualizar**: recarga los números.
+
+## Las tarjetas
+
+<Print src="painel/cartoes" alt="Tarjetas Total de Solicitudes, Accesos Válidos, Bloqueados, Gray Page y Bots Detectados" />
+
+| Tarjeta | Qué cuenta |
+|--------|-------------|
+| **Total de Solicitudes** | Todas las visitas recibidas, sin contar los bots. |
+| **Accesos Válidos** | Visitas que llegaron a la oferta (Black Page). |
+| **Bloqueados** | Visitas filtradas por HidePages y enviadas a la White Page, sin contar los bots. |
+| **Gray Page** | Visitas servidas por la Gray Page (solo campañas de Meta), con su tasa de conversión. |
+| **Bots Detectados** | Tráfico automatizado: robots de revisión, crawlers y herramientas. Siempre recibe la White Page. |
+
+Las tarjetas también muestran los **únicos**, contando cada visitante una sola vez.
+
+## Visión de Tráfico
+
+El gráfico muestra las solicitudes a lo largo del período, separadas por destino. Sirve para ver picos de revisión de la red y el efecto de los cambios en la campaña.
+
+## Logs de Acceso
+
+La tabla muestra cada visita en tiempo real: **fecha**, **dominio/slug**, **IP**, **ubicación**, **dispositivo**, **estado** (Black, White o Gray) y el **motivo** de la decisión.
+
+<Print src="painel/logs" alt="Logs de Acceso con visitas White por Bot y una visita Gray por Fuente de tráfico" />
+
+El **motivo** explica por qué la visita fue a esa página: *Bot*, *País*, *Fuente de tráfico*, *Parámetro ausente*, *Aprobado*, entre otros. La lista completa está en [Cómo decide HidePages](/es/conceitos/como-decide).
+
+<Tip>
+Cuando uno de tus clientes cae en la White sin motivo aparente, filtra el log por su **IP** o su **país**. El motivo muestra qué faltó: el `hpid` en la URL, la fuente de tráfico correcta o el país permitido en la campaña.
+</Tip>
+
+Con **Ocultar datos**, la tabla queda difuminada:
+
+<Print src="painel/logs-ocultos" alt="Logs de Acceso con los datos difuminados por Ocultar datos" />
+
+## Filtros
+
+<Print src="painel/filtros" alt="Diálogo Filtros con estado, dispositivo, país, dominio e IP" />
+
+- **Estado**: Black, White o Gray.
+- **Dispositivo**: Móvil o Escritorio.
+- **País**, **Dominio** e **IP**: aceptan búsqueda parcial. Pega la URL entera, solo la ruta (ej.: `/mi-upsell`), el nombre del país o parte de la IP.
+
+Los filtros se aplican a las tarjetas, al gráfico y a los logs.
+
+## Métricas por campaña
+
+En la lista de **Campañas**, la acción **Métricas** abre la misma vista filtrada por esa campaña, con tres tarjetas más: **Conversiones**, **Tasa de conversión** e **Ingresos** (en dólares).
+
+<Print src="campanhas/metricas" alt="Métricas de la campaña con conversiones, tasa de conversión, ingresos y las tarjetas de tráfico" />
+
+<Info>
+Las conversiones y los ingresos dependen del [rastreo de conversiones](/es/conversoes/visao-geral). Sin integración, esas tarjetas quedan en cero.
+</Info>
+
+Para comparar variantes de un test A/B, usa las [métricas del test](/es/testes-ab/visao-geral#métricas).
+
+## Zona horaria
+
+Las fechas y los gráficos siguen la **zona horaria de la cuenta**, que cambias en [Cuenta](/es/conta/conta-e-faturamento#zona-horaria).

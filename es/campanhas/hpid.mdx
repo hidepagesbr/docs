@@ -1,0 +1,125 @@
+---
+title: "El hash HPID (el enlace del anuncio)"
+icon: "key"
+description: "El hash HPID es lo que marca el tráfico como legítimo. Sin él en el enlace del anuncio, todo el tráfico pago cae en la White Page."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+<Warning>
+**Lee esta página antes de enviar cualquier tráfico.** Olvidar el hash HPID en el enlace del anuncio es el error n.º 1, y el síntoma es siempre el mismo: **"no vende, todo cae en la White Page"**.
+</Warning>
+
+## Qué es el hash HPID
+
+Cada campaña tiene un **hash secreto**: el **HPID**. Es la "contraseña" que le dice a HidePages: *"este visitante vino de verdad de mi anuncio pago"*.
+
+Cuando alguien accede a tu campaña **con el hash en la URL**, HidePages le entrega un sello (una cookie firmada) que lo marca como **tráfico legítimo del anuncio**.
+
+El hash es **necesario, pero no suficiente por sí solo**. Para ver la **Black Page**, el acceso también tiene que **venir de la fuente de tráfico configurada** en la campaña y pasar las demás reglas (dispositivo, país, idioma, conexión). Es decir: el hash *abre la puerta*, pero el visitante todavía tiene que ser un **clic real que viene de la red correcta**.
+
+Quien llega **sin el hash** (un moderador que copia la URL, un crawler, alguien que escribe el dominio) **no recibe el sello y ve la White Page**. Así es exactamente como se filtra la revisión.
+
+<Info>
+Texto que muestra el propio panel: *"Sin el hash HPID, cada visita a tu campaña se registra como white (sin origen). Agrégalo a las UTMs de tu tráfico pago."*
+</Info>
+
+## Dónde encontrar el hash
+
+<Steps>
+  <Step title="En la pantalla de creación">
+    Justo después de crear la campaña, la pantalla **¡Campaña Creada Exitosamente!** muestra el hash ya en el formato `&hpid=xxxxxxxx`, con botón para copiar.
+
+    <Print src="campanhas/criada-sucesso" alt="Pantalla de éxito de la campaña con el HPID hash" />
+  </Step>
+  <Step title="En la lista de campañas">
+    En la lista de **Campañas**, la columna **HPID Hash** tiene los botones **Mostrar hash** y **Copiar hash**. El botón de copiar ya lo copia en el formato `&hpid=...`.
+  </Step>
+</Steps>
+
+## Cómo armar el enlace del anuncio
+
+La regla es simple: **agrega `hpid=` a la URL de la campaña** con el separador correcto.
+
+<Steps>
+  <Step title="Empieza por la URL de la campaña">
+    ```
+    https://tudominio.com/tu-oferta
+    ```
+  </Step>
+  <Step title="Agrega el hash">
+    - Si la URL **todavía no tiene** `?`, usa `?hpid=`:
+      ```
+      https://tudominio.com/tu-oferta?hpid=TU_HASH
+      ```
+    - Si la URL **ya tiene** parámetros (un `?` antes), usa `&hpid=`:
+      ```
+      https://tudominio.com/tu-oferta?utm_source=taboola&utm_campaign=123&hpid=TU_HASH
+      ```
+  </Step>
+  <Step title="Usa ese enlace en el anuncio">
+    Pega la URL final en el campo de destino/URL de tu campaña en la red de anuncios.
+  </Step>
+</Steps>
+
+<Tip>
+El `hpid` **convive con tus UTMs y parámetros de rastreo**. Puedes (y debes) mantener `utm_source`, `utm_campaign`, click IDs, etc. Solo asegúrate de que el `hpid` también esté.
+</Tip>
+
+## Ejemplos listos
+
+<CodeGroup>
+```text Google Ads
+https://tudominio.com/oferta?hpid=a1b2c3d4e5f6a7b8
+```
+
+```text Outbrain (con click ID)
+https://tudominio.com/oferta?utm_source=outbrain&click_id={{ob_click_id}}&hpid=a1b2c3d4e5f6a7b8
+```
+
+```text Taboola (sin HPID)
+https://tudominio.com/oferta?utm_source=taboola&tblci={click_id}
+```
+
+```text Meta
+https://tudominio.com/oferta?utm_source=fb&utm_medium={{adset.name}}&hpid=a1b2c3d4e5f6a7b8
+```
+</CodeGroup>
+
+## Cómo validarlo
+
+<Warning>
+**Abrir el enlace en el navegador no muestra la Black.** La oferta solo aparece para un **clic real que viene de la fuente de tráfico** configurada en la campaña (además del hash y las demás reglas). Si pegas el enlace directo en el navegador, lo esperado es ver la **White**: es el filtro funcionando, no un error.
+</Warning>
+
+<Steps>
+  <Step title="Sigue los Logs de Acceso (recomendado)">
+    Después de publicar el anuncio, abre los **Logs de Acceso** en el Dashboard. Los clics reales aprobados aparecen con el motivo **Aprobado** (recibieron la oferta). Los accesos sin el hash aparecen como **Parámetro ausente**. Aquí confirmas que el **tráfico real** se está aprobando. Consulta [Dashboard y logs](/es/painel/dashboard#logs-de-acceso).
+  </Step>
+  <Step title="Revisa la oferta con la vista previa">
+    Para comprobar que la *Black Page* en sí está correcta (diseño, checkout), usa la **vista previa** de la página: muestra la oferta sin pasar por el filtro de cloaking.
+  </Step>
+  <Step title="Confirma la White sin el hash">
+    Abre `tudominio.com/tu-oferta` **sin** el hash: debe aparecer la **White Page**. Eso confirma que tu página segura está en línea.
+  </Step>
+</Steps>
+
+## Errores comunes
+
+<AccordionGroup>
+  <Accordion title="Olvidé el hpid en el enlace" icon="circle-xmark">
+    Síntoma clásico: **todo cae en la White, cero ventas**. Revisa el enlace del anuncio y agrega el `hpid`.
+  </Accordion>
+  <Accordion title="Usé el separador equivocado (? en vez de &)" icon="link-slash">
+    Una URL solo puede tener **un** `?`. Si ya hay un `?` antes, el `hpid` tiene que ir con `&`. Dos `?` rompen los parámetros.
+  </Accordion>
+  <Accordion title="La red se 'comió' los parámetros" icon="scissors">
+    Algunas redes reescriben la URL de destino. Confirma, en un clic real, que el `hpid` llega a la página (la prueba de los logs de arriba lo muestra al instante).
+  </Accordion>
+</AccordionGroup>
+
+<Info>
+**Excepciones:**
+- **Taboola** no necesita el HPID. HidePages usa el click ID de la propia Taboola (`tblci`), y la columna muestra **No necesario**.
+- Las campañas de **Upsell** (Digistore24, Cartpanda, JVZoo y Upsell universal) **no usan HPID**. Consulta [Upsell](/es/campanhas/upsell).
+</Info>

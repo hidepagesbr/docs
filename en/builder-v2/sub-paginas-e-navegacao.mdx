@@ -1,0 +1,93 @@
+---
+title: "Sub-pages and navigation"
+icon: "diagram-project"
+description: "Build a funnel inside one page, with pre-sell, offer and backredirect, and link one step to the next without changing the URL."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+A Builder page can have several **sub-pages**: a pre-sell, the offer, an exit page. The visitor moves from one to the next **without changing the URL**, which keeps the whole funnel in the same structure.
+
+## The Pages panel
+
+<Print src="builder/painel-paginas" alt="Pages panel with the Pre-sell and Offer sub-pages and the tools" />
+
+- The list shows the sub-pages. Badges show each one's role: **Main**, **Starting**, **Pre-sell**, **Upsell**, **Downsell** and **Backredirect**.
+- **Add Page** creates a new sub-page.
+- The **Starting** page is the first one the visitor sees.
+
+The **⋯** menu of each sub-page has:
+
+| Option | What it does |
+|---|---|
+| **Rename** | Changes the name. |
+| **Duplicate** | Creates a copy of the sub-page. |
+| **Clone into this page** | Replaces the content with that of a website or another page of yours. |
+| **Copy Page ID** | Copies the ID, used for code navigation. |
+| **Set as Starting Page** | Makes it the first page. |
+| **Delete** | Removes the sub-page. |
+
+Under **Tools**, **Step Analysis** shows how many visitors move from one sub-page to the next, per campaign.
+
+## Link one sub-page to another
+
+<Steps>
+  <Step title="Select the button, image or text" />
+  <Step title="Open Settings → Navigation" />
+  <Step title="Under Destination, pick the sub-page">
+    <Print src="builder/navegacao" alt="Navigation destination pointing to the Offer sub-page" />
+  </Step>
+</Steps>
+
+<Tip>
+A typical funnel: on the **pre-sell**, the button leads to the **Offer** sub-page. On the offer, the buy button uses **External URL** with the checkout link.
+</Tip>
+
+<Info>
+**Replace links in bulk**, under **Current page**, swaps every link pointing to a destination at once, for example the old checkout link for the new one.
+</Info>
+
+## Backredirect
+
+The **backredirect** shows a sub-page when the visitor tries to leave: the browser back button and, with **Exit intent** turned on, the cursor heading to close the tab.
+
+<Print src="builder/backredirect" alt="Backredirect section under Current page, with the destination and the Exit intent option" />
+
+Set it up in **Current page → Backredirect**: pick the destination sub-page and turn **Exit intent** on or off.
+
+## Code navigation
+
+In an **HTML** widget, you navigate between sub-pages by ID:
+
+```html
+<a data-page-link="PAGE_ID">Continue</a>
+```
+
+```js
+pageNavigator.goTo("PAGE_ID");
+```
+
+The ID is in **Current page → Page ID** or in **Copy Page ID**, in the sub-page menu.
+
+## Step Analysis
+
+**Step Analysis** shows how many visitors reached each sub-page and how many moved from one to the next. Open it from the editor's **Pages** panel, under **Tools → Step Analysis**, or from the page list, in the card's **⋮** menu → **Analytics**.
+
+- Each bar is a sub-page, with its name, **in funnel order**: the first page, then the pages the links lead to, in the order they appear.
+- Pages that no link reaches, like the privacy policy and the backredirect, show up at the end and are left out of the **Step-to-step rate**.
+- Pick the period and, if the page is in more than one campaign, a campaign or **All campaigns**.
+- A sub-page deleted after receiving visits shows up as **Removed page**.
+
+<Note>
+The analysis uses the **published** version of the page. If you reorder the funnel, the new order shows up after you publish.
+</Note>
+
+<Tip>
+A step with more visits than the one before it means traffic is landing on it directly, without going through the step above, like an ad pointing to a sub-page in the middle of the funnel.
+</Tip>
+
+The same numbers are in the API, at [`GET /v1/analytics/funnel-steps`](/en/api/guias/analytics#funnel-steps).
+
+<Card title="Next: page and scripts" icon="gear" href="/en/builder-v2/pagina-e-scripts" horizontal>
+  Layout, source code, sharing and pixels.
+</Card>

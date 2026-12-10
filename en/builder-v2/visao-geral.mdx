@@ -1,0 +1,115 @@
+---
+title: "Builder: overview"
+sidebarTitle: "Overview"
+icon: "wand-magic-sparkles"
+description: "The HidePages visual editor: where each part lives, and how to save, preview and publish."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+The **Builder** is the HidePages visual page editor. You build the page by dragging widgets, adjust each element in a side panel and publish when it is ready. Pages made here are the ones HidePages serves in a campaign's [Native](/en/conceitos/modos-de-entrega) mode.
+
+<Print src="builder/editor-visao-geral" alt="Builder editor with the widgets panel on the left, the page in the center and the inspector on the right" />
+
+## The page list
+
+Under **Pages**, you see every page in the workspace, each with its status: **Published** or **Draft**.
+
+<Print src="builder/lista" alt="Page list with published cards and the Create Page button" />
+
+- **Create Page** opens the creation options. See [Create a page](/en/builder-v2/criar-pagina).
+- **New Folder** organizes your pages. Drag a card into a folder to move it.
+- Each card's menu has **Rename**, **Duplicate**, **Analytics** (step analysis) and **Delete**.
+
+<Note>
+A page linked to a campaign cannot be deleted. Remove the page from the campaign first.
+</Note>
+
+## The editor
+
+<Steps>
+  <Step title="Top bar">
+    On the left, the back button and the **page name** (click it to rename). On the right: the save state, **Undo** and **Redo**, **Preview**, **Download site** and **Publish**.
+  </Step>
+  <Step title="Left sidebar">
+    Five panels:
+
+    | Panel | What it is for |
+    |---|---|
+    | **Pages** | The page's sub-pages (pre-sell, offer, backredirect…). See [Sub-pages and navigation](/en/builder-v2/sub-paginas-e-navegacao). |
+    | **Current page** | Name, ID, backredirect, layout and source code of the open sub-page. See [Page and scripts](/en/builder-v2/pagina-e-scripts). |
+    | **Widgets** | The blocks you drag onto the page. See [Widgets and layers](/en/builder-v2/blocos). |
+    | **Layers** | The page's element tree. |
+    | **Scripts** | Pixels and tracking code for each sub-page. |
+  </Step>
+  <Step title="Canvas">
+    The page, the way the visitor will see it. Click an element to select it. At the bottom of the canvas are the **Desktop**, **Tablet** and **Mobile** buttons, **Markers** (shows badges such as Video, Link and Delay) and **Reveal hidden** (shows elements hidden by a delay).
+  </Step>
+  <Step title="Inspector (on the right)">
+    With an element selected, the **Style** tab adjusts how it looks and the **Settings** tab adjusts how it behaves. See [Style and settings](/en/builder-v2/estilo-e-configuracoes).
+  </Step>
+</Steps>
+
+<Print src="builder/editor-mobile" alt="Editor in Mobile view" caption="The buttons at the bottom of the canvas switch between Desktop, Tablet and Mobile." />
+
+## Save, preview and publish
+
+<Steps>
+  <Step title="Draft">
+    The editor **saves the draft on its own** while you work. The state shows in the top bar: **Saving...** and then **Saved**.
+  </Step>
+  <Step title="Preview">
+    **Preview** opens the page in a new tab, the way a visitor will see the draft. Previewing requires being logged in to the dashboard.
+  </Step>
+  <Step title="Publish">
+    **Publish** takes the draft live. Campaigns serve the published version. While there are unpublished changes, the button is highlighted.
+
+    <Print src="builder/cabecalho-rascunho" alt="Top bar with the Publish button highlighted" />
+
+    After publishing, the button shows **Published**.
+
+    <Print src="builder/cabecalho-publicado" alt="Top bar with the Published button" />
+  </Step>
+</Steps>
+
+<Info>
+Publishing recalculates the status of the campaigns that use the page. A campaign that was **Pending** because of a draft page becomes **Active** on its own.
+</Info>
+
+<Tip>
+**Download site** exports the page as a ZIP file, and lets you choose which sub-pages to include.
+</Tip>
+
+## Good practices
+
+<AccordionGroup>
+  <Accordion title="Check in Preview before publishing" icon="eye">
+    The canvas is an editing preview. **Preview** shows the final result, with scripts running. Always check it after touching code or scripts.
+  </Accordion>
+  <Accordion title="Use absolute URLs" icon="link">
+    Images and links with the **full `https://...` address** work the same in the editor and live. Relative paths (`/img/photo.png`) can break after publishing.
+  </Accordion>
+  <Accordion title="Keep the page light" icon="gauge-high">
+    Lean pages load faster. Prefer optimized images (uploads accept up to 1 MB per image) and avoid pulling whole libraries from other sites.
+  </Accordion>
+  <Accordion title="Pixels go in Scripts" icon="code">
+    Put pixels and tracking tags in the **Scripts** panel, not in the middle of the content. Each sub-page has its own.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Create a page" icon="file-circle-plus" href="/en/builder-v2/criar-pagina">
+    Blank, imported from code or cloned from a site.
+  </Card>
+  <Card title="Widgets and layers" icon="shapes" href="/en/builder-v2/blocos">
+    Everything you can drag onto the page.
+  </Card>
+  <Card title="Style and settings" icon="sliders" href="/en/builder-v2/estilo-e-configuracoes">
+    Look, navigation and delay of each element.
+  </Card>
+  <Card title="Video and offer delay" icon="stopwatch" href="/en/builder-v2/video-e-delay">
+    The VTurb player and revealing the offer at the right time.
+  </Card>
+</CardGroup>

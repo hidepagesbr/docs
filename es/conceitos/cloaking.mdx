@@ -1,0 +1,79 @@
+---
+title: "Qué es el cloaking (White, Black y Gray)"
+icon: "mask"
+description: "Entiende el concepto de cloaking y el papel de cada una de las tres páginas de una campaña en HidePages."
+---
+
+**Cloaking** es mostrar **contenidos distintos a públicos distintos en la misma URL**. En el tráfico pago, significa presentar una página **segura y dentro de las políticas** a quien está fiscalizando (revisores de la red de anuncios, robots, crawlers, herramientas de verificación) y tu **página de oferta real** al comprador que hizo clic en tu anuncio.
+
+<Info>
+El objetivo es **proteger la cuenta y la campaña** del rechazo automático. La White Page tiene que ser genuinamente compatible con las políticas de la red: es tu "cara pública".
+</Info>
+
+## Por qué es necesario
+
+Cuando subes una campaña, la red de anuncios no mira tu página una sola vez. Ella:
+
+- Hace el **crawl** de la URL antes de aprobar el anuncio.
+- **Vuelve a visitarla** periódicamente con bots y revisores humanos.
+- Usa **herramientas de verificación de terceros** que abren tu página desde servidores.
+
+Ninguno de esos accesos **es tu comprador**, y casi nunca llegan como llega un clic real (con el parámetro del anuncio, desde el dispositivo y la región correctos, sin VPN de datacenter). HidePages usa justamente esas diferencias para separar uno de otro.
+
+## Las tres páginas
+
+<Steps>
+  <Step title="White Page: la página segura">
+    Es la página que **pasa la revisión**. Debe ser un contenido legítimo, dentro de las reglas de la red (un artículo, una página institucional, un blog, una comparación neutral…). Es lo que ven **los revisores, los bots y cualquier tráfico sospechoso**.
+
+    <Warning>
+    Si tu White Page viola las políticas, el cloaking no salva nada: ella es justamente lo que la red va a evaluar. Trátala como una página real que necesita ser aprobada.
+    </Warning>
+  </Step>
+  <Step title="Black Page: la página de oferta">
+    Es tu **página que convierte** (VSL, advertorial agresivo, oferta directa). Solo se sirve al **tráfico humano aprobado** que llegó por tu anuncio pago. Aquí es donde ocurre la venta.
+
+    La Black Page puede ser **una página única** o un **Test A/B** (varias variantes compitiendo por el mismo tráfico).
+
+    Cada página puede venir del Builder (**Nativo**), ser un espejo de otra dirección (**Mirror**) o una redirección (**Redirect**). Mira [los tres modos](/es/conceitos/modos-de-entrega).
+  </Step>
+  <Step title="Gray Page: el punto medio (opcional)">
+    Es una página para el tráfico **sospechoso, pero no confirmado como bot**, por ejemplo alguien detrás de una VPN. Funciona como un amortiguador: ni entrega la oferta ni trata la visita como un bot puro.
+
+    Si **no** configuras una Gray Page, el tráfico sospechoso simplemente cae en la **White Page**. La Gray Page solo existe en campañas con fuente de tráfico **Meta**.
+  </Step>
+</Steps>
+
+## Cómo se conecta todo
+
+Las páginas solas no hacen nada. Quien conecta todo es la **Campaña**: une un **dominio + slug** a un trío de páginas (White / Black / Gray) y a un conjunto de **reglas** (país, idioma, dispositivo, bloqueo de conexiones sospechosas).
+
+```
+Campaña  =  dominio.com/slug
+            ├── White Page  → revisor / bot / sospechoso
+            ├── Black Page  → comprador aprobado (la oferta)
+            └── Gray Page   → sospechoso (opcional; si no, va a la White)
+            + Reglas: país, idioma, dispositivo, conexiones sospechosas
+```
+
+<Note>
+La decisión de **qué página mostrar** se toma en cada acceso, en tiempo real, en tu propio dominio, **sin redirigir** al visitante a otro lugar. Eso es lo que hace a HidePages diferente de los cloakers tradicionales.
+</Note>
+
+## Próximos pasos
+
+<CardGroup cols={2}>
+  <Card title="Nativo, Mirror y Redirect" icon="shuffle" href="/es/conceitos/modos-de-entrega">
+    Las tres formas de entregar cada página.
+  </Card>
+  <Card title="Cómo decide HidePages quién ve qué" icon="filter" href="/es/conceitos/como-decide">
+    Las señales que separan al comprador del revisor.
+  </Card>
+</CardGroup>
+
+## Lee también en el blog
+
+- [¿Qué es un cloaker? Cómo funciona el filtro de tráfico](https://www.hidepages.com/blog/que-es-un-cloaker)
+- [Qué es una página blanca (white page) y cómo hacer una buena](https://www.hidepages.com/blog/que-es-una-pagina-blanca)
+- [Cloaker vs tracker: diferencias y cuándo usar los dos](https://www.hidepages.com/blog/cloaker-vs-tracker-diferencias)
+- [Filtro de tráfico de HidePages](https://www.hidepages.com/es/filtro-de-trafico)

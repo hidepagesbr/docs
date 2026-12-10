@@ -1,0 +1,71 @@
+---
+title: "Page and scripts"
+icon: "gear"
+description: "Whole-page settings in the Builder (layout, source code, sharing) and where to paste pixels and tracking tags."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+Besides each element's settings, the Builder has settings for the **open sub-page**, in the **Current page** panel, and a dedicated place for **pixels**, the **Scripts** panel.
+
+## Current page
+
+<Print src="builder/painel-pagina-atual" alt="Current page panel with name, ID, Backredirect, Replace links in bulk and Source Code" />
+
+<AccordionGroup>
+  <Accordion title="Page name and ID" icon="tag">
+    The sub-page name and its **ID**, with a copy button. The ID is used for [code navigation](/en/builder-v2/sub-paginas-e-navegacao#code-navigation).
+  </Accordion>
+  <Accordion title="Backredirect" icon="arrow-rotate-left">
+    The sub-page shown when the visitor tries to leave. See [Backredirect](/en/builder-v2/sub-paginas-e-navegacao#backredirect).
+  </Accordion>
+  <Accordion title="Layout" icon="table-columns">
+    Max width, padding, spacing, alignment, background color and minimum height of the page. It only shows up on pages built with the Builder's layout container.
+  </Accordion>
+  <Accordion title="Replace links in bulk" icon="arrows-rotate">
+    Replaces every occurrence of a link on the page, internal or external.
+  </Accordion>
+  <Accordion title="Source Code" icon="code">
+    Edit the page's HTML and CSS. With **Live updates**, changes show up on the canvas right away. **Edit with AI** asks for changes in plain language. You can also **Import External Page** and **Export Page**.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+**Clone/import page**, at the bottom of the panel, replaces the content, styles and scripts of the current sub-page with those of a website (by URL) or another page of yours (**My sites**).
+</Tip>
+
+## Scripts
+
+The **Scripts** panel is where pixels and tracking tags go: Meta Pixel, Google Tag, RedTrack, Clarity.
+
+<Print src="builder/scripts" alt="Scripts dialog with the page picker and the Head, Body and Footer fields" />
+
+<Steps>
+  <Step title="Pick the sub-page">
+    Each sub-page has its own scripts, so you can measure each funnel step separately.
+  </Step>
+  <Step title="Paste it in the right field">
+    | Field | Where it goes |
+    |---|---|
+    | **Head** | Inside `<head>`. The right place for pixels. |
+    | **Body** | Right after the opening `<body>` tag. |
+    | **Footer** | Before the closing `</body>` tag. |
+  </Step>
+  <Step title="Publish the page">
+    Scripts only go live after you **Publish**.
+  </Step>
+</Steps>
+
+## Share by code
+
+In **Pages → Share by code**, turn on **Import via code** to generate an **Import code**. Anyone with the code can import the whole page, sub-pages included, with the [Import](/en/builder-v2/criar-pagina#import) option.
+
+<Print src="builder/compartilhar-codigo" alt="Share by code section in the Pages panel" />
+
+<Warning>
+Anyone with the code can copy the page. Turn off importing when you no longer need to share it.
+</Warning>
+
+<Card title="Back to the Builder overview" icon="wand-magic-sparkles" href="/en/builder-v2/visao-geral" horizontal>
+  The editor, saving and publishing.
+</Card>

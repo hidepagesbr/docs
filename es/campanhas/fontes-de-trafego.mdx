@@ -1,0 +1,65 @@
+---
+title: "Fuentes de tráfico y requisitos"
+icon: "sliders"
+description: "Las redes que soporta HidePages, lo que exige cada una y lo que cada una habilita en la campaña."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+La **Fuente de Tráfico** es obligatoria en la campaña y hace dos cosas:
+
+1. **Activa los filtros de la red**: HidePages aplica solo los filtros de revisión específicos de esa red.
+2. **Verifica el origen**: si el visitante no vino de la red declarada, la visita se trata como sospechosa y aparece en los logs con el motivo **Fuente de tráfico**.
+
+<Warning>
+Elige la fuente que corresponde al **tráfico real**. Declarar Meta y enviar tráfico de Taboola hace que el filtro bloquee tus propios clics.
+</Warning>
+
+<Print src="campanhas/fontes-lista" alt="Lista de fuentes de tráfico del formulario de campaña" />
+
+## Redes soportadas
+
+**Google, YouTube, Meta, TikTok, Outbrain, Taboola, NewsBreak, Mediago, MGID, TrafficJunky, RevContent** y **Bigo Ads**, además de las opciones de **Upsell** (Digistore24, Cartpanda, JVZoo y Upsell universal).
+
+<Info>
+Las fuentes disponibles dependen de tu **plan**. Algunos planes habilitan solo Meta y TikTok; los más grandes habilitan todas. Revísalo en **Facturación → Límites del Plan**.
+</Info>
+
+## Requisitos por fuente
+
+| Fuente | Bloquear Conexiones Sospechosas | Gray Page | Test A/B en la Black | Usa HPID |
+|-------|:---:|:---:|:---:|:---:|
+| **Google**, **YouTube** | Fijo en activado | — | ✅ | ✅ |
+| **TikTok** | Fijo en activado | — | ✅ | ✅ |
+| **Taboola** | Fijo en activado | — | ✅ | ❌ usa el `tblci` |
+| **Outbrain**, **NewsBreak** | Fijo en activado | — | ✅ | ✅ |
+| **Mediago**, **MGID**, **RevContent**, **Bigo Ads** | Fijo en activado | — | ✅ | ✅ |
+| **Meta** | Recomendado | ✅ | ✅ | ✅ |
+| **TrafficJunky** | Recomendado | — | ✅ | ✅ |
+| **Digistore24**, **Cartpanda**, **JVZoo** (Upsell) | — | — | ❌ | ❌ |
+| **Upsell universal** | — | — | ✅ | ❌ |
+
+<Info>
+**Bloquear Conexiones Sospechosas** es una función del plan. Donde está fijo en activado, el formulario no deja desactivarlo.
+</Info>
+
+## Observaciones por red
+
+<AccordionGroup>
+  <Accordion title="Meta" icon="facebook">
+    La **única fuente que habilita la Gray Page**. Útil para dar un tratamiento intermedio al tráfico sospechoso de Facebook e Instagram en vez de mandarlo directo a la White. El bloqueo de conexiones sospechosas es opcional aquí, pero recomendado.
+  </Accordion>
+  <Accordion title="Taboola" icon="newspaper">
+    No usa el hash HPID: HidePages reconoce el clic por el `tblci`, el click ID que la propia Taboola agrega al enlace. En la lista de campañas, la columna **HPID Hash** muestra **No necesario**.
+  </Accordion>
+  <Accordion title="Google, YouTube, TikTok y native ads" icon="google">
+    Los filtros de revisión de estas redes se aplican solos, y el bloqueo de conexiones sospechosas siempre está activado.
+  </Accordion>
+  <Accordion title="Upsell" icon="cart-shopping">
+    Las opciones de Upsell no reciben tráfico de anuncios: atienden al comprador después del checkout. Por eso no usan HPID ni Gray Page. Consulta [Upsell](/es/campanhas/upsell).
+  </Accordion>
+</AccordionGroup>
+
+<Card title="Configurar las reglas de la campaña" icon="bullseye" href="/es/campanhas/criar#3-reglas" horizontal>
+  Vuelve al paso a paso de creación.
+</Card>

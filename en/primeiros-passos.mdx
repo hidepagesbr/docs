@@ -1,0 +1,118 @@
+---
+title: "Getting started"
+icon: "rocket"
+description: "The dashboard walks you from zero to your first live campaign: domain, page and campaign, in that order."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+While your account has no campaigns, the **Dashboard** shows a checklist called **Start here**. It is the shortest path to your first live campaign, and this page explains each of its steps.
+
+<Print src="inicio/onboarding" alt="Dashboard of a new account showing the Start here checklist" />
+
+<Note>
+**Prerequisite:** an **active subscription**. Without an active plan, the dashboard takes you to **Billing** and keeps the other screens locked.
+</Note>
+
+## The checklist
+
+<Print src="inicio/onboarding-card" alt="Start here card with the steps: add domain, create page, launch campaign and connect AI agent" />
+
+The counter in the corner (**0 of 2 done**) only counts the two required steps: the domain and the campaign. Each completed step gets a check mark and leaves your to-do list. As soon as the first campaign is created, the checklist gives way to the metrics dashboard.
+
+<Steps>
+  <Step title="Add your domain" icon="globe">
+    Connect a domain you own and point its DNS to HidePages. That is where the campaign pages are served.
+
+    Click **Add domain**, enter the domain and create the record the dashboard shows. The domain must reach the **OK** status before it can receive a campaign.
+
+    <Card title="Guide: add a domain" icon="globe" href="/en/dominios/adicionar-e-dns" horizontal>
+      A and CNAME records, TXT verification and propagation.
+    </Card>
+  </Step>
+  <Step title="Create or import your page (optional)" icon="pen-ruler">
+    Build the **White Page** and the **Black Page** in the **Builder**, from scratch, by cloning a site or by importing code. Then **publish** both.
+
+    This step is optional because a campaign can also serve pages that already live at another address, through the **Mirror** and **Redirect** modes. Even so, we recommend HidePages pages: only they get conversion tracking and the funnel with no redirect.
+
+    <CardGroup cols={2}>
+      <Card title="Guide: the Builder" icon="wand-magic-sparkles" href="/en/builder-v2/visao-geral">
+        Create, edit and publish pages.
+      </Card>
+      <Card title="Native, Mirror and Redirect" icon="shuffle" href="/en/conceitos/modos-de-entrega">
+        The three ways to serve a page.
+      </Card>
+    </CardGroup>
+  </Step>
+  <Step title="Launch your campaign" icon="bullseye">
+    The campaign ties the domain to the pages and sets the filtering rules: traffic source, countries, languages, devices and suspicious connections.
+
+    When you save, the dashboard shows the campaign address and the **HPID hash**. The hash goes in the ad link; without it, all paid traffic gets the White Page.
+
+    <CardGroup cols={2}>
+      <Card title="Guide: create a campaign" icon="bullseye" href="/en/campanhas/criar">
+        Every field, step by step.
+      </Card>
+      <Card title="Guide: the HPID hash" icon="key" href="/en/campanhas/hpid">
+        How to build the ad link.
+      </Card>
+    </CardGroup>
+  </Step>
+  <Step title="Connect your AI agent (optional)" icon="robot">
+    Generate an **API key** to automate the account with an AI agent or your own tools: create pages, publish, pull metrics.
+
+    <Card title="HidePages API" icon="code" href="/en/api/introducao" horizontal>
+      Authentication, endpoints and examples.
+    </Card>
+  </Step>
+</Steps>
+
+## After the checklist
+
+The checklist covers the essentials. Before you send paid traffic, also set up:
+
+<CardGroup cols={2}>
+  <Card title="Conversion tracking" icon="chart-line" href="/en/conversoes/visao-geral">
+    Connect your payment platform so every sale shows up in the dashboard, by campaign and by page.
+  </Card>
+  <Card title="Sales funnel" icon="filter-circle-dollar" href="/en/campanhas/funil">
+    Upsell, downsell and thank-you after the main offer.
+  </Card>
+  <Card title="A/B tests" icon="flask" href="/en/testes-ab/visao-geral">
+    Split the offer traffic between variants.
+  </Card>
+  <Card title="Dashboard and logs" icon="gauge" href="/en/painel/dashboard">
+    Follow every visit and the reason behind each decision.
+  </Card>
+</CardGroup>
+
+## Checklist before sending traffic
+
+<Card title="Check all of this" icon="clipboard-check">
+  - [ ] Domain with **OK** status
+  - [ ] White Page and Black Page **published** (when they are Native)
+  - [ ] Campaign with **Active** status
+  - [ ] **Traffic source** matches the network that will send the traffic
+  - [ ] **Block Suspicious Connections** turned on
+  - [ ] Ad link **with the HPID hash**
+  - [ ] **Conversion** integration set up
+</Card>
+
+<Tip>
+Pasting the ad link straight into the browser shows the **White Page**, and that is the filter working. To check that real traffic reaches the offer, watch the [Access Logs](/en/painel/dashboard#access-logs) once the ad starts running.
+</Tip>
+
+## By vertical
+
+Each vertical carries different traffic risks. See how HidePages fits your case:
+
+<CardGroup cols={2}>
+  <Card title="iGaming and betting" icon="dice" href="https://www.hidepages.com/igaming-cloaker" />
+  <Card title="Nutra" icon="leaf" href="https://www.hidepages.com/nutra-cloaker" />
+  <Card title="Lead generation" icon="address-card" href="https://www.hidepages.com/lead-gen-cloaker" />
+  <Card title="Dating" icon="heart" href="https://www.hidepages.com/dating-cloaker" />
+  <Card title="Native ads" icon="newspaper" href="https://www.hidepages.com/native-ads-cloaker" />
+  <Card title="HidePages blog" icon="book-open" href="https://www.hidepages.com/blog" />
+</CardGroup>
+
+Coming from another tool? See the [assisted migration to HidePages](https://www.hidepages.com/blog/migrate-to-hidepages).

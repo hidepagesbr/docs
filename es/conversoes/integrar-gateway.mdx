@@ -1,0 +1,95 @@
+---
+title: "Integrar un gateway de pago"
+icon: "plug"
+description: "Los gateways soportados, el parámetro que acepta cada uno y dónde pegar la URL que genera HidePages."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+El camino es el mismo para todos: **elegir la plataforma → elegir el parámetro → copiar la URL y pegarla en el gateway**. Lo que cambia de un gateway a otro es la lista de parámetros y el tipo de integración.
+
+## Tipos de integración
+
+| Tipo | Cómo avisa el gateway |
+|------|---------------------|
+| **Webhook / IPN** | El gateway envía los datos de la venta a la URL de HidePages. Pegas la URL y listo. |
+| **Postback S2S** | El gateway llama a una URL con los datos de la venta en la propia URL. HidePages ya arma la URL con las variables del gateway (valor, pedido, moneda), así que solo tienes que pegarla. |
+
+## Gateways y parámetros
+
+| Plataforma | Tipo | Parámetros aceptados | Parámetro RedTrack |
+|------------|------|--------------------|:---:|
+| **Hotmart** | Webhook / IPN | `src`, `sck`, `xcod` | ✅ |
+| **CartPanda Advertiser** | Webhook / IPN | `src`, `sid2` a `sid5` | ✅ |
+| **CartPanda Affiliate** | Postback S2S | `src`, `sid2` a `sid5` | ✅ |
+| **BuyGoods Advertiser** | Postback S2S | `subid`, `subid2` a `subid5` | ✅ |
+| **BuyGoods Affiliate** | Postback S2S | `subid`, `subid2` a `subid5` | ✅ |
+| **Digistore24** | Postback S2S | `sid1` a `sid5` | ✅ |
+| **ClickBank** | Webhook / IPN | `vtid`, `unique_aff_sub2` a `unique_aff_sub5` | ✅ |
+| **Explodely** | Webhook / IPN | `custom1` a `custom5` | — |
+| **Explodely Affiliate** | Webhook / IPN | `affcup`, `tid` | — |
+| **Perfect Pay** | Webhook / IPN | `src`, `sck` | — |
+| **JVZoo** | Webhook / IPN | `tid` | — |
+| **Payt** | Webhook / IPN | `src`, `sck`, `xcod`, `custom1` a `custom5` | ✅ |
+| **N8N (Generic Webhook)** | Webhook | cualquier nombre, escrito por ti | — |
+
+<Info>
+La columna **Parámetro RedTrack** indica las plataformas que también aceptan un parámetro `sub1` a `sub20` para RedTrack en el mismo campo. Consulta [RedTrack](/es/conversoes/redtrack#parámetro-redtrack-en-la-integración).
+</Info>
+
+## Paso a paso
+
+<Steps>
+  <Step title="Conversiones → Agregar integración">
+    Selecciona hasta 4 plataformas y haz clic en **Continuar**.
+  </Step>
+  <Step title="Elige el parámetro">
+    Uno que el gateway **acepte en el enlace de checkout y devuelva en la venta**. Un parámetro solo puede usarlo una integración.
+
+    <Print src="conversoes/parametros" alt="Pantalla de parámetros con un selector por plataforma" />
+  </Step>
+  <Step title="Copia la URL generada">
+    Usa el botón de copiar de la columna **URL Webhook**.
+  </Step>
+  <Step title="Pégala en el gateway">
+    En el área de **Webhook**, **IPN** o **Postback** del gateway, con el evento de venta aprobada.
+  </Step>
+</Steps>
+
+## Observaciones por gateway
+
+<AccordionGroup>
+  <Accordion title="Hotmart">
+    Pega la URL en **Herramientas → Webhook**, con el evento de compra aprobada. `sck` es el parámetro más común.
+  </Accordion>
+  <Accordion title="CartPanda">
+    **Advertiser** es para quien vende su propio producto: pega la URL en los webhooks de la tienda. **Affiliate** es para quien promociona: pega la URL de postback en el área de afiliado.
+  </Accordion>
+  <Accordion title="BuyGoods">
+    Pega la URL de postback. Las variables de valor, pedido y tipo de conversión ya vienen en la URL y BuyGoods las completa. En la versión Affiliate, el valor registrado es la comisión.
+  </Accordion>
+  <Accordion title="Digistore24">
+    Pega la URL en **IPN / Postback**. Las transacciones de prueba se ignoran. Para upsell dentro del checkout, consulta la fuente [Digistore24 (Upsell)](/es/campanhas/upsell).
+  </Accordion>
+  <Accordion title="ClickBank">
+    ClickBank envía los datos cifrados. Indica la **Secret Key** de ClickBank al crear la integración. Si se borra después, la integración queda en **Key pendiente** hasta que la indiques de nuevo.
+  </Accordion>
+  <Accordion title="Payt">
+    Payt devuelve cualquier parámetro del enlace de checkout, por eso acepta la lista más larga.
+  </Accordion>
+  <Accordion title="Otro gateway">
+    Usa [N8N](/es/conversoes/n8n) como puente: recibe la venta de tu gateway y la reenvía a HidePages.
+  </Accordion>
+</AccordionGroup>
+
+## Buenas prácticas
+
+<Check>
+  - El parámetro elegido en HidePages es el **mismo** que el gateway guarda en el pedido.
+  - No uses ese parámetro para otra cosa en la URL del anuncio: HidePages sobrescribe el valor en los enlaces de checkout.
+  - Las ventas de prueba pueden descartarse. Una venta real, aunque sea de valor bajo, es la prueba más confiable.
+</Check>
+
+## Cómo saber que funcionó
+
+Después de la primera venta, el estado pasa de **Esperando 1ª venta** a **Integrado**, y la conversión aparece en el [Dashboard](/es/painel/dashboard) y en las métricas de la campaña.

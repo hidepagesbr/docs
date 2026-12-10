@@ -1,0 +1,133 @@
+---
+title: "Analytics"
+icon: "chart-line"
+description: "The same numbers as the dashboard, through the API: traffic, connect rate, conversions, revenue, funnel, A/B tests and the visit log."
+---
+
+The `/v1/analytics` endpoints read from **the same store as the dashboard**. A number here is the
+number the screen shows for the same account and the same window.
+
+## Window and timezone
+
+`from` and `to` are `YYYY-MM-DD` dates, **both inclusive**, interpreted in the **account
+timezone** (the same one set in the dashboard; `America/Sao_Paulo` by default). The window can
+be up to 400 days.
+
+## Scope is the account
+
+Events record the account that owns the campaign, not the workspace. Without `campaignId`, an
+endpoint answers for the account that owns your active workspace. With `campaignId`, it answers
+for that campaign, which has to be reachable by your key; otherwise it's a **404**.
+
+## Endpoints
+
+| Endpoint | Returns |
+|---|---|
+| `GET /v1/analytics/summary` | requests, black, white, gray, bots, and loads and views per surface |
+| `GET /v1/analytics/chart` | series by day, or by hour for up to two days, with filters |
+| `GET /v1/analytics/campaign/summary` | views, connect rate, conversions, conversion rate, revenue |
+| `GET /v1/analytics/campaigns/bulk-summary` | views, conversions and revenue for every campaign in the workspace |
+| `GET /v1/analytics/funnel-steps` | visits per sub-page of a page, with names and in funnel order |
+| `GET /v1/analytics/logs` | one row per visit |
+| `GET /v1/analytics/ab-tests/{id}/summary` | totals for the test and for each variant |
+| `GET /v1/analytics/ab-tests/{id}/chart` | visits per variant over time |
+| `GET /v1/analytics/ab-tests/{id}/logs` | the visits the test decided, each attributed to its variant |
+| `GET /v1/analytics/ab-tests/bulk-summary` | views, conversions and revenue per test |
+
+## What each field means
+
+| Field | Meaning |
+|---|---|
+| `totalRequests` | visits the cloaker decided, **without** bots |
+| `validAccess` | visits sent to the **black** page, the buyer |
+| `blockedAccess` | visits sent to the **white** page, filtered by a rule |
+| `botsDetected` | recognized as bots; counted separately, outside the total |
+| `grayAccess` | sent to the gray page |
+| `blackLoads`, `whiteLoads`, `grayLoads` | pages the browser actually loaded, per surface, deduplicated by session |
+| `blackViews`, `whiteViews`, `grayViews` | visits per surface, deduplicated by session; the connect rate denominator |
+
+**Rates are percentages**, from 0 to 100 with two decimal places. Connect rate is
+`loads / views` with session dedup; conversion rate is `conversions / views`. Revenue is in USD.
+
+<Note>
+Conversions and revenue depend on a working conversion integration. Zeros with healthy traffic
+mean the postback isn't arriving, not that nobody bought.
+</Note>
+
+## Filters
+
+`chart`, `logs` and the A/B logs accept the same filters. A badly formatted value is a **400**
+naming the field.
+
+| Filter | Accepts |
+|---|---|
+| `pageType` | `black`, `white` or `gray` |
+| `device` | `mobile` or `desktop` |
+| `country` | ISO 3166-1 alpha-2 codes, comma-separated: `BR,US` |
+| `domain` | a hostname, or a URL the hostname is extracted from |
+| `ip` | an address or a prefix: `203.0.` |
+
+## Funnel steps
+
+`funnel-steps` is the dashboard's **Step Analysis**: one step per **sub-page** of the page in
+`pageId` (the offer, the pre-sells, the in-page upsell), with each one's name.
+
+```bash
+curl "https://api.hidepages.com/v1/analytics/funnel-steps?from=2026-09-01&to=2026-09-23&pageId=YOUR_PAGE_ID" \
+  -H "X-API-Key: hp_live_..."
+```
+
+```json
+{
+  "steps": [
+    { "stepIndex": 0, "totalSteps": 3, "views": 1200, "viewsRaw": 1540,
+      "subPageId": "a1b2c3d4e5f6g7h8", "name": "Pre-sell", "isMain": false,
+      "missing": false, "inFlow": true },
+    { "stepIndex": 1, "totalSteps": 3, "views": 830, "viewsRaw": 990,
+      "subPageId": "h8g7f6e5d4c3b2a1", "name": "Offer", "isMain": true,
+      "missing": false, "inFlow": true },
+    { "stepIndex": 2, "totalSteps": 3, "views": 40, "viewsRaw": 41,
+      "subPageId": "p0l1t1c4pr1v4c1d", "name": "Privacy policy", "isMain": false,
+      "missing": false, "inFlow": false }
+  ]
+}
+```
+
+- **The order is the funnel order**: the first page, then the pages its links lead to, in the
+  order they appear, then the ones no link reaches (legal pages, backredirect) and, last,
+  sub-pages that were removed (`missing: true`, `name: null`).
+- **Only compare consecutive steps with `inFlow: true`.** A privacy policy with fewer visits
+  than the offer isn't drop-off.
+- `views` counts one visit per session; `viewsRaw` counts every view.
+- The **published** structure of the page applies. If you reordered the funnel in a draft, the
+  new order shows up after you publish.
+- `campaignId` is optional: without it, every campaign serving the page is included.
+- A page from another account, or one that doesn't exist, is a **404**.
+
+## The visit log
+
+`logs` returns one row per visit, newest first, with `limit` from 1 to 100 and `offset`. Each
+row has the time in the account timezone, campaign, domain, slug, IP, country, served surface,
+the reason for the decision, device and, if an A/B test picked the page, the test, the rule and
+the variant.
+
+## A/B tests
+
+A test's `summary` has the totals and each variant, with views, unique views, connect rate,
+conversions, rate and revenue. `variantId` narrows it to one variant; `campaignId` to one
+campaign.
+
+A visit is attributed to a variant by the page served and, in a rules-based test, by the rule
+that picked it. A visit whose pair doesn't match any current variant of the test **doesn't count
+toward any of them**, and the test total is the sum of the variants. That's why a test whose
+variants were swapped midway can show fewer visits than the campaign it runs on. It's the same
+rule as the dashboard.
+
+## Caching and unavailability
+
+Identical queries are answered from memory for a few seconds, so a number can lag a few seconds
+behind aggressive polling.
+
+If the store doesn't respond, the response is **503 `ANALYTICS_UNAVAILABLE`** with
+`Retry-After`. The API **never** returns zeros in place of an error: zeros mean there was no
+traffic in the window.

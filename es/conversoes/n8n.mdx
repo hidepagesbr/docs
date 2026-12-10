@@ -1,0 +1,64 @@
+---
+title: "Webhook genérico con N8N"
+icon: "circle-nodes"
+description: "Usa N8N para reenviar a HidePages las ventas de un gateway sin integración lista."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+Cuando tu gateway **no está en la lista**, usa **N8N** como puente: recibe la venta del gateway y la reenvía a HidePages en el formato de abajo.
+
+## Configurar
+
+<Steps>
+  <Step title="Agrega la integración N8N (Generic Webhook)">
+    En **Conversiones → Agregar integración**. En el paso de parámetros, **escribe** el nombre del parámetro que tu gateway acepta en el enlace de checkout y devuelve en la venta (ej.: `subid4`).
+  </Step>
+  <Step title="Abre las instrucciones">
+    En la tabla de integraciones, haz clic en el **?** junto a **N8N (Generic Webhook)**.
+
+    <Print src="conversoes/n8n-instrucoes" alt="Diálogo Webhook N8N con la plantilla para descargar, el body JSON de ejemplo y la lista de campos" />
+  </Step>
+  <Step title="Descarga la plantilla">
+    **Descargar plantilla N8N** genera un workflow con la URL y el parámetro ya completados. En N8N, impórtalo en **⋮ → Import from file**.
+  </Step>
+  <Step title="Conecta el gateway a N8N">
+    El workflow recibe el webhook del gateway y, en un nodo **HTTP Request**, hace un `POST` a la URL de la integración.
+  </Step>
+</Steps>
+
+## La solicitud
+
+- **Método:** `POST`, con `Content-Type: application/json`.
+- **Autenticación:** el `?token=...` ya está en la URL. No lo envíes en el JSON.
+
+```json
+{
+  "conversion_key": "hp1_...",
+  "order_amount_cents": 4990,
+  "currency": "USD",
+  "product_name": "Product Name",
+  "category": "initial_sale",
+  "order_id": "ORD-123"
+}
+```
+
+## Campos
+
+| Campo | Obligatorio | Descripción |
+|-------|:---:|-----------|
+| `conversion_key` | ✅ | El valor `hp1_...` que el gateway devolvió en tu parámetro. Envíalo siempre con el nombre `conversion_key`, no con el nombre del parámetro. |
+| `order_amount_cents` | — | Valor en **centavos**: `4990` = US$ 49,90. También acepta `amount_cents`. |
+| `category` | — | `initial_sale` o `sale`. Otros valores (reembolso, upsell…) se ignoran. Si se omite, cuenta como venta. |
+| `order_id` | — | ID del pedido, o `transaction_id`. Recomendado, para no contar la misma venta dos veces. |
+| `currency` | — | Por defecto `USD`. |
+| `product_name`, `product_id` | — | Datos del producto. |
+| `email` o `customer_email` | — | Correo del comprador. |
+
+<Warning>
+Cuidado con el valor. `order_amount_cents: 4990` es US$ 49,90. Un campo `amount`, sin `_cents`, se lee en **dólares**: `amount: 4990` se convierte en US$ 4.990,00.
+</Warning>
+
+## Probar
+
+Ejecuta el workflow en N8N con una clave `hp1_...` real, copiada de un enlace de checkout de tu Black Page. Si el POST responde con éxito, la integración pasa a **Integrado**.

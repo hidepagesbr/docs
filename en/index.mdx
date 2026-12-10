@@ -1,0 +1,79 @@
+---
+title: "What is HidePages"
+icon: "house"
+description: "The all-in-one platform to build, host, protect and track your paid traffic pages, with no redirect."
+---
+
+**HidePages** is an **all-in-one** platform for people who run **paid traffic** and need to protect their offers. In one place you:
+
+<CardGroup cols={2}>
+  <Card title="Build the pages" icon="pen-ruler">
+    A drag-and-drop visual editor (or clone/import a ready-made page). No external builder.
+  </Card>
+  <Card title="Host them on your domain" icon="globe">
+    Connect your own domain. Pages are served directly on it.
+  </Card>
+  <Card title="Filter the traffic (cloaking)" icon="shield-halved">
+    Every visit is classified and routed in real time: the buyer sees the offer, the reviewer or bot sees the safe page.
+  </Card>
+  <Card title="Track conversions" icon="chart-line">
+    Integrations with payment platforms and RedTrack attribute every sale to the right campaign and page.
+  </Card>
+</CardGroup>
+
+<Note>
+You get the best results with **pages built in the HidePages Builder**: they are served on your domain with no redirect, receive conversion tracking and run the funnel. Pages that already live at another address can also be used, through the **Mirror** and **Redirect** modes. [Compare the three modes](/en/conceitos/modos-de-entrega).
+</Note>
+
+## The problem it solves
+
+Ad networks (Google, Meta, TikTok, Taboola, Outbrain, native ads…) review your pages with **human reviewers, bots and verification tools**. If they see an aggressive offer, the account and the campaign go down.
+
+HidePages puts a **filtering layer** between the ad and the page. It tells apart **who actually clicked the paid ad** (your buyer) from **who is inspecting** (reviewer, crawler, bot, datacenter VPN), and shows each one a different page, **on the same URL**.
+
+## The three pages
+
+Every campaign works with up to three pages. This is the vocabulary you will see across the dashboard:
+
+<CardGroup cols={3}>
+  <Card title="White Page" icon="shield-check">
+    The **safe** page. It is what reviewers, bots and suspicious traffic see. It must fully comply with the network's policies.
+  </Card>
+  <Card title="Black Page" icon="fire">
+    The **offer** page (the one that converts). It is only shown to approved human traffic that came from the paid ad.
+  </Card>
+  <Card title="Gray Page" icon="circle-half-stroke">
+    An **intermediate** page for suspicious traffic (optional, Meta campaigns only). If it is not set, suspicious traffic gets the White Page.
+  </Card>
+</CardGroup>
+
+<Info>
+In the editor and in campaigns the names are exactly these: **White Page**, **Black Page** and **Gray Page**. Keep them in mind, because they show up everywhere.
+</Info>
+
+## What sets it apart: no redirect
+
+Most cloakers use a **redirect**: the click lands on one URL and is *bounced* to an offer URL on another domain. That jump is visible, and it is exactly what scanners and ad networks detect.
+
+HidePages **does not redirect**. Reviewer and buyer request the **same URL** and get different content in the **same response**, all on **your own domain**. The whole funnel (offer, upsells, thank-you) switches pages *in place*, without leaving the address.
+
+<Card title="Structure (dome) vs redirect" icon="diagram-project" href="/en/conceitos/estrutura-vs-redirect" horizontal>
+  Why serving the page "in place" is stealthier than redirecting.
+</Card>
+
+## Where to start
+
+<CardGroup cols={2}>
+  <Card title="Getting started" icon="rocket" href="/en/primeiros-passos">
+    The guided setup in the dashboard: domain, page and campaign.
+  </Card>
+  <Card title="What is cloaking" icon="mask" href="/en/conceitos/cloaking">
+    White, Black and Gray in practice, and how HidePages decides.
+  </Card>
+  <Card title="Add a domain" icon="globe" href="/en/dominios/adicionar-e-dns">
+    Connect your domain and set up DNS step by step.
+  </Card>
+  <Card title="Create a campaign" icon="bullseye" href="/en/campanhas/criar">
+    Tie together domain, pages and filtering rules.
+  </Card>
+</CardGroup>

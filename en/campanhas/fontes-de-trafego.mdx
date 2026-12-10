@@ -1,0 +1,65 @@
+---
+title: "Traffic sources and requirements"
+icon: "sliders"
+description: "The networks HidePages supports, what each one requires and what each one unlocks in the campaign."
+---
+
+import { Print } from '/snippets/print.mdx';
+
+The **Traffic Source** is required in the campaign and does two things:
+
+1. **Turns on the network's filters**: HidePages automatically applies the review filters specific to that network.
+2. **Checks the origin**: if the visitor didn't come from the declared network, the visit is treated as suspicious and shows up in the logs with the reason **Traffic source**.
+
+<Warning>
+Pick the source that matches your **real traffic**. Declaring Meta and sending Taboola traffic makes the filter block your own clicks.
+</Warning>
+
+<Print src="campanhas/fontes-lista" alt="Traffic source list in the campaign form" />
+
+## Supported networks
+
+**Google, YouTube, Meta, TikTok, Outbrain, Taboola, NewsBreak, Mediago, MGID, TrafficJunky, RevContent** and **Bigo Ads**, plus the **Upsell** options (Digistore24, Cartpanda, JVZoo and Universal upsell).
+
+<Info>
+The available sources depend on your **plan**. Some plans only unlock Meta and TikTok; the larger ones unlock all of them. Check **Billing → Plan Limits**.
+</Info>
+
+## Requirements by source
+
+| Source | Block Suspicious Connections | Gray Page | A/B Test on the Black Page | Uses HPID |
+|-------|:---:|:---:|:---:|:---:|
+| **Google**, **YouTube** | Locked on | — | ✅ | ✅ |
+| **TikTok** | Locked on | — | ✅ | ✅ |
+| **Taboola** | Locked on | — | ✅ | ❌ uses `tblci` |
+| **Outbrain**, **NewsBreak** | Locked on | — | ✅ | ✅ |
+| **Mediago**, **MGID**, **RevContent**, **Bigo Ads** | Locked on | — | ✅ | ✅ |
+| **Meta** | Recommended | ✅ | ✅ | ✅ |
+| **TrafficJunky** | Recommended | — | ✅ | ✅ |
+| **Digistore24**, **Cartpanda**, **JVZoo** (Upsell) | — | — | ❌ | ❌ |
+| **Universal upsell** | — | — | ✅ | ❌ |
+
+<Info>
+**Block Suspicious Connections** is a plan feature. Where it's locked on, the form won't let you turn it off.
+</Info>
+
+## Notes by network
+
+<AccordionGroup>
+  <Accordion title="Meta" icon="facebook">
+    The **only source that unlocks the Gray Page**. Useful for giving suspicious Facebook and Instagram traffic an in-between treatment instead of sending it straight to the White Page. Blocking suspicious connections is optional here, but recommended.
+  </Accordion>
+  <Accordion title="Taboola" icon="newspaper">
+    Doesn't use the HPID hash: HidePages recognizes the click by `tblci`, the click ID that Taboola adds to the link. In the campaign list, the **HPID Hash** column shows **Not required**.
+  </Accordion>
+  <Accordion title="Google, YouTube, TikTok and native ads" icon="google">
+    These networks' review filters are applied automatically, and blocking suspicious connections is always on.
+  </Accordion>
+  <Accordion title="Upsell" icon="cart-shopping">
+    The Upsell options don't receive ad traffic: they serve the buyer after checkout. That's why they don't use HPID or the Gray Page. See [Upsell](/en/campanhas/upsell).
+  </Accordion>
+</AccordionGroup>
+
+<Card title="Set up the campaign rules" icon="bullseye" href="/en/campanhas/criar#3-rules" horizontal>
+  Go back to the step-by-step setup.
+</Card>
